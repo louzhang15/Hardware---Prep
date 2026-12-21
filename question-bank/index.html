@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware question bank</title>
+<meta name="claude:search" content="A question bank for hardware engineering internship interviews with 240 practice questions and worked answers. Search and filter by role, topic, company, source and difficulty, reveal answers, mark questions as known or to review, and run a flashcard practice mode. Covers mechanical, manufacturing, process, equipment, controls, robotics and electrical topics in a blue engineering datasheet style.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0c12,#e7eaf5);--mute:light-dark(#545b6e,#9aa3bb);--pale:light-dark(#eef2ff,#131a31);--line:light-dark(#d3daf0,#28304d);--blue:light-dark(#1240e0,#7f9cff);--org:light-dark(#b8400d,#ff9f5a);--warn:light-dark(#c92a0e,#ff7a5c);--ok:light-dark(#0b7a3b,#4fd18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);font-weight:600;margin-bottom:12px}
+a{color:var(--blue)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#1240e0;color:#fff}
+header p{max-width:700px;font-size:17px;margin:12px 0 0;opacity:.95}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover{background:#fff;color:#1240e0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(84px,1fr));gap:10px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 16px;text-align:center}
+.stat b{display:block;font:700 34px "Space Grotesk",sans-serif;line-height:1.1}
+.stat span{font-size:13px;opacity:.9}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);margin-top:12px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .g{background:#fff}.bar .r{background:#ffb37a}
+.tools{background:var(--pale);position:sticky;top:0;z-index:5;padding-block:14px;border-bottom:1px solid var(--line)}
+@media(max-height:700px),(max-width:700px){.tools{position:static}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:10px}
+input[type=search],select{font:16px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search]{flex:1 1 240px}
+select{flex:1 1 150px;max-width:230px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:none;font:500 14px Inter,sans-serif;padding:9px 14px;min-height:40px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+button.b{font:600 14px Inter,sans-serif;padding:10px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer;min-height:44px}
+button.b.o{background:transparent;color:var(--blue)}
+button.s{font:600 13px Inter,sans-serif;padding:8px 12px;min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.s.got[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+button.s.rev[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+#list{display:grid;gap:10px}
+.q{border:1px solid var(--line);border-radius:12px;background:var(--bg);border-left:4px solid var(--line)}
+.q.got{border-left-color:var(--ok)}.q.rev{border-left-color:var(--org)}
+.q summary{cursor:pointer;padding:14px 16px;list-style:none;display:grid;gap:8px}
+.q summary::-webkit-details-marker{display:none}
+.q summary b{font-weight:600;font-size:16.5px}
+.q summary b::after{content:"  Show answer";font:500 13px Inter,sans-serif;color:var(--blue);white-space:nowrap}
+.q[open] summary b::after{content:"  Hide answer"}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;padding:2px 9px;border-radius:10px;background:var(--pale);color:var(--mute);font-weight:500}
+.tags .t{background:var(--blue);color:var(--bg)}
+.tags .c{color:var(--ink);font-weight:600}
+.tags .d3{color:var(--warn)}.tags .d1{color:var(--ok)}
+.ans{padding:0 16px 14px;border-top:1px dashed var(--line)}
+.ans p{margin:12px 0;max-width:75ch}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.act a{font-size:14px;margin-left:auto}
+#practice{border:2px solid var(--blue);border-radius:16px;padding:clamp(16px,3vw,28px);margin-bottom:18px;background:var(--pale)}
+#practice h3{font:600 clamp(20px,2.6vw,26px)/1.25 "Space Grotesk",sans-serif;margin:10px 0 14px}
+#practice .pa{background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.count{margin-left:0;width:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>Hardware question bank</h1>
+<p>Practice questions for hardware internship interviews at Apple, Tesla, NVIDIA, SpaceX and similar companies, each with a worked answer. Filter to your role, then drill until every card is green.</p>
+<div class="links"><a href="../theory-lab/">Theory lab and simulators</a><a href="https://claude.ai/artifact/KQ9qgrT6bWiWGiSzSKaV6S">Prep guide and study plan</a><a href="#sources">More question banks</a></div>
+</div>
+<div>
+<div class="stats"><div class="stat"><b id="s-all">0</b><span>questions</span></div><div class="stat"><b id="s-got">0</b><span>got it</span></div><div class="stat"><b id="s-rev">0</b><span>to review</span></div></div>
+<div class="bar"><i class="g" id="bar-g"></i><i class="r" id="bar-r"></i></div>
+</div>
+</div></header>
+
+<section class="band tools"><div class="wrap">
+<div class="row"><input type="search" id="f-q" placeholder="Search questions and answers" aria-label="Search questions and answers"><button class="b" type="button" id="go-practice">Practice mode</button><button class="b o" type="button" id="go-random">Random question</button></div>
+<div class="row"><div class="chips" id="f-role" role="group" aria-label="Role"></div></div>
+<div class="row">
+<select id="f-topic" aria-label="Topic"></select>
+<select id="f-co" aria-label="Company"></select>
+<select id="f-src" aria-label="Source"></select>
+<select id="f-diff" aria-label="Difficulty"><option value="">Any difficulty</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select>
+<select id="f-st" aria-label="Status"><option value="">Any status</option><option value="new">Not answered yet</option><option value="rev">To review</option><option value="got">Got it</option></select>
+<button class="s" type="button" id="f-clear">Clear filters</button>
+<span class="count" id="count"></span>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap">
+<div id="practice" hidden></div>
+<div id="list"></div>
+</div></main>
+
+<section class="band" id="sources" style="background:var(--pale)"><div class="wrap">
+<h2>More question banks to practice on</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Best for</th><th>Cost</th></tr></thead><tbody>
+<tr><td><a href="https://www.hardwareinterviews.fyi/">Hardware FYI</a></td><td>Mechanical questions tagged by company (Apple, Tesla, SpaceX), with community answers. Many questions here come from its listings.</td><td>Forum is free. Its guide and cheat sheets are paid.</td></tr>
+<tr><td><a href="https://voltagelearning.com/question-bank">Voltage Learning</a></td><td>Electrical hardware roles: analog, digital, RTL, embedded and RF. Over 1,000 questions with AI-graded answers and guides for Apple, NVIDIA, Google, Tesla and Intel.</td><td>Free to start, with paid plans.</td></tr>
+<tr><td><a href="https://snubber.ai/engineering-interview-questions">Snubber</a></td><td>Mechanical, aerospace, electrical and manufacturing problems with AI grading and voice mock interviews. Over 3,000 problems.</td><td>76 free problems. $35 a month for the rest, as of October 2026.</td></tr>
+<tr><td><a href="https://hardwareishard.substack.com">Nuts &amp; Bolts (Hardware is Hard)</a></td><td>Newsletter with written mechanical questions and worked answers.</td><td>Free articles. Paid question sets.</td></tr>
+<tr><td><a href="https://www.glassdoor.com">Glassdoor</a> and <a href="https://www.teamblind.com/company/Tesla/posts/tesla-interview">Blind</a></td><td>Recent reports from candidates for your exact job title and company.</td><td>Free with an account.</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:16px">Questions tagged Hardware FYI, Glassdoor, Blind, Snubber or CleverPrep were listed or reported on those sites, and some are reworded. Company tags come from those sites. Questions tagged Fundamentals are standard topics. Every answer was written for this bank as a study aid, so check anything important against your textbook. Your progress is saved in this browser only.</p>
+</div></section>
+
+<script src="questions.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAB='../theory-lab/';
+const TOP={beams:'Beams and stress',statics:'Statics and dynamics',materials:'Materials',thermal:'Heat transfer and fluids',tolerances:'Tolerances and GD&T',manufacturing:'Manufacturing processes',quality:'Quality, reliability and test',equipment:'Equipment and lines',controls:'Controls',circuits:'Circuits and hardware',robotics:'Robotics',design:'Mechanical design',behavioral:'Behavioral and projects'};
+const SRC={fyi:'Hardware FYI',gd:'Glassdoor',bl:'Blind',sn:'Snubber',cp:'CleverPrep',core:'Fundamentals'};
+const CO={apple:'Apple',tesla:'Tesla',spacex:'SpaceX',nvidia:'NVIDIA',google:'Google',amazon:'Amazon',waymo:'Waymo',zoox:'Zoox',microsoft:'Microsoft',facebook:'Meta',cisco:'Cisco',square:'Square',htc:'HTC',synapse:'Synapse',airbnb:'Airbnb',carbon:'Carbon',flexiv:'Flexiv',spinlaunch:'SpinLaunch',bp:'BP'};
+const ROLE={all:['All roles',null],mech:['Mechanical and product design',['beams','statics','materials','thermal','tolerances','manufacturing','design']],mfg:['Manufacturing design',['manufacturing','tolerances','quality','materials','design','beams']],proc:['Process',['quality','manufacturing','materials','equipment','thermal']],equip:['Equipment',['equipment','statics','controls','beams','circuits','quality']],ctrl:['Controls',['controls','circuits','robotics','equipment']],robo:['Robotics',['robotics','controls','statics','beams','circuits']],hw:['Hardware and electrical',['circuits','thermal','controls','quality']],therm:['Thermal',['thermal','materials','manufacturing']]};
+const DF=['','Easy','Medium','Hard'];
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const QS=window.QB.map(q=>({...q,id:hash(q.q)}));
+let st={};try{st=JSON.parse(localStorage.getItem('hqb-status')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('hqb-status',JSON.stringify(st))}catch(e){}};
+let role='all';try{role=localStorage.getItem('hqb-role')||'all'}catch(e){}if(!ROLE[role])role='all';
+
+$('f-role').innerHTML=Object.keys(ROLE).map(k=>`<button type="button" data-r="${k}">${ROLE[k][0]}</button>`).join('');
+$('f-topic').innerHTML='<option value="">All topics</option>'+Object.keys(TOP).map(k=>`<option value="${k}">${esc(TOP[k])}</option>`).join('');
+const cc={};QS.forEach(q=>q.c.forEach(c=>cc[c]=(cc[c]||0)+1));
+$('f-co').innerHTML='<option value="">Any company</option>'+Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(k=>`<option value="${k}">${esc(CO[k]||k)} (${cc[k]})</option>`).join('');
+$('f-src').innerHTML='<option value="">Any source</option>'+Object.keys(SRC).map(k=>`<option value="${k}">${SRC[k]}</option>`).join('');
+
+function filtered(){const t=$('f-q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),tp=$('f-topic').value,co=$('f-co').value,sr=$('f-src').value,df=$('f-diff').value,ss=$('f-st').value,rt=ROLE[role][1];
+ return QS.filter(q=>(!rt||rt.includes(q.t))&&(!tp||q.t===tp)&&(!co||q.c.includes(co))&&(!sr||q.s===sr)&&(!df||q.d==df)&&(!ss||(ss==='new'?!st[q.id]:st[q.id]===ss))&&t.every(w=>(q.q+' '+q.a+' '+TOP[q.t]+' '+q.c.join(' ')).toLowerCase().includes(w)))}
+const tags=q=>`<div class="tags"><span class="t">${esc(TOP[q.t])}</span><span class="d${q.d}">${DF[q.d]}</span>${q.c.map(c=>`<span class="c">${esc(CO[c]||c)}</span>`).join('')}<span>${SRC[q.s]}</span></div>`;
+const acts=q=>`<div class="act"><button class="s got" type="button" data-id="${q.id}" data-v="got" aria-pressed="${st[q.id]==='got'}">Got it</button><button class="s rev" type="button" data-id="${q.id}" data-v="rev" aria-pressed="${st[q.id]==='rev'}">Review again</button>${['design','behavioral'].includes(q.t)?'':`<a href="${LAB}#${q.t}">Study the theory</a>`}</div>`;
+let cur=[];
+function draw(){cur=filtered();
+ document.querySelectorAll('#f-role button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===role));
+ $('count').textContent=cur.length+' of '+QS.length+' questions';
+ $('list').innerHTML=cur.length?cur.map(q=>`<details class="q ${st[q.id]||''}" id="q-${q.id}"><summary>${tags(q)}<b>${esc(q.q)}</b></summary><div class="ans"><p>${esc(q.a)}</p>${acts(q)}</div></details>`).join(''):'<div class="empty">No questions match these filters. Clear a filter to see more.</div>';
+ stats()}
+function stats(){const g=QS.filter(q=>st[q.id]==='got').length,r=QS.filter(q=>st[q.id]==='rev').length;$('s-all').textContent=QS.length;$('s-got').textContent=g;$('s-rev').textContent=r;$('bar-g').style.width=g/QS.length*100+'%';$('bar-r').style.width=r/QS.length*100+'%'}
+function mark(id,v){st[id]=st[id]===v?undefined:v;if(!st[id])delete st[id];save();const el=$('q-'+id);if(el){el.classList.remove('got','rev');if(st[id])el.classList.add(st[id]);el.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',st[id]===b.dataset.v))}stats()}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button.s');if(b)mark(b.dataset.id,b.dataset.v)});
+['f-q','f-topic','f-co','f-src','f-diff','f-st'].forEach(id=>$(id).addEventListener('input',draw));
+$('f-role').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;try{localStorage.setItem('hqb-role',role)}catch(e){}draw()});
+$('f-clear').addEventListener('click',()=>{['f-q','f-topic','f-co','f-src','f-diff','f-st'].forEach(id=>$(id).value='');role='all';draw()});
+
+/* practice mode */
+let deck=[],pi=0,shown=false;
+function pdraw(){const p=$('practice');if(!deck.length){p.hidden=true;return}p.hidden=false;
+ if(pi>=deck.length){p.innerHTML=`<div class="ph"><span>Practice finished</span><button class="s" type="button" data-p="close">Close</button></div><h3>You went through ${deck.length} questions.</h3><div class="act"><button class="b" type="button" data-p="again">Go again</button><button class="b o" type="button" data-p="review">Practice only the ones to review</button></div>`;return}
+ const q=deck[pi];p.innerHTML=`<div class="ph"><span>Practice: question ${pi+1} of ${deck.length}</span><button class="s" type="button" data-p="close">Close</button></div>${tags(q)}<h3>${esc(q.q)}</h3>${shown?`<div class="pa">${esc(q.a)}</div><div class="act"><button class="b" type="button" data-p="got">Got it, next</button><button class="b o" type="button" data-p="rev">Review again, next</button></div>`:`<div class="act"><button class="b" type="button" data-p="show">Show answer</button><button class="b o" type="button" data-p="skip">Skip</button></div><p class="note" style="margin:12px 0 0">Answer out loud or on paper first.</p>`}`}
+function start(list){deck=list.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pi=0;shown=false;pdraw();if(deck.length)$('practice').scrollIntoView({block:'start'})}
+$('go-practice').addEventListener('click',()=>start(cur));
+$('go-random').addEventListener('click',()=>{if(!cur.length)return;const q=cur[Math.floor(Math.random()*cur.length)],el=$('q-'+q.id);document.querySelectorAll('.q[open]').forEach(d=>d.open=false);el.scrollIntoView({block:'center'});el.querySelector('summary').focus()});
+$('practice').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.p,q=deck[pi];
+ if(a==='close'){deck=[];draw()}else if(a==='show')shown=true;else if(a==='skip'){pi++;shown=false}
+ else if(a==='got'||a==='rev'){st[q.id]=a;save();stats();pi++;shown=false}
+ else if(a==='again'){start(deck);return}else if(a==='review'){start(QS.filter(x=>st[x.id]==='rev'));if(!deck.length)draw();return}
+ pdraw()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',cur.map(q=>({Topic:TOP[q.t],Difficulty:DF[q.d],Companies:q.c.map(c=>CO[c]||c).join(', '),Source:SRC[q.s],Question:q.q,Answer:q.a,Status:st[q.id]==='got'?'Got it':st[q.id]==='rev'?'To review':''}))));
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware theory lab</title>
+<meta name="claude:search" content="An interactive study page for hardware engineering internship interviews. Each topic pairs tabbed theory notes, key equations, interview angles and a self-check quiz with a live simulator, plus progress tracking: beam deflection, ladder statics, stress-strain curves, thermal resistance networks, tolerance stackups, process cost curves, Cpk and control charts, line balancing, PID step response, RC filter Bode plots, power regulators and a two-link robot arm. Like an engineering textbook crossed with a lab bench of sliders and graphs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0c12,#e7eaf5);--mute:light-dark(#545b6e,#9aa3bb);
+--pale:light-dark(#eef2ff,#131a31);--line:light-dark(#d3daf0,#28304d);--blue:light-dark(#1240e0,#7f9cff);
+--org:light-dark(#d9480f,#ff9f5a);--warn:light-dark(#c92a0e,#ff7a5c);--ok:light-dark(#0b7a3b,#4fd18a);--strip:#1240e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:6px}
+h3{font-size:18px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 10px}ul{margin:0 0 10px;padding-left:20px}li{margin:3px 0}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--strip);color:#fff}
+header p{max-width:760px;font-size:17px;opacity:.95;margin-top:12px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.roles button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:22px;padding:10px 16px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.roles button[aria-pressed=true]{background:#fff;color:#1240e0;border-color:#fff}
+.order{margin-top:16px;font-size:15px;min-height:24px}
+.order a{color:#fff;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--pale)}
+nav a.core{color:var(--blue);font-weight:700}
+.scroll{overflow-x:auto}
+.topic:nth-of-type(even){background:var(--pale)}
+.lead{font-size:17px;color:var(--mute);max-width:760px;margin-bottom:18px}
+.badge{display:none;background:var(--blue);color:var(--bg);font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:12px;margin-bottom:10px}
+.topic.core .badge{display:inline-block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.notes{font-size:16px}
+.notes h3:first-child{margin-top:0}
+.eq{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;background:var(--bg);border-left:3px solid var(--blue);padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.topic:nth-of-type(odd) .eq{background:var(--pale)}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+@media(min-width:901px){.lab{position:sticky;top:64px}}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px;margin-bottom:12px}
+.c{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mute)}
+.c span{display:flex;justify-content:space-between;gap:8px}
+.c output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ck{flex-direction:row;align-items:center;gap:10px;min-height:44px;color:var(--ink)}
+.ck input{width:20px;height:20px;accent-color:var(--blue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue)}
+select{font:16px Inter,sans-serif;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+button.b{font:600 14px Inter,sans-serif;padding:10px 14px;border-radius:8px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;min-height:44px}
+button.b:hover{background:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+svg.p{width:100%;display:block;overflow:visible}
+svg .g{stroke:var(--line);stroke-width:1}
+svg .tk,svg .al{fill:var(--mute);font:12px Inter,sans-serif}
+svg .lb{fill:var(--ink);font:600 12px Inter,sans-serif}
+svg .s1{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .s2{stroke:var(--org);stroke-width:2.4;fill:none}
+svg .s3{stroke:var(--ink);stroke-width:2;fill:none}
+svg .s4{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+svg .s5{stroke:var(--warn);stroke-width:2.2;fill:none}
+svg .ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4;fill:none}
+svg .bad{stroke:var(--warn);stroke-width:1.6;stroke-dasharray:6 3;fill:none}
+svg .v2{stroke:var(--org);stroke-width:1.6;stroke-dasharray:3 3;fill:none}
+svg .fb{fill:var(--warn);opacity:.28}
+svg .fa{fill:var(--blue);opacity:.14}
+svg .bar{fill:var(--blue);opacity:.75}
+svg .barb{fill:var(--warn);opacity:.85}
+svg .d1{fill:var(--blue)}svg .d2{fill:var(--warn)}svg .d3{fill:var(--ink)}
+svg .ws{fill:var(--blue);opacity:.08;stroke:var(--blue);stroke-opacity:.4}
+svg .arm{stroke:var(--ink);stroke-width:9;stroke-linecap:round}
+svg .jt{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+svg .ar{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .arw{stroke:var(--warn);stroke-width:2.6;fill:none}
+svg .arg{stroke:var(--ok);stroke-width:2.6;fill:none}
+svg .solid{fill:var(--pale);stroke:var(--mute)}
+svg .lad{stroke:var(--org);stroke-width:7;stroke-linecap:round}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px}
+.r{background:var(--pale);border-radius:10px;padding:8px 12px}
+.r span{display:block;font-size:13px;color:var(--mute)}
+.r b{font:600 20px "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.r b.w{color:var(--warn)}.r b.o{color:var(--ok)}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px;position:relative}
+.br{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.trk{position:relative;height:26px;background:var(--pale);border-radius:6px}
+.fill{height:100%;background:var(--blue);border-radius:6px}
+.fill.w{background:var(--warn)}.fill.o{background:var(--ok)}
+.mark{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink)}
+.br em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute)}
+textarea{width:100%;min-height:110px;font:16px/1.5 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.mynotes{margin-top:18px}
+.mynotes label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+footer{font-size:14px;color:var(--mute)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.prog{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:20px;display:grid;justify-items:center;text-align:center;gap:6px}
+.ring{width:132px;height:132px;transform:rotate(-90deg)}
+.rb{fill:none;stroke:rgba(255,255,255,.2);stroke-width:11}
+.rf{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .5s}
+.pt{margin-top:-96px;height:90px;display:grid;align-content:center}
+.pt b{font:700 34px "Space Grotesk",sans-serif;line-height:1}.pt span{font-size:13px;opacity:.9;max-width:90px}
+.pq{margin:6px 0 4px;font-size:15px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;background:#fff;color:#1240e0;border-radius:10px;font-weight:600;text-decoration:none}
+.cards-band{padding-block:28px;background:var(--pale)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{grid-template-columns:minmax(0,1fr);padding:12px}.card svg{grid-row:auto;width:38px;height:38px}}
+.card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:14px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--blue)}
+.card svg{grid-row:span 2;width:44px;height:44px;stroke:var(--blue);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;background:var(--pale);border-radius:10px;padding:5px}
+.card .ct{font-weight:600;font-size:15px;line-height:1.2}
+.card .cs{font-size:13px;color:var(--mute)}
+.card.done .cs{color:var(--ok);font-weight:600}
+.card.core{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.card.dim{opacity:.55}
+.nbar{height:3px;background:var(--line)}.nbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+nav a.on{background:var(--blue);color:var(--bg)}
+nav a.dn::after{content:" ✓";color:var(--ok)}nav a.on.dn::after{color:inherit}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.thead .lead{margin:0}
+.st{flex:none}.st[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 6px;padding-bottom:4px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;font:600 14px Inter,sans-serif;padding:10px 14px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
+.tabs button.qt{color:var(--org)}.tabs button.qt[aria-selected=true]{border-bottom-color:var(--org)}
+.panel{animation:fi .2s}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lh{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 12px;gap:8px}
+.lh b{font:600 13px Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:8px}
+.lh b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.lh button{font:600 13px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.lab{box-shadow:0 10px 30px -18px rgba(18,64,224,.45)}
+.qq{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.topic:nth-of-type(odd) .qq{background:var(--pale)}
+.qq p{margin:0 0 10px;font-weight:600}
+.qo{display:grid;gap:8px}
+.qo button{text-align:left;font:15px Inter,sans-serif;padding:10px 12px;min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qo button:hover:not(:disabled){border-color:var(--blue)}
+.qo button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.qo button.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--bg))}
+.qo button:disabled{cursor:default}
+.qe{margin:10px 0 0!important;font-weight:400!important;font-size:15px;color:var(--mute)}
+.qs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.mynotes{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.card{transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.br{grid-template-columns:80px minmax(0,1fr) 56px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div class="hl">
+<h1>Hardware theory lab</h1>
+<p>The theory behind hardware internship interviews at Apple, Tesla, NVIDIA and SpaceX. Learn each topic, play with the simulator until the equations feel obvious, then check yourself with the quiz.</p>
+<div class="roles" id="roles"></div>
+<div class="order" id="order">Showing all 11 topics.</div>
+<div class="order">Ready to test yourself? <a href="../question-bank/">Open the question bank, 240 questions</a></div>
+</div>
+<div class="prog">
+<svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rb"/><circle cx="60" cy="60" r="50" class="rf" id="ring"/></svg>
+<div class="pt"><b id="pg-n">0</b><span>of 11 topics studied</span></div>
+<p class="pq">Quiz score <b id="pg-q">0 of 33</b></p>
+<a class="go" id="go" href="#beams">Start with Beams and stress</a>
+</div>
+</div>
+</header>
+<section class="band cards-band"><div class="wrap"><div class="cards" id="cards"></div></div></section>
+
+<nav><div class="scroll" id="nav"></div><div class="nbar"><i id="nbar"></i></div></nav>
+
+<!-- BEAMS -->
+<section class="band topic" id="beams">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Beams and stress: stiffness grows with height cubed</h2>
+<p class="lead">The most asked mechanical topic. Expect to rank cross sections, compare materials and answer "what happens if you double it" without a calculator.</p>
+<div class="grid">
+<div class="notes">
+<h3>The idea</h3>
+<p>A beam carries load by bending. The bending moment M peaks at the wall of a cantilever and at the center of a simply supported beam. Stress is zero at the neutral axis and largest at the outer fibers, so material far from the center does most of the work. That is why I-beams and tubes beat solid bars per kilogram.</p>
+<h3>Equations to know</h3>
+<div class="eq">σ = M·c / I</div>
+<p>c is the distance from the neutral axis to the outer fiber. I is the area moment of inertia.</p>
+<div class="eq">Rectangle: I = b·h³ / 12 &nbsp;&nbsp; Solid round: I = π·d⁴ / 64</div>
+<div class="eq">Cantilever, end load: δ = F·L³ / (3·E·I), M<sub>max</sub> = F·L</div>
+<div class="eq">Simply supported, center load: δ = F·L³ / (48·E·I), M<sub>max</sub> = F·L / 4</div>
+<div class="eq">Cantilever, uniform load w: δ = w·L⁴ / (8·E·I)</div>
+<div class="eq">Torsion: τ = T·r / J, J = π·d⁴ / 32 &nbsp;&nbsp; Buckling: P<sub>cr</sub> = π²·E·I / (K·L)²</div>
+<p>All deflection formulas come from integrating E·I·y″ = M(x) twice and applying boundary conditions.</p>
+<h3>Scaling rules for "double it" questions</h3>
+<ul>
+<li>Double the length: cantilever deflection ×8, stress ×2.</li>
+<li>Double the height: deflection ÷8, stress ÷4.</li>
+<li>Double the width: deflection ÷2, stress ÷2.</li>
+<li>Steel to aluminum, same shape: deflection ×2.9, because E drops from 200 to 69 GPa, and mass ÷2.9.</li>
+</ul>
+<h3>How interviewers test it</h3>
+<p>Apple has asked: an aluminum beam 2a × 2b or a steel beam a × b sticks out of a cliff, which do you grab? Work it out. The aluminum I is 16 times larger, because 2a·(2b)³ = 16·a·b³. E is about one third, so aluminum is about 5.5 times stiffer. Section modulus I/c grows 8 times and yield strengths are similar, so aluminum is also stronger. It weighs about 1.4 times more.</p>
+<p>Tesla has asked candidates to rank cantilever deflection across cross sections. Compare I values, and remember a plank on edge beats the same plank flat by (h/b)².</p>
+<h3>Notes to write</h3>
+<ul>
+<li>Derive cantilever tip deflection by integrating the moment equation.</li>
+<li>Explain why bending stress is zero at the neutral axis.</li>
+<li>When does buckling govern instead of yield?</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="beam-c"></div>
+<div class="btns"><button class="b" id="beam-swap" type="button">Swap b and h</button></div>
+<svg class="p" id="beam-p" height="250" role="img" aria-label="Deflected shape of the beam"></svg>
+<div class="read" id="beam-r"></div>
+<p class="hint">Try it: set a flat plank (b = 40, h = 4), note the deflection, then swap b and h.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-beams">Your notes (saved in this browser)</label><textarea id="n-beams"></textarea></div>
+</div>
+</section>
+
+<!-- STATICS -->
+<section class="band topic" id="statics">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Statics and free body diagrams: forces and moments sum to zero</h2>
+<p class="lead">Every hand calculation starts with a clean FBD. Tesla has asked candidates to draw FBDs of their own project parts.</p>
+<div class="grid">
+<div class="notes">
+<h3>The idea</h3>
+<p>A body at rest satisfies ΣF = 0 in each direction and ΣM = 0 about any point. Isolate the body, replace each contact with its reaction, then take moments about the point where the most unknowns pass, so they drop out.</p>
+<h3>Supports and their reactions</h3>
+<ul>
+<li>Pin: two force components, no moment.</li>
+<li>Roller or frictionless surface: one force normal to the surface.</li>
+<li>Fixed support: two forces plus a moment.</li>
+<li>Cable or rope: tension along the cable only.</li>
+<li>Two-force member: force acts along the line joining its two pins.</li>
+</ul>
+<h3>Friction</h3>
+<div class="eq">F ≤ μ<sub>s</sub>·N</div>
+<p>Static friction takes whatever value equilibrium needs, up to μ<sub>s</sub>·N. Slip is impending when it reaches that limit. Kinetic friction μ<sub>k</sub> is usually a bit lower.</p>
+<h3>The ladder problem</h3>
+<p>Ladder on a rough floor against a smooth wall. Moments about the base give the wall force, and floor friction must balance it.</p>
+<div class="eq">N<sub>wall</sub> = (W/2 + P·a)·cot θ</div>
+<div class="eq">μ<sub>required</sub> = N<sub>wall</sub> / (W + P)</div>
+<p>A steeper ladder needs less friction. Climbing higher needs more, which is why ladders slip when you are near the top.</p>
+<h3>How interviewers test it</h3>
+<ul>
+<li>Box pushed at height h: does it slide or tip? It tips first if μ > (width/2) / h.</li>
+<li>Pulley and cable systems, trusses by the method of joints.</li>
+<li>How a bolted joint carries shear: preload clamps the plates and friction carries the load.</li>
+<li>Statically determinate or not: count unknowns against equations (3 in 2D, 6 in 3D).</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>FBD of a phone on a table being pushed sideways.</li>
+<li>Derive the tip-versus-slide condition for a box.</li>
+<li>FBD of the main part in your best project.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="lad-c"></div>
+<svg class="p" id="lad-d" height="250" role="img" aria-label="Ladder free body diagram"></svg>
+<svg class="p" id="lad-p" height="210" role="img" aria-label="Required friction versus ladder angle"></svg>
+<div class="read" id="lad-r"></div>
+</div>
+</div>
+<div class="mynotes"><label for="n-statics">Your notes (saved in this browser)</label><textarea id="n-statics"></textarea></div>
+</div>
+</section>
+
+<!-- MATERIALS -->
+<section class="band topic" id="materials">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Materials: stiffness comes from the material, strength from processing</h2>
+<p class="lead">Know the stress-strain curve by heart, plus E and density for five common materials.</p>
+<div class="grid">
+<div class="notes">
+<h3>The stress-strain curve</h3>
+<ul>
+<li>Elastic region: straight line with slope E. Unloading returns to zero.</li>
+<li>Yield strength σ<sub>y</sub>: where permanent deformation starts, usually found with the 0.2% offset line.</li>
+<li>Strain hardening: stress keeps rising as dislocations tangle.</li>
+<li>Ultimate tensile strength (UTS): peak engineering stress, then necking starts.</li>
+<li>Fracture: ductile metals stretch a lot first. Brittle materials such as glass, ceramics and cast iron break at the top of the elastic line.</li>
+</ul>
+<div class="eq">Toughness = area under the curve &nbsp;&nbsp; Resilience = σ<sub>y</sub>² / (2E)</div>
+<h3>Stiffness versus strength</h3>
+<p>E barely changes with alloy or heat treatment, so all steels have E ≈ 200 GPa. Strength changes a lot with alloy and processing. Steel, aluminum and titanium have almost the same E/ρ, so for stiffness per kilogram, geometry matters more than which metal you pick.</p>
+<h3>Fatigue, creep and expansion</h3>
+<ul>
+<li>Fatigue: steel has an endurance limit near 0.5 × UTS. Aluminum has none, so it eventually fails at any cyclic stress. Cracks start at stress concentrations and rough surfaces.</li>
+<li>Creep: plastics creep at room temperature. Metals creep above about 0.4 of their melting temperature.</li>
+<li>Thermal expansion in µm/m·K: aluminum 23, steel 12, glass 8, ABS about 90. Mismatched parts need room to move.</li>
+</ul>
+<h3>Plastics</h3>
+<p>Thermoplastics remelt and can be molded: ABS (cheap, easy), PC (tough, clear), nylon (strong, absorbs moisture), POM (low friction gears). Thermosets cure once and cannot be remelted. Above the glass transition temperature, stiffness drops sharply.</p>
+<h3>How interviewers test it</h3>
+<ul>
+<li>Aluminum or steel for a bracket, and why.</li>
+<li>Why a paperclip breaks after bending it back and forth.</li>
+<li>Hardness tests (Rockwell, Vickers) and how hardness relates to strength.</li>
+<li>Anodizing versus paint versus powder coat.</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Sketch curves for steel, aluminum and glass, and label each point.</li>
+<li>Explain the 0.2% offset method.</li>
+<li>Memorize the table under the graph.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="mat-c"></div>
+<svg class="p" id="mat-p" height="290" role="img" aria-label="Stress-strain curves"></svg>
+<div class="scroll"><table class="stack" id="mat-t"></table></div>
+<p class="hint">Curves are idealized from typical handbook values, about.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-materials">Your notes (saved in this browser)</label><textarea id="n-materials"></textarea></div>
+</div>
+</section>
+
+<!-- THERMAL -->
+<section class="band topic" id="thermal">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Heat transfer: temperature drop equals heat flow times resistance</h2>
+<p class="lead">Asked at Apple more than any other topic in candidate reports, and the core of NVIDIA thermal interviews.</p>
+<div class="grid">
+<div class="notes">
+<h3>The idea</h3>
+<p>Heat flows through resistances in series, exactly like current through resistors. Find the biggest resistance in the chain and you know where to spend effort.</p>
+<div class="eq">ΔT = Q × R</div>
+<h3>Three modes</h3>
+<div class="eq">Conduction: R = L / (k·A)</div>
+<div class="eq">Convection: R = 1 / (h·A)</div>
+<div class="eq">Radiation: q = ε·σ·A·(T⁴ − T<sub>∞</sub>⁴)</div>
+<ul>
+<li>k in W/m·K: copper 400, aluminum 200, steel 50, thermal paste 1 to 12, plastic 0.2, air 0.026.</li>
+<li>h in W/m²·K: natural air 5 to 25, forced air 25 to 250, liquid 500 to 10,000.</li>
+<li>Radiation matters when convection is weak, such as fanless devices, space and vacuum.</li>
+</ul>
+<h3>Transient cooling (lumped capacitance)</h3>
+<p>If the Biot number h·L/k is below 0.1, the object stays at one uniform temperature and cools exponentially.</p>
+<div class="eq">T(t) = T<sub>∞</sub> + (T<sub>0</sub> − T<sub>∞</sub>)·e<sup>−t/τ</sup>, τ = m·c / (h·A)</div>
+<h3>Heat sinks and interfaces</h3>
+<p>Fins add area, but long thin fins lose efficiency because their tips run cooler. Two flat metal surfaces touch only at peaks, leaving air gaps, so thermal paste or pads fill them.</p>
+<h3>Fluids you should also know</h3>
+<ul>
+<li>Reynolds number Re = ρ·V·D / μ. Pipe flow is laminar below about 2,300.</li>
+<li>Bernoulli: p + ½·ρ·V² + ρ·g·z is constant along a streamline without losses.</li>
+<li>Pressure drop grows with V². A fan runs where its curve meets the system curve.</li>
+</ul>
+<h3>How interviewers test it</h3>
+<ul>
+<li>NVIDIA: draw the thermal circuit from chip to air and find the junction temperature.</li>
+<li>Apple: how long a cup of coffee takes to cool, and what changes on Mars. Mars air is about 600 Pa, so convection nearly vanishes and radiation dominates. Water also boils near 0 °C at that pressure, so the coffee would boil and evaporate.</li>
+<li>Why a phone feels hot: skin contact limits are around 43 to 45 °C.</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Draw the resistance network for a laptop CPU.</li>
+<li>Derive the lumped capacitance equation from an energy balance.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="th-c"></div>
+<svg class="p" id="th-p" height="240" role="img" aria-label="Temperature at each node of the thermal path"></svg>
+<div class="read" id="th-r"></div>
+<h3>Coffee cooling</h3>
+<div class="btns"><button class="b" type="button" id="earth">Kitchen on Earth</button><button class="b" type="button" id="mars">Surface of Mars</button></div>
+<div class="ctrls" id="cool-c"></div>
+<svg class="p" id="cool-p" height="220" role="img" aria-label="Coffee temperature over time"></svg>
+<div class="read" id="cool-r"></div>
+<p class="hint">Model: 0.3 kg of coffee, 0.03 m² of surface, starting at 85 °C. Boiling at low pressure is not modeled.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-thermal">Your notes (saved in this browser)</label><textarea id="n-thermal"></textarea></div>
+</div>
+</section>
+
+<!-- TOLERANCES -->
+<section class="band topic" id="tolerances">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Tolerance stackups: worst case is safe, RSS is realistic</h2>
+<p class="lead">Every assembly has a gap that must stay open. A stackup tells you how much the parts can vary before it closes.</p>
+<div class="grid">
+<div class="notes">
+<h3>The idea</h3>
+<p>No dimension comes out exact. A stackup adds the variation of every part along a chain to predict the range of a critical gap or fit.</p>
+<h3>Two methods</h3>
+<div class="eq">Worst case: T<sub>gap</sub> = Σ |t<sub>i</sub>|</div>
+<div class="eq">RSS: T<sub>gap</sub> = √(Σ t<sub>i</sub>²)</div>
+<p>Worst case guarantees 100% fit but forces tight, expensive tolerances. RSS assumes independent, centered, normal variation. If each tolerance is ±3σ, RSS covers about 99.73% of assemblies. RSS gets risky when processes drift off center.</p>
+<h3>Steps for any stackup</h3>
+<ol>
+<li>Draw the loop from one side of the gap to the other through every part.</li>
+<li>Give each dimension a + or − direction.</li>
+<li>Sum the nominals to get the nominal gap.</li>
+<li>Sum the tolerances both ways.</li>
+<li>Compare against the requirement and decide which tolerance to tighten.</li>
+</ol>
+<h3>GD&amp;T essentials</h3>
+<ul>
+<li>Datums A, B and C constrain all 6 degrees of freedom, using the 3-2-1 principle.</li>
+<li>Position tolerance gives a round zone. It has 57% more area than the square zone from ± coordinates.</li>
+<li>Maximum material condition (MMC) adds bonus tolerance as a hole grows past its smallest size.</li>
+<li>Know flatness, parallelism, perpendicularity, profile of a surface and runout.</li>
+<li>Fits: clearance, transition and interference, such as a press fit H7/p6.</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Do a 3 part stack by hand using both methods.</li>
+<li>Explain why GD&amp;T beats ± tolerances for hole patterns.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="tol-c"></div>
+<div class="btns"><button class="b" type="button" id="tol-re">Build 20,000 more</button></div>
+<svg class="p" id="tol-p" height="260" role="img" aria-label="Histogram of simulated gaps"></svg>
+<div class="read" id="tol-r"></div>
+<p class="hint">Each run builds 20,000 random assemblies: a housing minus a stack of parts.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-tolerances">Your notes (saved in this browser)</label><textarea id="n-tolerances"></textarea></div>
+</div>
+</section>
+
+<!-- MANUFACTURING -->
+<section class="band topic" id="manufacturing">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Manufacturing processes: tooling cost decides the winner at each volume</h2>
+<p class="lead">"How was this made?" is a standard Apple question. Know each process's limits and its design rules.</p>
+<div class="grid">
+<div class="notes">
+<h3>The idea</h3>
+<p>Cost per part = tooling ÷ volume + unit cost. Low volumes favor no-tooling processes. High volumes justify expensive tools that make each part cheap.</p>
+<h3>Processes and their design rules</h3>
+<ul>
+<li>Injection molding: tools cost $5k to $100k+, cycles take 15 to 60 s. Keep walls uniform at 1 to 3 mm, add 1 to 2° of draft, keep ribs at most 60% of the wall, and avoid undercuts or pay for slides.</li>
+<li>CNC machining: no tooling, ±0.025 mm is typical. Inside corners keep the tool radius, and deep narrow pockets cost a lot.</li>
+<li>Die casting: aluminum, zinc or magnesium at high volume. Watch for porosity and add draft. Tesla's large castings replace dozens of stamped parts.</li>
+<li>Sheet metal: bend radius at least the thickness, holes at least 2 thicknesses from a bend.</li>
+<li>Stamping and extrusion: cheap per part. Extrusion only makes constant cross sections.</li>
+<li>Forging gives strength through grain flow. 3D printing suits prototypes and complex shapes.</li>
+</ul>
+<h3>Molding defects</h3>
+<table class="stack">
+<thead><tr><th>Defect</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Sink marks</td><td>Thick sections shrink as they cool</td><td>Core out, use ribs, keep walls uniform</td></tr>
+<tr><td>Warp</td><td>Uneven cooling or wall thickness</td><td>Uniform walls, balanced cooling</td></tr>
+<tr><td>Short shot</td><td>Plastic freezes before filling</td><td>Raise pressure or temperature, add vents, move the gate</td></tr>
+<tr><td>Flash</td><td>Plastic leaks at the parting line</td><td>More clamp force, repair the tool</td></tr>
+<tr><td>Knit lines</td><td>Flow fronts meet and fuse weakly</td><td>Move the gate, raise melt temperature</td></tr>
+</tbody>
+</table>
+<h3>Joining and finishing</h3>
+<p>Joining: screws, rivets, MIG, TIG, laser and spot welding, adhesives, ultrasonic welding, snap fits and heat staking. Finishing: anodizing (type II decorative, type III hard), bead blasting, powder coat, PVD and plating.</p>
+<h3>DFM and DFA rules</h3>
+<ul>
+<li>Cut part count. Each part you remove saves tooling, inventory and assembly time.</li>
+<li>Make parts self-locating and assemble from one direction.</li>
+<li>Use standard fasteners and loosen any tolerance that does not matter.</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Sketch a mold: cavity, core, gate, runner, ejector pins, parting line.</li>
+<li>List how an aluminum laptop body is made: extruded or rolled billet, CNC, bead blast, anodize.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="mfg-c"></div>
+<svg class="p" id="mfg-p" height="280" role="img" aria-label="Cost per part versus volume for five processes"></svg>
+<div class="scroll"><table class="stack" id="mfg-t"></table></div>
+<p class="hint">Illustrative costs for a palm-sized plastic part. Real quotes vary widely.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-manufacturing">Your notes (saved in this browser)</label><textarea id="n-manufacturing"></textarea></div>
+</div>
+</section>
+
+<!-- QUALITY -->
+<section class="band topic" id="quality">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>SPC and Cpk: a stable process can still miss the spec</h2>
+<p class="lead">Process and manufacturing interns get asked how they would find why yield dropped. Statistics is the toolkit.</p>
+<div class="grid">
+<div class="notes">
+<h3>Capability</h3>
+<div class="eq">Cp = (USL − LSL) / (6σ)</div>
+<div class="eq">Cpk = min(USL − μ, μ − LSL) / (3σ)</div>
+<p>Cp measures spread only. Cpk also penalizes a process that sits off center. Rough guide: Cpk 1.0 gives about 1,350 ppm out on the near side, 1.33 gives about 32 ppm, and 1.67 gives under 1 ppm. Many companies require 1.33 or better.</p>
+<h3>Control charts</h3>
+<p>An X-bar chart plots subgroup averages with limits at μ ± 3σ/√n, computed from process data. Control limits describe the process, and spec limits describe the customer need. Never mix them up.</p>
+<p>Western Electric rules flag special causes: one point beyond 3σ, 8 points in a row on one side of center, 6 points trending, or 2 of 3 beyond 2σ.</p>
+<h3>Root cause tools</h3>
+<ul>
+<li>5 Whys and the fishbone diagram: man, machine, method, material, measurement, environment.</li>
+<li>Pareto chart: fix the few defect types that make up most failures.</li>
+<li>8D: team, describe, contain, root cause, correct, verify, prevent, close.</li>
+<li>DOE: change several factors in a planned way to find main effects and interactions.</li>
+<li>FMEA: risk priority number RPN = severity × occurrence × detection.</li>
+<li>Gauge R&amp;R: under 10% of tolerance is good, 10 to 30% is marginal.</li>
+</ul>
+<div class="eq">Rolled throughput yield = Y<sub>1</sub> × Y<sub>2</sub> × … × Y<sub>n</sub></div>
+<h3>How interviewers test it</h3>
+<p>"Yield fell from 98% to 90% overnight." Contain first, then ask what changed: material lot, shift, tool, fixture or program. Split the data by those factors, Pareto the defects, and confirm the cause by turning it on and off.</p>
+<h3>Notes to write</h3>
+<ul>
+<li>Compute Cpk for μ = 10.02, σ = 0.02, spec 10 ± 0.1.</li>
+<li>Write out the 8D steps from memory.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="q-c"></div>
+<svg class="p" id="q-p" height="230" role="img" aria-label="Process distribution against spec limits"></svg>
+<div class="read" id="q-r"></div>
+<h3>X-bar control chart, subgroups of 5</h3>
+<svg class="p" id="q-cc" height="220" role="img" aria-label="Control chart"></svg>
+<p class="hint">Spec 10.00 ± 0.10 mm. Red points break a Western Electric rule. Raise the shift to see when the chart catches it.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-quality">Your notes (saved in this browser)</label><textarea id="n-quality"></textarea></div>
+</div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="band topic" id="equipment">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Equipment and production lines: the slowest station sets the pace</h2>
+<p class="lead">Equipment interns keep machines running at rate. Expect cycle time, uptime and actuator sizing questions.</p>
+<div class="grid">
+<div class="notes">
+<h3>Line flow</h3>
+<div class="eq">Takt time = available time / customer demand</div>
+<p>If any station takes longer than takt, the line cannot meet demand. That station is the bottleneck, and speeding up any other station adds nothing.</p>
+<div class="eq">Line balance efficiency = Σ station times / (n × slowest station)</div>
+<h3>Uptime</h3>
+<div class="eq">OEE = Availability × Performance × Quality</div>
+<div class="eq">Availability = MTBF / (MTBF + MTTR)</div>
+<p>World class OEE is about 85%. MTBF is mean time between failures and MTTR is mean time to repair.</p>
+<h3>Actuators</h3>
+<div class="eq">Pneumatic cylinder: F = P × A</div>
+<p>At 6 bar, a 32 mm bore gives about 480 N extending. Retracting loses the rod area. Size with a 1.5 to 2× margin for friction and pressure drop.</p>
+<div class="eq">Ball screw: F = 2π·η·T / lead</div>
+<p>Servo motors give position control, steppers give cheap open loop moves, and pneumatics give fast two position moves.</p>
+<h3>Fixtures, sensors and safety</h3>
+<ul>
+<li>3-2-1 locating: 3 points on the primary face, 2 on the secondary, 1 on the tertiary. Clamp against the locators.</li>
+<li>Poka-yoke: design the fixture so a part cannot go in wrong.</li>
+<li>Sensors: inductive and capacitive proximity, photoelectric, encoders, load cells, vision.</li>
+<li>PLCs scan inputs, run ladder logic and write outputs every few milliseconds.</li>
+<li>Safety: e-stops, light curtains, guarding and lockout tagout before any maintenance.</li>
+</ul>
+<h3>How interviewers test it</h3>
+<ul>
+<li>Cut a station's cycle from 45 s to 30 s: time study first, then remove waits, run steps in parallel, shorten moves.</li>
+<li>A machine faults every few days: log data, check air pressure, sensors, cables and wear, and change one thing at a time.</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Size a cylinder to press with 500 N at 6 bar.</li>
+<li>Sketch a 3-2-1 fixture for a rectangular block.</li>
+</ul>
+</div>
+<div class="lab">
+<h3 style="margin-top:0">Line balancing</h3>
+<div class="ctrls" id="eq-c"></div>
+<div class="bars" id="eq-b"></div>
+<div class="read" id="eq-r"></div>
+<h3>OEE</h3>
+<div class="ctrls" id="oee-c"></div>
+<div class="bars" id="oee-b"></div>
+<p class="hint">Available time: one 7.5 hour shift, 27,000 s. Dashed line: takt time, then the 85% world class OEE mark.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-equipment">Your notes (saved in this browser)</label><textarea id="n-equipment"></textarea></div>
+</div>
+</section>
+
+<!-- CONTROLS -->
+<section class="band topic" id="controls">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Controls and PID: each gain trades speed for stability</h2>
+<p class="lead">Explain what each PID term does and what breaks when it is too high. That alone covers half of intern controls interviews.</p>
+<div class="grid">
+<div class="notes">
+<h3>The PID law</h3>
+<div class="eq">u = K<sub>p</sub>·e + K<sub>i</sub>·∫e dt + K<sub>d</sub>·de/dt</div>
+<ul>
+<li>P reacts to the present error. Higher K<sub>p</sub> is faster but overshoots more, and leaves a steady-state error on plants like this one.</li>
+<li>I reacts to the accumulated past error and removes steady-state error. Too much adds overshoot and slow oscillation.</li>
+<li>D reacts to the predicted future error and adds damping. It amplifies sensor noise, so filter it and take it from the measurement to avoid a kick on setpoint steps.</li>
+</ul>
+<h3>Integrator windup</h3>
+<p>When the actuator saturates, the integrator keeps growing, then the output overshoots badly once the error flips. Fix it by clamping the integrator, back calculation or limiting its range.</p>
+<h3>Second order systems</h3>
+<div class="eq">G(s) = ω<sub>n</sub>² / (s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²)</div>
+<div class="eq">Overshoot = e<sup>−πζ/√(1−ζ²)</sup> &nbsp;&nbsp; t<sub>s</sub> ≈ 4 / (ζω<sub>n</sub>)</div>
+<p>The simulator's plant is a mass on a spring with damping: ẍ + 0.5ẋ + x = u.</p>
+<h3>Stability and frequency response</h3>
+<ul>
+<li>A system is stable when all closed-loop poles sit in the left half plane.</li>
+<li>Gain margin and phase margin come from the open-loop Bode plot. Aim for over 45° of phase margin.</li>
+<li>Root locus shows how poles move as gain rises. Nyquist handles delays and unstable plants.</li>
+</ul>
+<h3>Beyond PID</h3>
+<ul>
+<li>State space: ẋ = Ax + Bu, y = Cx. Check controllability and observability. LQR picks optimal gains.</li>
+<li>Kalman filter: blends a model prediction with noisy measurements, weighted by their uncertainty.</li>
+<li>Digital control: sample 10 to 20 times faster than the closed-loop bandwidth.</li>
+<li>Feedforward and cascade loops, such as current inside speed inside position.</li>
+<li>DC motor: speed over voltage is roughly K / (τs + 1).</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Derive the DC motor transfer function.</li>
+<li>Explain why P-only control leaves an error of k / (k + K<sub>p</sub>) here.</li>
+<li>Describe Ziegler–Nichols tuning.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="btns" id="pid-pre"></div>
+<div class="ctrls" id="pid-c"></div>
+<svg class="p" id="pid-p" height="250" role="img" aria-label="Step response"></svg>
+<svg class="p" id="pid-u" height="150" role="img" aria-label="Controller output"></svg>
+<div class="read" id="pid-r"></div>
+<p class="hint">Top: output (blue) following a unit step (dashed). Bottom: actuator command (orange) and its limits.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-controls">Your notes (saved in this browser)</label><textarea id="n-controls"></textarea></div>
+</div>
+</section>
+
+<!-- CIRCUITS -->
+<section class="band topic" id="circuits">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Circuits and power: one RC pole explains filters, timing and Bode plots</h2>
+<p class="lead">Hardware intern loops cover filters, op amps, transistors, regulators and buses, plus how you would debug a dead board.</p>
+<div class="grid">
+<div class="notes">
+<h3>Fundamentals</h3>
+<ul>
+<li>Ohm's law V = I·R. KVL: voltages around a loop sum to zero. KCL: currents into a node sum to zero.</li>
+<li>Impedance: Z<sub>C</sub> = 1 / (jωC), Z<sub>L</sub> = jωL.</li>
+</ul>
+<div class="eq">f<sub>c</sub> = 1 / (2π·R·C) &nbsp;&nbsp; τ = R·C</div>
+<p>At f<sub>c</sub> the output is −3 dB with −45° of phase. Each pole adds a slope of −20 dB per decade. A capacitor charges to 63% in one τ and 99% in 5τ.</p>
+<h3>Op amps</h3>
+<p>Golden rules with negative feedback: no current flows into the inputs, and the two inputs sit at the same voltage.</p>
+<div class="eq">Inverting gain = −R<sub>f</sub> / R<sub>in</sub> &nbsp;&nbsp; Non-inverting gain = 1 + R<sub>f</sub> / R<sub>g</sub></div>
+<h3>Transistors</h3>
+<ul>
+<li>MOSFET switch: on when V<sub>gs</sub> exceeds the threshold. Conduction loss is I²·R<sub>ds(on)</sub>. Use a low-side N-channel for simple loads.</li>
+<li>BJT: I<sub>c</sub> = β·I<sub>b</sub>.</li>
+<li>Put a flyback diode across motors, relays and solenoids.</li>
+</ul>
+<h3>Power</h3>
+<div class="eq">LDO loss = (V<sub>in</sub> − V<sub>out</sub>) × I</div>
+<p>An LDO is quiet and simple but wastes the voltage difference as heat. A buck converter switches an inductor and reaches 85 to 95% efficiency, at the cost of ripple and noise. Place a 100 nF decoupling capacitor at every IC power pin, plus bulk capacitance nearby.</p>
+<h3>Buses</h3>
+<ul>
+<li>I²C: 2 wires, open drain, needs pull-ups, devices have addresses, 100 or 400 kHz.</li>
+<li>SPI: 4 wires with chip select, full duplex, fast.</li>
+<li>UART: 2 wires, no clock, both sides agree on the baud rate.</li>
+<li>CAN: differential pair, robust, used in cars, with priority arbitration.</li>
+</ul>
+<h3>Debugging a board that will not power on</h3>
+<p>Inspect it visually. Measure resistance from each rail to ground for shorts. Power it from a current-limited supply. Check regulator inputs, outputs and enable pins, and look for hot spots.</p>
+<h3>Notes to write</h3>
+<ul>
+<li>Sketch the Bode plot of an RC low pass by hand.</li>
+<li>Explain why I²C needs pull-up resistors.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="rc-c"></div>
+<svg class="p" id="rc-m" height="220" role="img" aria-label="Magnitude response"></svg>
+<svg class="p" id="rc-ph" height="170" role="img" aria-label="Phase response"></svg>
+<div class="read" id="rc-r"></div>
+<h3>LDO or buck converter</h3>
+<div class="ctrls" id="pw-c"></div>
+<div class="bars" id="pw-b"></div>
+<div class="read" id="pw-r"></div>
+<p class="hint">LDO temperature rise assumes 50 K/W from junction to air, typical of a small SOT-223 package on a board.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-circuits">Your notes (saved in this browser)</label><textarea id="n-circuits"></textarea></div>
+</div>
+</section>
+
+<!-- ROBOTICS -->
+<section class="band topic" id="robotics">
+<div class="wrap">
+<span class="badge">Core for your role</span>
+<h2>Robot arms: kinematics maps joint angles to where the hand goes</h2>
+<p class="lead">Expect to derive two-link kinematics on a whiteboard, explain singularities and size a joint motor.</p>
+<div class="grid">
+<div class="notes">
+<h3>Forward kinematics</h3>
+<div class="eq">x = L<sub>1</sub>·cos θ<sub>1</sub> + L<sub>2</sub>·cos(θ<sub>1</sub> + θ<sub>2</sub>)</div>
+<div class="eq">y = L<sub>1</sub>·sin θ<sub>1</sub> + L<sub>2</sub>·sin(θ<sub>1</sub> + θ<sub>2</sub>)</div>
+<h3>Inverse kinematics</h3>
+<div class="eq">cos θ<sub>2</sub> = (x² + y² − L<sub>1</sub>² − L<sub>2</sub>²) / (2·L<sub>1</sub>·L<sub>2</sub>)</div>
+<div class="eq">θ<sub>1</sub> = atan2(y, x) − atan2(L<sub>2</sub>·sin θ<sub>2</sub>, L<sub>1</sub> + L<sub>2</sub>·cos θ<sub>2</sub>)</div>
+<p>Two answers, elbow up and elbow down, unless the target is out of reach, which happens when |cos θ<sub>2</sub>| exceeds 1.</p>
+<h3>Jacobian and singularities</h3>
+<p>The Jacobian J maps joint speeds to hand speeds. For this arm, det J = L<sub>1</sub>·L<sub>2</sub>·sin θ<sub>2</sub>. When the arm is fully stretched or folded, sin θ<sub>2</sub> = 0, the arm loses a direction of motion, and joint speeds blow up near that pose.</p>
+<div class="eq">Static joint torques: τ = Jᵀ·F</div>
+<h3>Bigger robots</h3>
+<ul>
+<li>Denavit–Hartenberg parameters and 4×4 homogeneous transforms chain links together.</li>
+<li>Rotations: matrices, Euler angles (watch gimbal lock) and quaternions.</li>
+<li>Dynamics: τ = M(q)·q̈ + C(q, q̇)·q̇ + g(q).</li>
+</ul>
+<h3>Sizing an actuator</h3>
+<ul>
+<li>Joint torque = gravity load + inertia × angular acceleration + friction.</li>
+<li>Through a gear ratio N: motor torque = τ / (N·η) and motor speed = N × joint speed.</li>
+<li>Load inertia seen by the motor drops by N².</li>
+<li>Harmonic drives have no backlash. Planetary gearboxes are cheap. Low ratios keep joints back-drivable.</li>
+</ul>
+<h3>Sensing and planning</h3>
+<ul>
+<li>Encoders, incremental or absolute. IMUs, where gyros drift and accelerometers are noisy.</li>
+<li>Complementary and Kalman filters fuse the two.</li>
+<li>Trapezoidal velocity profiles, cubic or quintic splines, A* and RRT for paths.</li>
+</ul>
+<h3>Notes to write</h3>
+<ul>
+<li>Derive the inverse kinematics above from the law of cosines.</li>
+<li>Size a joint motor to hold 2 kg at 0.5 m with a 100:1 gearbox.</li>
+</ul>
+</div>
+<div class="lab">
+<div class="ctrls" id="arm-c"></div>
+<svg class="p" id="arm-p" height="340" role="img" aria-label="Two link arm, click to move the target" style="touch-action:none;cursor:crosshair"></svg>
+<div class="read" id="arm-r"></div>
+<p class="hint">Click or drag inside the drawing to move the target. The shaded ring is everything the arm can reach.</p>
+</div>
+</div>
+<div class="mynotes"><label for="n-robotics">Your notes (saved in this browser)</label><textarea id="n-robotics"></textarea></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">
+<p>Interview examples come from candidate reports on Glassdoor and Blind. Material, cost and process numbers are typical values for study, rounded.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(v,p=3)=>{if(!isFinite(v))return'∞';const a=Math.abs(v);if(a===0)return'0';if(a>=1e6)return+(v/1e6).toPrecision(p)+'M';if(a>=1e4)return+(v/1e3).toPrecision(p)+'k';if(a<1e-3)return v.toExponential(1);return String(+v.toPrecision(p))};
+const D={};
+function ctl(box,list){$(box).innerHTML=list.map(d=>{D[d.id]=d;
+ if(d.opts)return`<label class="c"><span>${d.label}</span><select id="${d.id}">${d.opts.map(o=>`<option value="${o[0]}"${o[0]===d.val?' selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+ if(d.check)return`<label class="c ck"><input type="checkbox" id="${d.id}"${d.val?' checked':''}><span>${d.label}</span></label>`;
+ return`<label class="c"><span>${d.label}<output id="${d.id}-o"></output></span><input type="range" id="${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.val}"></label>`}).join('')}
+function V(id){const e=$(id),d=D[id];if(d.opts)return e.value;if(d.check)return e.checked;let v=+e.value;if(d.log)v=10**v;return v}
+function show(id){const d=D[id];if(d.opts||d.check)return;$(id+'-o').textContent=(d.show?d.show(V(id)):fmt(V(id)))+(d.unit?' '+d.unit:'')}
+function setv(id,v){const d=D[id],e=$(id);if(d.check)e.checked=v;else e.value=d.log?Math.log10(v):v;show(id)}
+const ro=new ResizeObserver(es=>{for(const e of es)e.target._d&&e.target._d()});
+function sim(box,list,draw,svgs){ctl(box,list);const lab=$(box).closest('.lab');if(!lab._s){lab._s=[];lab.insertAdjacentHTML('afterbegin','<div class="lh"><b>Live simulator</b><button type="button">Reset</button></div>');lab.querySelector('.lh button').addEventListener('click',()=>lab._s.forEach(([l,f])=>{l.forEach(d=>setv(d.id,d.log?10**d.val:d.val));f()}))}lab._s.push([list,draw]);list.forEach(d=>{$(d.id).addEventListener(d.opts||d.check?'change':'input',()=>{show(d.id);draw()});show(d.id)});(svgs||[]).forEach(s=>{$(s)._d=draw;ro.observe($(s))});draw()}
+function read(box,rows){$(box).innerHTML=rows.map(r=>`<div class="r"><span>${r[0]}</span><b class="${r[2]===true?'w':r[2]==='ok'?'o':''}">${r[1]}</b></div>`).join('')}
+function bars(box,rows,scale,marks){$(box).innerHTML=rows.map(r=>`<div class="br"><span>${r.l}</span><div class="trk"><div class="fill ${r.c||''}" style="width:${Math.min(100,r.v/scale*100).toFixed(2)}%"></div>${(marks||[]).map(m=>`<i class="mark" style="left:${(m/scale*100).toFixed(2)}%"></i>`).join('')}</div><em>${r.t}</em></div>`).join('')}
+const nice=x=>{const p=10**Math.floor(Math.log10(x)),f=x/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p};
+const lin=(a,b,n)=>{const st=nice((b-a)/n),r=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)r.push(+v.toPrecision(10));return r};
+const kl=v=>v>=1e6?v/1e6+'M':v>=1e3?v/1e3+'k':String(+v.toPrecision(3));
+const logT=(a,b)=>{const r=[];for(let k=Math.ceil(Math.log10(a)-1e-9);k<=Math.floor(Math.log10(b)+1e-9);k++)r.push({v:10**k,l:kl(10**k)});return r};
+function plot(svg,o){
+ const W=svg.clientWidth||600,H=+svg.getAttribute('height'),m={l:56,r:14,t:14,b:40};
+ const[x0,x1]=o.x,[y0,y1]=o.y,tx=v=>o.xlog?Math.log10(v):v,ty=v=>o.ylog?Math.log10(v):v;
+ const sx=v=>m.l+(tx(v)-tx(x0))/(tx(x1)-tx(x0))*(W-m.l-m.r),sy=v=>H-m.b-(ty(v)-ty(y0))/(ty(y1)-ty(y0))*(H-m.t-m.b);
+ const P=pts=>pts.filter(p=>isFinite(p[1])&&isFinite(p[0])).map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join('');
+ const cid='cl'+svg.id;let s=`<defs><clipPath id="${cid}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>`;
+ const xt=o.xt||(o.xlog?logT(x0,x1):lin(x0,x1,Math.max(3,Math.floor((W-m.l)/90))));
+ const yt=o.yt||(o.ylog?logT(y0,y1):lin(y0,y1,o.ny||5));
+ xt.forEach(t=>{const v=t.v??t,X=sx(v);s+=`<line class="g" x1="${X}" x2="${X}" y1="${m.t}" y2="${H-m.b}"/><text class="tk" x="${X}" y="${H-m.b+16}" text-anchor="middle">${t.l??fmt(v)}</text>`});
+ yt.forEach(t=>{const v=t.v??t,Y=sy(v);s+=`<line class="g" x1="${m.l}" x2="${W-m.r}" y1="${Y}" y2="${Y}"/><text class="tk" x="${m.l-6}" y="${Y+4}" text-anchor="end">${t.l??fmt(v)}</text>`});
+ s+=`<text class="al" x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${o.xl||''}</text><text class="al" transform="translate(13 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">${o.yl||''}</text><g clip-path="url(#${cid})">`;
+ (o.rects||[]).forEach(r=>{const a=sx(r[0]),b=sx(r[1]),t=sy(r[2]),u=sy(r[3]);s+=`<rect class="${r[4]||'bar'}" x="${Math.min(a,b)}" y="${Math.min(t,u)}" width="${Math.abs(b-a)}" height="${Math.abs(u-t)}"/>`});
+ (o.fills||[]).forEach(f=>{s+=`<path class="${f.c}" d="${P(f.p)}Z"/>`});
+ (o.h||[]).forEach(h=>{const Y=sy(h.y);s+=`<line class="${h.c||'ref'}" x1="${m.l}" x2="${W-m.r}" y1="${Y}" y2="${Y}"/>`});
+ (o.v||[]).forEach(h=>{const X=sx(h.x);s+=`<line class="${h.c||'ref'}" x1="${X}" x2="${X}" y1="${m.t}" y2="${H-m.b}"/>`});
+ (o.s||[]).forEach(se=>{s+=`<path class="${se.c||'s1'}" d="${P(se.p)}"/>`});
+ (o.pts||[]).forEach(p=>{s+=`<circle class="${p.c||'d1'}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${p.r||4.5}"/>`});
+ s+='</g>';
+ (o.h||[]).filter(h=>h.l).forEach(h=>{s+=`<text class="lb" x="${W-m.r-4}" y="${sy(h.y)-5}" text-anchor="end">${h.l}</text>`});
+ (o.v||[]).filter(h=>h.l).forEach(h=>{const X=sx(h.x),r=X>W*0.7;s+=`<text class="lb" x="${r?X-5:X+5}" y="${m.t+13+(h.dy||0)}" text-anchor="${r?'end':'start'}">${h.l}</text>`});
+ (o.labels||[]).forEach(l=>{s+=`<text class="lb" x="${sx(l.x)+(l.dx||0)}" y="${sy(l.y)+(l.dy||-6)}" text-anchor="${l.a||'start'}">${l.t}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;return{sx,sy,W,H}}
+
+/* ---------- roles ---------- */
+let curRole='all',refresh=null;
+const SEC={beams:'Beams and stress',statics:'Statics and FBDs',materials:'Materials',thermal:'Heat transfer',tolerances:'Tolerance stackups',manufacturing:'Manufacturing processes',quality:'SPC and Cpk',equipment:'Equipment and lines',controls:'Controls and PID',circuits:'Circuits and power',robotics:'Robot arms'};
+const ROLES={all:{n:'All roles',s:[]},mech:{n:'Mechanical and product design',s:['beams','statics','materials','thermal','tolerances','manufacturing']},mfg:{n:'Manufacturing design',s:['manufacturing','tolerances','quality','materials','beams']},proc:{n:'Process',s:['quality','manufacturing','materials','equipment','thermal']},equip:{n:'Equipment',s:['equipment','statics','controls','beams','circuits']},ctrl:{n:'Controls',s:['controls','circuits','robotics','equipment']},robo:{n:'Robotics',s:['robotics','controls','statics','beams','circuits']},hw:{n:'Hardware and electrical',s:['circuits','thermal','controls']},therm:{n:'Thermal',s:['thermal','materials','manufacturing','beams']}};
+$('nav').innerHTML=Object.keys(SEC).map(k=>`<a href="#${k}" data-k="${k}">${SEC[k]}</a>`).join('');
+$('roles').innerHTML=Object.keys(ROLES).map(k=>`<button type="button" data-r="${k}" aria-pressed="false">${ROLES[k].n}</button>`).join('');
+function role(k){const r=ROLES[k]||ROLES.all;
+ document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
+ document.querySelectorAll('.topic').forEach(t=>t.classList.toggle('core',r.s.includes(t.id)));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('core',r.s.includes(a.dataset.k)));
+ $('order').innerHTML=r.s.length?'Study order for '+r.n+': '+r.s.map((s,i)=>`${i+1}. <a href="#${s}">${SEC[s]}</a>`).join(' &nbsp; '):'Showing all 11 topics.';
+ try{localStorage.setItem('htl-role',k)}catch(e){}curRole=k;refresh&&refresh()}
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)role(b.dataset.r)});
+let r0='all';try{r0=localStorage.getItem('htl-role')||'all'}catch(e){}
+role(r0);
+
+/* ---------- notes ---------- */
+document.querySelectorAll('.mynotes textarea').forEach(t=>{try{t.value=localStorage.getItem('htl-'+t.id)||''}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem('htl-'+t.id,t.value)}catch(e){}})});
+
+/* ---------- beams ---------- */
+const MAT={steel:{n:'Steel 1018',E:200e3,sy:370,u:440,eu:.15,ef:.25,rho:7850,c:'s3'},al:{n:'Aluminum 6061-T6',E:69e3,sy:276,u:310,eu:.08,ef:.12,rho:2700,c:'s1'},ti:{n:'Titanium Ti-6Al-4V',E:114e3,sy:880,u:950,eu:.08,ef:.14,rho:4430,c:'s2'},abs:{n:'ABS plastic',E:2.2e3,sy:40,u:43,eu:.03,ef:.15,rho:1050,c:'s4'},glass:{n:'Glass',E:70e3,u:50,ef:50/70e3,rho:2500,br:true,c:'s5'}};
+sim('beam-c',[
+ {id:'bc',label:'Support and load',opts:[['ce','Cantilever, end load'],['ss','Simply supported, center load'],['cu','Cantilever, uniform load']],val:'ce'},
+ {id:'bm',label:'Material',opts:['steel','al','ti','abs'].map(k=>[k,MAT[k].n]),val:'al'},
+ {id:'bL',label:'Length L',min:50,max:1000,step:10,val:300,unit:'mm'},
+ {id:'bF',label:'Total load F',min:1,max:2000,step:1,val:50,unit:'N'},
+ {id:'bb',label:'Width b',min:2,max:60,step:1,val:20,unit:'mm'},
+ {id:'bh',label:'Height h',min:2,max:60,step:1,val:6,unit:'mm'}],beam,['beam-p']);
+function beam(){const M=MAT[V('bm')],E=M.E,L=V('bL'),F=V('bF'),b=V('bb'),h=V('bh'),I=b*h**3/12,c=h/2,k=V('bc');let y,dm,Mm;
+ if(k==='ce'){y=x=>F*x*x*(3*L-x)/(6*E*I);dm=F*L**3/(3*E*I);Mm=F*L}
+ else if(k==='ss'){y=x=>{const u=x<=L/2?x:L-x;return F*u*(3*L*L-4*u*u)/(48*E*I)};dm=F*L**3/(48*E*I);Mm=F*L/4}
+ else{const w=F/L;y=x=>w*x*x*(6*L*L-4*L*x+x*x)/(24*E*I);dm=F*L**3/(8*E*I);Mm=F*L/2}
+ const sg=Mm*c/I,sf=M.sy/sg,p=[];for(let i=0;i<=120;i++){const x=L*i/120;p.push([x,-y(x)])}
+ plot($('beam-p'),{x:[0,L],y:[-dm*1.3,dm*.3],xl:'Position along the beam (mm)',yl:'Deflection (mm)',h:[{y:0}],s:[{p}],pts:[{x:k==='ss'?L/2:L,y:-dm}],labels:[{x:k==='ss'?L/2:L,y:-dm,t:fmt(dm)+' mm',a:k==='ss'?'middle':'end',dx:k==='ss'?0:-10,dy:20}]});
+ read('beam-r',[['Max deflection',fmt(dm)+' mm'],['Max bending stress',fmt(sg)+' MPa'],['Safety factor on yield',fmt(sf,2),sf<1.5?true:'ok'],['Area moment I',fmt(I)+' mm⁴'],['Mass per meter',fmt(b*h*1e-6*M.rho)+' kg']])}
+$('beam-swap').addEventListener('click',()=>{const b=V('bb'),h=V('bh');setv('bb',h);setv('bh',b);beam()});
+
+/* ---------- statics ---------- */
+sim('lad-c',[
+ {id:'lt',label:'Ladder angle θ',min:30,max:85,step:1,val:60,unit:'°'},
+ {id:'lmu',label:'Floor friction μ',min:0,max:1,step:.01,val:.3},
+ {id:'la',label:'Person position up the ladder',min:0,max:1,step:.01,val:.8,show:v=>Math.round(v*100)+'%'},
+ {id:'lW',label:'Ladder weight W',min:50,max:300,step:5,val:150,unit:'N'},
+ {id:'lP',label:'Person weight P',min:0,max:1000,step:10,val:700,unit:'N'}],ladder,['lad-d','lad-p']);
+function arrow(x1,y1,x2,y2,c,l,lx,ly){const a=Math.atan2(y2-y1,x2-x1),h=9;if(Math.hypot(x2-x1,y2-y1)<2)return'';return`<path class="${c}" d="M${x1},${y1}L${x2},${y2}M${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)}L${x2},${y2}L${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}"/>`+(l?`<text class="lb" x="${lx}" y="${ly}">${l}</text>`:'')}
+function ladder(){const th=V('lt')*Math.PI/180,mu=V('lmu'),a=V('la'),W=V('lW'),P=V('lP'),nw=(W/2+P*a)/Math.tan(th),nf=W+P,need=nw/nf,slip=need>mu;
+ const sv=$('lad-d'),Wd=sv.clientWidth||600,H=+sv.getAttribute('height'),fy=H-34,wx=Wd*.68,Lp=Math.min(H-70,Wd*.5),bx=wx-Lp*Math.cos(th),ty=fy-Lp*Math.sin(th),sc=90/Math.max(nf,1);
+ const px=bx+(wx-bx)*a,py=fy+(ty-fy)*a,mx=(bx+wx)/2,my=(fy+ty)/2;
+ let s=`<rect class="solid" x="${wx}" y="8" width="${Wd-wx}" height="${fy-8}"/><rect class="solid" x="0" y="${fy}" width="${Wd}" height="${H-fy}"/><line class="lad" x1="${bx}" y1="${fy}" x2="${wx}" y2="${ty}"/>`;
+ s+=arrow(bx,fy,bx,fy-nf*sc,'ar','N floor',bx-64,fy-nf*sc+4);
+ s+=arrow(bx,fy+12,bx+nw*sc,fy+12,slip?'arw':'arg','friction',bx+nw*sc+6,fy+16);
+ s+=arrow(wx,ty,wx-nw*sc,ty,'ar','N wall',wx-nw*sc-58,ty-6);
+ s+=arrow(mx,my,mx,my+W*sc,'ar','W',mx+6,my+W*sc);
+ s+=arrow(px,py,px,py+P*sc,'ar','P',px+6,py+P*sc);
+ s+=`<circle class="d2" cx="${px}" cy="${py}" r="6"/><text class="lb" x="${bx+30}" y="${fy-8}">θ</text>`;
+ sv.setAttribute('viewBox',`0 0 ${Wd} ${H}`);sv.innerHTML=s;
+ const p=[];for(let d=30;d<=85;d+=.5){const t=d*Math.PI/180;p.push([d,(W/2+P*a)/Math.tan(t)/nf])}
+ plot($('lad-p'),{x:[30,85],y:[0,1.5],xl:'Ladder angle θ (degrees)',yl:'Friction needed μ',s:[{p}],h:[{y:mu,c:'bad',l:'μ available '+mu.toFixed(2)}],pts:[{x:V('lt'),y:need,c:slip?'d2':'d1'}]});
+ read('lad-r',[['Wall force',fmt(nw)+' N'],['Friction needed',fmt(nw)+' N'],['Friction available',fmt(mu*nf)+' N'],['Result',slip?'Slips':'Holds',slip?true:'ok']])}
+
+/* ---------- materials ---------- */
+function curve(m){if(m.br)return[[0,0],[m.ef,m.u]];const ey=m.sy/m.E,p=[[0,0],[ey,m.sy]];for(let i=1;i<=60;i++){const t=i/60;p.push([ey+(m.eu-ey)*t,m.sy+(m.u-m.sy)*(1-(1-t)**2)])}for(let i=1;i<=40;i++){const t=i/40;p.push([m.eu+(m.ef-m.eu)*t,m.u*(1-.15*t*t)])}return p}
+const area=p=>{let a=0;for(let i=1;i<p.length;i++)a+=(p[i][0]-p[i-1][0])*(p[i][1]+p[i-1][1])/2;return a};
+sim('mat-c',[...Object.keys(MAT).map(k=>({id:'mk-'+k,label:MAT[k].n,check:true,val:k!=='abs'})),{id:'mz',label:'Zoom to the elastic region',check:true,val:false}],mats,['mat-p']);
+function mats(){const z=V('mz'),ks=Object.keys(MAT).filter(k=>V('mk-'+k)),xm=z?.01:.27;
+ const s=[],labels=[];ks.forEach(k=>{const m=MAT[k],p=curve(m);s.push({p,c:m.c});let e=p[p.length-1];if(e[0]>xm){const q=p.filter(q=>q[0]<=xm);e=q[q.length-1]}labels.push({x:e[0],y:e[1],t:m.n.split(' ')[0],a:'end',dy:-8})});
+ plot($('mat-p'),{x:[0,xm],y:[0,1050],xl:'Strain',yl:'Stress (MPa)',s,labels,xt:lin(0,xm,5).map(v=>({v,l:(v*100).toFixed(z?1:0)+'%'}))});
+ $('mat-t').innerHTML='<thead><tr><th>Material</th><th>E (GPa)</th><th>Yield (MPa)</th><th>UTS (MPa)</th><th>Elongation</th><th>Toughness (MJ/m³)</th><th>E/ρ</th><th>Yield/ρ</th></tr></thead><tbody>'+Object.keys(MAT).map(k=>{const m=MAT[k],r=m.rho/1000;return`<tr><td>${m.n}</td><td>${fmt(m.E/1000)}</td><td>${m.sy?m.sy:'brittle'}</td><td>${m.u}</td><td>${(m.ef*100).toFixed(m.br?2:0)}%</td><td>${fmt(area(curve(m)))}</td><td>${fmt(m.E/1000/r)}</td><td>${m.sy?fmt(m.sy/r):'n/a'}</td></tr>`}).join('')+'</tbody>'}
+
+/* ---------- thermal ---------- */
+sim('th-c',[
+ {id:'tq',label:'Chip power Q',min:5,max:400,step:5,val:150,unit:'W'},
+ {id:'trjc',label:'Junction to case R',min:.02,max:.5,step:.01,val:.1,unit:'K/W'},
+ {id:'tt',label:'Paste thickness',min:10,max:300,step:5,val:50,unit:'µm'},
+ {id:'tk',label:'Paste conductivity k',min:.5,max:12,step:.5,val:4,unit:'W/m·K'},
+ {id:'ta',label:'Contact area',min:100,max:2500,step:50,val:800,unit:'mm²'},
+ {id:'th',label:'Heat sink h',min:5,max:300,step:5,val:60,unit:'W/m²·K'},
+ {id:'tas',label:'Fin surface area',min:.02,max:1.5,step:.01,val:.4,unit:'m²'},
+ {id:'tamb',label:'Ambient air',min:15,max:50,step:1,val:30,unit:'°C'}],therm,['th-p']);
+function therm(){const Q=V('tq'),Rjc=V('trjc'),Rt=V('tt')/(V('tk')*V('ta')),Rh=1/(V('th')*V('tas')),Ta=V('tamb'),Ts=Ta+Q*Rh,Tc=Ts+Q*Rt,Tj=Tc+Q*Rjc,T=[Ta,Ts,Tc,Tj];
+ plot($('th-p'),{x:[-.3,3.3],y:[0,Math.max(120,Tj*1.12)],yl:'Temperature (°C)',xt:['Air','Heat sink','Case','Junction'].map((l,i)=>({v:i,l})),s:[{p:T.map((t,i)=>[i,t])}],pts:T.map((t,i)=>({x:i,y:t,c:i===3&&Tj>95?'d2':'d1'})),labels:T.map((t,i)=>({x:i,y:t,t:fmt(t)+' °C',a:'middle',dy:-11})),h:[{y:95,c:'bad',l:'Junction limit 95 °C'}]});
+ const big=[['heat sink to air',Rh],['paste',Rt],['junction to case',Rjc]].sort((a,b)=>b[1]-a[1])[0][0];
+ read('th-r',[['Junction temperature',fmt(Tj)+' °C',Tj>95?true:'ok'],['Sink to air R',fmt(Rh)+' K/W'],['Paste R',fmt(Rt)+' K/W'],['Total R',fmt(Rh+Rt+Rjc)+' K/W'],['Biggest resistance',big]])}
+sim('cool-c',[
+ {id:'ch',label:'Convection h',min:.5,max:50,step:.5,val:10,unit:'W/m²·K'},
+ {id:'cta',label:'Surroundings',min:-80,max:30,step:1,val:20,unit:'°C'},
+ {id:'crad',label:'Include radiation, ε = 0.9',check:true,val:true}],cool,['cool-p']);
+function cool(){const h=V('ch'),Ta=V('cta')+273.15,rad=V('crad'),m=.3,c=4186,A=.03,sb=5.67e-8,e=.9,dt=5;let T=85+273.15,t=0,t60=null;const p=[[0,85]];
+ const q0c=h*(T-Ta),q0r=rad?e*sb*(T**4-Ta**4):0;
+ while(t<24*3600){const q=h*(T-Ta)+(rad?e*sb*(T**4-Ta**4):0);T-=q*A/(m*c)*dt;t+=dt;if(t60===null&&T<=60+273.15)t60=t;if(t%120===0)p.push([t/3600,T-273.15])}
+ const tEnd=Math.min(24,Math.max(.5,(t60||24*3600)/3600*2.2));
+ plot($('cool-p'),{x:[0,tEnd],y:[Math.min(0,V('cta')-5),90],xl:'Time (hours)',yl:'Coffee (°C)',s:[{p:p.filter(q=>q[0]<=tEnd)}],h:[{y:60,c:'bad',l:'Drinkable, 60 °C'}],v:t60?[{x:t60/3600,c:'ref'}]:[]});
+ read('cool-r',[['Time to reach 60 °C',t60?(t60<3600?fmt(t60/60)+' min':fmt(t60/3600)+' h'):'over 24 h'],['Convection only τ',fmt(m*c/(h*A)/60)+' min'],['Radiation share at start',Math.round(q0r/(q0c+q0r)*100)+'%']])}
+$('earth').addEventListener('click',()=>{setv('ch',10);setv('cta',20);setv('crad',true);cool()});
+$('mars').addEventListener('click',()=>{setv('ch',.5);setv('cta',-60);setv('crad',true);cool()});
+
+/* ---------- tolerances ---------- */
+const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+sim('tol-c',[
+ {id:'sn',label:'Parts in the stack',min:2,max:10,step:1,val:4},
+ {id:'sp',label:'Each part ±',min:.005,max:.2,step:.005,val:.05,unit:'mm'},
+ {id:'sh',label:'Housing ±',min:.005,max:.3,step:.005,val:.1,unit:'mm'},
+ {id:'sg',label:'Nominal gap',min:0,max:.8,step:.01,val:.2,unit:'mm'},
+ {id:'sd',label:'Part variation',opts:[['n','Normal, tolerance = 3σ'],['u','Uniform across the tolerance']],val:'n'}],tol,['tol-p']);
+function tol(){const n=V('sn'),tp=V('sp'),th=V('sh'),g=V('sg'),un=V('sd')==='u',wc=n*tp+th,rss=Math.sqrt(n*tp*tp+th*th),N=20000,lo=g-wc*1.05,hi=g+wc*1.05,nb=50,bins=new Array(nb).fill(0);let bad=0;
+ const r=t=>un?(2*Math.random()-1)*t:gauss()*t/3;
+ for(let i=0;i<N;i++){let x=g+r(th);for(let j=0;j<n;j++)x-=r(tp);if(x<0)bad++;const b=Math.floor((x-lo)/(hi-lo)*nb);if(b>=0&&b<nb)bins[b]++}
+ const mx=Math.max(...bins)/N*100,w=(hi-lo)/nb;
+ plot($('tol-p'),{x:[lo,hi],y:[0,mx*1.25],xl:'Gap (mm)',yl:'Share of assemblies (%)',rects:bins.map((c,i)=>[lo+i*w,lo+(i+1)*w,0,c/N*100,lo+(i+.5)*w<0?'barb':'bar']),v:[{x:0,c:'bad',l:'Interference',dy:0},{x:g-wc,c:'ref',l:'Worst case',dy:16},{x:g+wc,c:'ref'},{x:g-rss,c:'v2',l:'RSS',dy:32},{x:g+rss,c:'v2'}]});
+ read('tol-r',[['Worst case gap',fmt(g-wc)+' to '+fmt(g+wc)+' mm',g-wc<0],['RSS gap',fmt(g-rss)+' to '+fmt(g+rss)+' mm',g-rss<0],['Simulated interference',(bad/N*100).toFixed(2)+'%',bad>0?true:'ok']])}
+$('tol-re').addEventListener('click',tol);
+
+/* ---------- manufacturing ---------- */
+const PROC=[{n:'3D printing',t:0,u:22,c:'s4'},{n:'CNC machining',t:300,u:18,c:'s3'},{n:'Urethane casting',t:2500,u:12,c:'s2'},{n:'Molding, aluminum tool',t:12000,u:2.2,c:'s1'},{n:'Molding, steel tool',t:45000,u:1.1,c:'s5'}];
+sim('mfg-c',[{id:'mv',label:'Production volume',min:0,max:6,step:.05,val:3,log:true,show:v=>Math.round(v).toLocaleString(),unit:'parts'}],mfg,['mfg-p']);
+function mfg(){const N=V('mv'),cost=(p,n)=>p.t/n+p.u,xs=[];for(let e=0;e<=6;e+=.05)xs.push(10**e);
+ plot($('mfg-p'),{x:[1,1e6],y:[.5,1e5],xlog:true,ylog:true,xl:'Parts made (log scale)',yl:'Cost per part ($)',xt:logT(1,1e6),yt:logT(1,1e5).map(t=>({v:t.v,l:'$'+t.l})),s:PROC.map(p=>({p:xs.map(x=>[x,cost(p,x)]),c:p.c})),v:[{x:N,c:'ref'}],labels:PROC.map(p=>({x:1.25,y:cost(p,1.25)*.75,t:p.n,dy:4}))});
+ const r=PROC.map(p=>({n:p.n,c:cost(p,N)})).sort((a,b)=>a.c-b.c);
+ $('mfg-t').innerHTML='<thead><tr><th>Process at '+Math.round(N).toLocaleString()+' parts</th><th>Cost per part</th><th>Program total</th></tr></thead><tbody>'+r.map((p,i)=>`<tr><td>${i?p.n:'<b>'+p.n+' (cheapest)</b>'}</td><td>$${p.c.toFixed(2)}</td><td>$${fmt(p.c*N)}</td></tr>`).join('')+'</tbody>'}
+
+/* ---------- quality ---------- */
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const Z=[];for(let i=0;i<25;i++){let u=0;while(!u)u=rnd();Z.push(Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd()))}
+sim('q-c',[
+ {id:'qm',label:'Process mean μ',min:9.9,max:10.1,step:.001,val:10.02,unit:'mm'},
+ {id:'qs',label:'Process σ',min:.005,max:.06,step:.001,val:.022,unit:'mm'},
+ {id:'qsh',label:'Mean shift after sample 15',min:0,max:.06,step:.002,val:.03,unit:'mm'}],qual,['q-p','q-cc']);
+function qual(){const mu=V('qm'),sg=V('qs'),L=9.9,U=10.1,pdf=x=>Math.exp(-(((x-mu)/sg)**2)/2)/(sg*Math.sqrt(2*Math.PI)),pk=pdf(mu);
+ const xs=[];for(let i=0;i<=300;i++)xs.push(9.8+.4*i/300);
+ const tail=(a,b)=>[[a,0],...xs.filter(x=>x>=a&&x<=b).map(x=>[x,pdf(x)]),[b,0]];
+ plot($('q-p'),{x:[9.8,10.2],y:[0,pk*1.18],xl:'Measured size (mm)',yl:'Density',yt:[],s:[{p:xs.map(x=>[x,pdf(x)])}],fills:[{p:tail(9.8,L),c:'fb'},{p:tail(U,10.2),c:'fb'}],v:[{x:L,c:'bad',l:'LSL'},{x:U,c:'bad',l:'USL'},{x:mu,c:'ref'}]});
+ const cp=(U-L)/(6*sg),cpk=Math.min(U-mu,mu-L)/(3*sg),ppm=(Phi((L-mu)/sg)+1-Phi((U-mu)/sg))*1e6;
+ read('q-r',[['Cp',cp.toFixed(2)],['Cpk',cpk.toFixed(2),cpk<1.33?true:'ok'],['Out of spec',ppm<1?'under 1 ppm':fmt(ppm)+' ppm'],['Yield',(100-ppm/1e4).toFixed(ppm<100?4:2)+'%']]);
+ const se=sg/Math.sqrt(5),sh=V('qsh'),ms=Z.map((z,i)=>mu+(i>=15?sh:0)+se*z),bad=ms.map(m=>Math.abs(m-mu)>3*se);
+ for(let i=7;i<25;i++){const w=ms.slice(i-7,i+1);if(w.every(m=>m>mu)||w.every(m=>m<mu))for(let j=i-7;j<=i;j++)bad[j]=true}
+ const span=Math.max(4.2*se,Math.max(...ms.map(m=>Math.abs(m-mu)))*1.15);
+ plot($('q-cc'),{x:[0,26],y:[mu-span,mu+span],xl:'Subgroup',yl:'Subgroup mean (mm)',xt:[1,5,10,15,20,25],s:[{p:ms.map((m,i)=>[i+1,m]),c:'s4'}],pts:ms.map((m,i)=>({x:i+1,y:m,c:bad[i]?'d2':'d1'})),h:[{y:mu+3*se,c:'bad',l:'UCL'},{y:mu,c:'ref'},{y:mu-3*se,c:'bad',l:'LCL'}],v:[{x:15.5,c:'v2',l:'Shift starts'}]})}
+
+/* ---------- equipment ---------- */
+const ST=['Load','Press fit','Screw','Test','Pack'],SV=[32,45,28,38,30];
+sim('eq-c',[...ST.map((s,i)=>({id:'e'+i,label:'Station '+(i+1)+': '+s,min:10,max:90,step:1,val:SV[i],unit:'s'})),{id:'ed',label:'Demand per shift',min:200,max:1500,step:10,val:600,unit:'units'}],line);
+function line(){const t=ST.map((s,i)=>V('e'+i)),takt=27000/V('ed'),mx=Math.max(...t),bi=t.indexOf(mx),sc=Math.max(takt,mx)*1.15;
+ bars('eq-b',t.map((v,i)=>({l:ST[i],v,t:v+' s',c:v>takt?'w':i===bi?'':''})),sc,[takt]);
+ read('eq-r',[['Takt time',fmt(takt)+' s'],['Bottleneck',ST[bi]+', '+mx+' s',mx>takt],['Line output',Math.floor(27000/mx)+' per shift',mx>takt],['Balance efficiency',Math.round(t.reduce((a,b)=>a+b)/(t.length*mx)*100)+'%']])}
+sim('oee-c',[{id:'oa',label:'Availability',min:50,max:100,step:1,val:88,unit:'%'},{id:'op',label:'Performance',min:50,max:100,step:1,val:90,unit:'%'},{id:'oq',label:'Quality',min:50,max:100,step:.5,val:98,unit:'%'}],oee);
+function oee(){const a=V('oa'),p=V('op'),q=V('oq'),o=a*p*q/1e4;bars('oee-b',[{l:'Availability',v:a,t:a+'%'},{l:'Performance',v:p,t:p+'%'},{l:'Quality',v:q,t:q+'%'},{l:'OEE',v:o,t:o.toFixed(1)+'%',c:o>=85?'o':'w'}],100,[85])}
+
+/* ---------- controls ---------- */
+const PRE=[['P only',{kp:8,ki:0,kd:0}],['PI',{kp:8,ki:4,kd:0}],['PD',{kp:8,ki:0,kd:2.5}],['Tuned PID',{kp:14,ki:7,kd:4.5}],['Too aggressive',{kp:55,ki:25,kd:.3}],['Windup demo',{kp:8,ki:10,kd:1.5,um:3,aw:false}]];
+$('pid-pre').innerHTML=PRE.map((p,i)=>`<button class="b" type="button" data-i="${i}">${p[0]}</button>`).join('');
+sim('pid-c',[
+ {id:'kp',label:'Kp',min:0,max:60,step:.5,val:8},{id:'ki',label:'Ki',min:0,max:30,step:.5,val:4},{id:'kd',label:'Kd',min:0,max:12,step:.1,val:1.5},
+ {id:'um',label:'Actuator limit ±',min:1,max:60,step:1,val:20},{id:'aw',label:'Anti-windup (clamp the integrator)',check:true,val:true}],pid,['pid-p','pid-u']);
+$('pid-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[+b.dataset.i][1];setv('kp',p.kp);setv('ki',p.ki);setv('kd',p.kd);setv('um',p.um||20);setv('aw',p.aw!==false);pid()});
+function pid(){const kp=V('kp'),ki=V('ki'),kd=V('kd'),um=V('um'),aw=V('aw'),dt=.002,T=12,t0=.5;let y=0,v=0,I=0,yp=0,blow=false;const Y=[],U=[];
+ for(let i=0;i*dt<=T;i++){const t=i*dt,r=t>=t0?1:0,e=r-y,d=-(y-yp)/dt;yp=y;const ur=kp*e+ki*I+kd*d,u=Math.max(-um,Math.min(um,ur));
+  if(!aw||u===ur||Math.sign(e)!==Math.sign(ur))I+=e*dt;const a=u-.5*v-y;v+=a*dt;y+=v*dt;if(Math.abs(y)>50){blow=true;break}if(i%10===0){Y.push([t,y]);U.push([t,u])}}
+ const after=Y.filter(p=>p[0]>=t0),ymax=Math.max(...after.map(p=>p[1])),last=after.filter(p=>p[0]>T-1),yss=last.reduce((s,p)=>s+p[1],0)/(last.length||1);
+ const t10=after.find(p=>p[1]>=.1),t90=after.find(p=>p[1]>=.9);let ts=null;for(let i=after.length-1;i>=0;i--)if(Math.abs(after[i][1]-1)>.02){ts=after[i][0]-t0;break}
+ plot($('pid-p'),{x:[0,T],y:[Math.min(-.2,Math.min(...Y.map(p=>p[1]))-.1),Math.min(3,Math.max(1.4,ymax+.15))],xl:'Time (s)',yl:'Output',s:[{p:[[0,0],[t0,0],[t0,1],[T,1]],c:'ref'},{p:Y}]});
+ plot($('pid-u'),{x:[0,T],y:[-um*1.2,um*1.2],yl:'Command',ny:4,s:[{p:U,c:'s2'}],h:[{y:um,c:'bad'},{y:-um,c:'bad'}]});
+ const os=Math.max(0,(ymax-1)*100);
+ read('pid-r',blow?[['Result','Unstable',true]]:[['Overshoot',os.toFixed(0)+'%',os>25],['Rise time',t10&&t90?fmt(t90[0]-t10[0],2)+' s':'never'],['Settling, 2%',ts===null?'0 s':ts>T-t0-1.5?'not settled':fmt(ts,2)+' s',ts!==null&&ts>T-t0-1.5],['Steady-state error',fmt(Math.abs(1-yss),2),Math.abs(1-yss)>.02]])}
+
+/* ---------- circuits ---------- */
+const ohm=v=>v>=1e3?fmt(v/1e3)+' kΩ':fmt(v)+' Ω',far=v=>v>=1e-6?fmt(v*1e6)+' µF':fmt(v*1e9)+' nF',hz=v=>v>=1e6?fmt(v/1e6)+' MHz':v>=1e3?fmt(v/1e3)+' kHz':fmt(v)+' Hz';
+sim('rc-c',[{id:'rt',label:'Filter',opts:[['lp','RC low pass'],['hp','RC high pass']],val:'lp'},{id:'rr',label:'Resistor R',min:2,max:5,step:.05,val:3,log:true,show:ohm},{id:'rcp',label:'Capacitor C',min:-9,max:-5,step:.05,val:-7,log:true,show:far}],rc,['rc-m','rc-ph']);
+function rc(){const R=V('rr'),C=V('rcp'),lp=V('rt')==='lp',fc=1/(2*Math.PI*R*C),fs=[];for(let e=-1;e<=7;e+=.02)fs.push(10**e);
+ const mag=f=>{const x=f/fc;return lp?1/Math.sqrt(1+x*x):x/Math.sqrt(1+x*x)},ph=f=>(lp?0:90)-Math.atan(f/fc)*180/Math.PI;
+ plot($('rc-m'),{x:[.1,1e7],y:[-80,5],xlog:true,xl:'Frequency (Hz)',yl:'Gain (dB)',xt:logT(.1,1e7).filter((t,i)=>i%2===1),s:[{p:fs.map(f=>[f,20*Math.log10(mag(f))])}],h:[{y:-3,c:'ref',l:'−3 dB'}],v:[{x:fc,c:'v2',l:'fc '+hz(fc)}]});
+ plot($('rc-ph'),{x:[.1,1e7],y:[-100,100],xlog:true,yl:'Phase (°)',xt:logT(.1,1e7).filter((t,i)=>i%2===1),yt:[-90,-45,0,45,90],s:[{p:fs.map(f=>[f,ph(f)]),c:'s2'}],v:[{x:fc,c:'v2'}]});
+ read('rc-r',[['Cutoff fc',hz(fc)],['Time constant τ',R*C>=1e-3?fmt(R*C*1e3)+' ms':fmt(R*C*1e6)+' µs'],['Gain at 10 × fc',fmt(20*Math.log10(mag(10*fc)),2)+' dB'],['Gain at 60 Hz',fmt(20*Math.log10(mag(60)),2)+' dB']])}
+sim('pw-c',[{id:'vi',label:'Input voltage',min:3.6,max:24,step:.1,val:5,unit:'V'},{id:'vo',label:'Output voltage',min:.8,max:5,step:.1,val:3.3,unit:'V'},{id:'io',label:'Load current',min:.05,max:3,step:.05,val:.3,unit:'A'},{id:'eta',label:'Buck efficiency',min:80,max:96,step:1,val:90,unit:'%'}],pw);
+function pw(){const vi=V('vi'),vo=V('vo'),io=V('io'),eta=V('eta')/100,drop=vi-vo<.3,ldo=Math.max(0,(vi-vo)*io),bk=vo*io*(1/eta-1),dT=ldo*50;
+ bars('pw-b',[{l:'LDO heat',v:ldo,t:fmt(ldo,2)+' W',c:dT>60?'w':''},{l:'Buck heat',v:bk,t:fmt(bk,2)+' W',c:'o'}],Math.max(ldo,bk,.01)*1.1);
+ read('pw-r',[['LDO efficiency',Math.round(vo/vi*100)+'%'],['LDO temperature rise',fmt(dT)+' °C',dT>60],['Buck efficiency',Math.round(eta*100)+'%'],['Pick',drop?'Too close: LDO dropout':dT>60?'Buck converter':'LDO is fine',drop]])}
+
+/* ---------- robotics ---------- */
+let armS=1,armC=[0,0];
+sim('arm-c',[
+ {id:'l1',label:'Link 1 length',min:.2,max:1,step:.01,val:.5,unit:'m'},{id:'l2',label:'Link 2 length',min:.1,max:1,step:.01,val:.4,unit:'m'},
+ {id:'ax',label:'Target x',min:-1.9,max:1.9,step:.01,val:.55,unit:'m'},{id:'ay',label:'Target y',min:-1.9,max:1.9,step:.01,val:.35,unit:'m'},
+ {id:'ael',label:'Elbow',opts:[['u','Elbow up'],['d','Elbow down']],val:'u'},{id:'apm',label:'Payload',min:0,max:5,step:.1,val:1,unit:'kg'}],arm,['arm-p']);
+function arm(){const L1=V('l1'),L2=V('l2'),x=V('ax'),y=V('ay'),up=V('ael')==='u',m=V('apm');
+ const sv=$('arm-p'),W=sv.clientWidth||600,H=+sv.getAttribute('height'),s=Math.min(W,H)/2/2.05,cx=W/2,cy=H/2;armS=s;armC=[cx,cy];
+ const X=v=>cx+v*s,Yp=v=>cy-v*s;let c2=(x*x+y*y-L1*L1-L2*L2)/(2*L1*L2),ok=Math.abs(c2)<=1,t1,t2;
+ if(ok){t2=(up?1:-1)*Math.acos(c2);t1=Math.atan2(y,x)-Math.atan2(L2*Math.sin(t2),L1+L2*Math.cos(t2))}else{t1=Math.atan2(y,x);t2=c2>1?0:Math.PI}
+ const ex=L1*Math.cos(t1),ey=L1*Math.sin(t1),hx=ex+L2*Math.cos(t1+t2),hy=ey+L2*Math.sin(t1+t2),Ro=(L1+L2)*s,Ri=Math.abs(L1-L2)*s;
+ let g='';for(let k=-2;k<=2;k++){g+=`<line class="g" x1="${X(k)}" x2="${X(k)}" y1="0" y2="${H}"/><line class="g" x1="0" x2="${W}" y1="${Yp(k)}" y2="${Yp(k)}"/>`}
+ g+=`<path class="ws" fill-rule="evenodd" d="M${cx-Ro},${cy}a${Ro},${Ro} 0 1,0 ${2*Ro},0a${Ro},${Ro} 0 1,0 ${-2*Ro},0M${cx-Ri},${cy}a${Ri},${Ri} 0 1,0 ${2*Ri},0a${Ri},${Ri} 0 1,0 ${-2*Ri},0"/>`;
+ g+=`<path class="${ok?'s2':'s5'}" d="M${X(x)-9},${Yp(y)}h18M${X(x)},${Yp(y)-9}v18"/>`;
+ g+=`<line class="arm" x1="${cx}" y1="${cy}" x2="${X(ex)}" y2="${Yp(ey)}"/><line class="arm" x1="${X(ex)}" y1="${Yp(ey)}" x2="${X(hx)}" y2="${Yp(hy)}" style="stroke:var(--blue)"/>`;
+ g+=`<rect class="solid" x="${cx-16}" y="${cy}" width="32" height="14"/><circle class="jt" cx="${cx}" cy="${cy}" r="8"/><circle class="jt" cx="${X(ex)}" cy="${Yp(ey)}" r="7"/><circle class="d2" cx="${X(hx)}" cy="${Yp(hy)}" r="5"/>`;
+ g+=`<text class="lb" x="${cx+12}" y="${cy-10}">θ1 ${Math.round(t1*180/Math.PI)}°</text><text class="lb" x="${X(ex)+10}" y="${Yp(ey)-10}">θ2 ${Math.round(t2*180/Math.PI)}°</text>`;
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=g;
+ const det=L1*L2*Math.sin(t2),tau1=m*9.81*Math.abs(hx),tau2=m*9.81*Math.abs(hx-ex);
+ read('arm-r',[['Reach',ok?'Reachable':'Out of reach',!ok],['det J',fmt(det,2)+' m²',Math.abs(Math.sin(t2))<.15],['Shoulder torque from payload',fmt(tau1)+' N·m'],['Elbow torque from payload',fmt(tau2)+' N·m'],['Shoulder motor at 100:1, 80%',fmt(tau1/80)+' N·m']])}
+function armPt(e){const sv=$('arm-p'),b=sv.getBoundingClientRect(),W=sv.clientWidth,H=+sv.getAttribute('height'),px=(e.clientX-b.left)*W/b.width,py=(e.clientY-b.top)*H/b.height,cl=v=>Math.max(-1.9,Math.min(1.9,v));setv('ax',+cl((px-armC[0])/armS).toFixed(2));setv('ay',+cl((armC[1]-py)/armS).toFixed(2));arm()}
+$('arm-p').addEventListener('pointerdown',e=>{$('arm-p').setPointerCapture(e.pointerId);armPt(e)});
+$('arm-p').addEventListener('pointermove',e=>{if(e.buttons)armPt(e)});
+
+/* ---------- tabs, quizzes, progress ---------- */
+const QZ={
+beams:[["You double the height of a rectangular cantilever. Tip deflection becomes:",["2 times larger","2 times smaller","4 times smaller","8 times smaller"],3,"I = b·h³/12 grows 8 times, and deflection is proportional to 1/I."],["Same beam shape, steel swapped for aluminum. Deflection:",["Stays about the same","Grows about 3 times","Shrinks about 3 times","Grows 8 times"],1,"E falls from 200 to 69 GPa, so deflection rises by about 2.9."],["Across a beam's cross section, bending stress is zero:",["At the outer fibers","At the neutral axis","At the top surface only","Nowhere"],1,"Stress grows linearly with distance from the neutral axis, so it is zero there and largest at the outer fibers."]],
+statics:[["A person climbs higher on a ladder leaning on a smooth wall. Slipping becomes:",["Less likely","More likely","Unchanged"],1,"The wall force grows with P·a·cot θ, so the floor needs more friction."],["A rigid body in 2D gives how many independent equilibrium equations?",["2","3","6"],1,"ΣFx, ΣFy and ΣM. In 3D there are 6."],["A fixed support in 2D provides:",["One force","Two forces","Two forces and a moment"],2,"It stops translation in both directions and rotation."]],
+materials:[["Heat treating a steel bracket mostly changes its:",["Stiffness E","Yield strength","Density"],1,"E barely moves with heat treatment. Strength can double."],["Which has the highest stiffness per weight, E/ρ?",["Steel","Aluminum","Titanium","They are about equal"],3,"All three sit near 25 GPa per g/cm³, so geometry decides stiffness per weight."],["Which metal has no fatigue endurance limit?",["Steel","Aluminum"],1,"Aluminum eventually fails at any cyclic stress, so designs use a finite life."]],
+thermal:[["The thermal resistance of convection is:",["L / (k·A)","1 / (h·A)","h·A"],1,"L/(kA) is conduction. Convection resistance falls as h or area grows."],["Doubling ideal fin area at the same h changes sink-to-air resistance by:",["2 times larger","2 times smaller","4 times smaller"],1,"R = 1/(hA). Real fins lose some of this to fin efficiency."],["On Mars, hot coffee loses heat mainly by:",["Forced convection","Radiation and evaporation","Conduction into the air"],1,"The air is about 600 Pa, so convection is tiny, and water boils near 0 °C."]],
+tolerances:[["Four parts, each ±0.05 mm. The worst case stack is:",["±0.05 mm","±0.1 mm","±0.2 mm"],2,"Worst case adds every tolerance: 4 × 0.05."],["The same four parts with RSS:",["±0.1 mm","±0.2 mm","±0.025 mm"],0,"√(4 × 0.05²) = 0.1 mm."],["Why can RSS be risky?",["It overestimates variation","It assumes centered, independent processes","It ignores nominal sizes"],1,"Shifted or correlated processes break the statistics."]],
+manufacturing:[["Best process for 1,000,000 identical plastic housings:",["3D printing","CNC machining","Injection molding with a steel tool"],2,"The tool cost spreads to about 5 cents a part at that volume."],["Sink marks on a molded part usually come from:",["Thick sections","Too much draft","Too much clamp force"],0,"Thick areas keep shrinking after the skin freezes. Core them out."],["Why add draft to molded walls?",["To add strength","So the part ejects from the mold","To save material"],1,"Vertical walls drag on the mold and scuff or stick."]],
+quality:[["Centered process, σ = 0.02 mm, spec ±0.1 mm. Cpk is:",["1.0","1.67","3.3"],1,"0.1 / (3 × 0.02) = 1.67."],["Control chart limits come from:",["The customer spec","Process data","The drawing tolerance"],1,"Control limits describe what the process does. Spec limits describe what the customer needs."],["Eight subgroup means in a row above center suggest:",["Normal noise","A process shift","Better quality"],1,"Western Electric rule 2 flags a likely special cause."]],
+equipment:[["Demand is 600 units per 27,000 s shift. Takt time is:",["30 s","45 s","60 s"],1,"27,000 / 600 = 45 s per unit."],["Speeding up a station that is not the bottleneck:",["Raises line output","Does not raise line output","Lowers OEE"],1,"The slowest station still sets the pace."],["A 6 bar cylinder with a 32 mm bore pushes about:",["48 N","480 N","4,800 N"],1,"0.6 MPa × 804 mm² ≈ 480 N."]],
+controls:[["Which PID term removes steady-state error?",["P","I","D"],1,"The integral keeps growing while any error remains."],["Setting the derivative gain too high mainly causes:",["Noise amplification and jitter","More steady-state error","Windup"],0,"D differentiates sensor noise, so filter it."],["Integrator windup happens when:",["The sensor is noisy","The actuator saturates while error persists","Kd is zero"],1,"The integral keeps growing even though the output cannot respond."]],
+circuits:[["R = 1 kΩ and C = 100 nF. The cutoff frequency is about:",["159 Hz","1.59 kHz","15.9 kHz"],1,"1 / (2π × 1,000 × 100 nF) ≈ 1.59 kHz."],["An LDO drops 12 V to 3.3 V at 1 A. It wastes about:",["3.3 W","8.7 W","12 W"],1,"(12 − 3.3) × 1 = 8.7 W of heat."],["I²C needs pull-up resistors because:",["Its lines are open drain","It is differential","It runs very fast"],0,"Devices can only pull the line low, so resistors pull it high."]],
+robotics:[["A two-link arm is singular when:",["θ1 = 0","θ2 = 0° or 180°","The payload is zero"],1,"det J = L1·L2·sin θ2, which is zero when the arm is stretched or folded."],["Through a 100:1 gearbox, load inertia seen by the motor drops by:",["10 times","100 times","10,000 times"],2,"Reflected inertia scales with N²."],["How many IK solutions does a two-link arm have for a point inside its reach?",["1","2","Infinitely many"],1,"Elbow up and elbow down."]]};
+const ICON={beams:'M8 8v32M8 20h30v7H8M34 4v10M30 10l4 4 4-4',statics:'M6 42h36M14 42L32 8M32 8v34M14 42V30M11 33l3-3 3 3',materials:'M8 6v34h34M8 40L14 14Q22 8 30 12T42 20',thermal:'M8 40h32M12 40V20M20 40V14M28 40V20M36 40V14M10 8q3-3 6 0t6 0t6 0',tolerances:'M8 10v28M40 10v28M8 24h9M31 24h9M13 20l4 4-4 4M35 20l-4 4 4 4',manufacturing:'M6 8h36v12H6zM6 28h36v12H6zM18 20v8M30 20v8',quality:'M6 40C16 40 18 10 24 10S32 40 42 40M13 8v34M35 8v34',equipment:'M6 32h36v6H6zM12 32V20h9v12M27 32V14h9v18',controls:'M6 40h8V14h28M14 34q6-30 12-18t16-2',circuits:'M4 24h6l3-6 5 12 5-12 5 12 3-6h4M36 14v20M42 14v20M42 24h3',robotics:'M8 42h16M16 42v-5l7-15 13-10M36 12l6 3M36 12l2-6'};
+let done={},ans={};try{done=JSON.parse(localStorage.getItem('htl-done')||'{}');ans=JSON.parse(localStorage.getItem('htl-quiz')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('htl-done',JSON.stringify(done));localStorage.setItem('htl-quiz',JSON.stringify(ans))}catch(e){}};
+const TN={'Supports and their reactions':'Supports','The ladder problem':'Ladder problem','The stress-strain curve':'Stress-strain','Stiffness versus strength':'Stiffness and strength','Fatigue, creep and expansion':'Fatigue and creep','Transient cooling (lumped capacitance)':'Transient cooling','Heat sinks and interfaces':'Heat sinks','Fluids you should also know':'Fluids','Steps for any stackup':'Steps','GD&T essentials':'GD&T','Processes and their design rules':'Processes','DFM and DFA rules':'DFM rules','Root cause tools':'Root cause','Fixtures, sensors and safety':'Fixtures and safety','Stability and frequency response':'Stability','Second order systems':'Second order','Debugging a board that will not power on':'Debugging','Sensing and planning':'Sensing','Sizing an actuator':'Actuator sizing','Equations to know':'Equations','How interviewers test it':'Interview','Notes to write':'Your notes','Scaling rules for "double it" questions':'Scaling rules'};
+$('cards').innerHTML=Object.keys(SEC).map(k=>`<a class="card" href="#${k}" data-k="${k}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${ICON[k]}"/></svg><span class="ct">${SEC[k]}</span><span class="cs"></span></a>`).join('');
+document.querySelectorAll('.topic').forEach(sec=>{const id=sec.id,h2=sec.querySelector('h2'),lead=sec.querySelector('.lead'),notes=sec.querySelector('.notes'),mine=sec.querySelector('.mynotes');
+ const th=document.createElement('div');th.className='thead';lead.replaceWith(th);th.append(lead);th.insertAdjacentHTML('beforeend',`<button class="b st" type="button" aria-pressed="false">Mark as studied</button>`);
+ const st=th.querySelector('.st');st.addEventListener('click',()=>{done[id]=!done[id];save();refresh()});
+ const panels=[];let cur=null;[...notes.children].forEach(el=>{if(el.tagName==='H3'){cur={n:TN[el.textContent]||el.textContent,els:[]};panels.push(cur);el.remove()}else if(cur)cur.els.push(el)});
+ notes.innerHTML='';const tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('role','tablist');notes.append(tabs);
+ const pans=panels.map(p=>{const d=document.createElement('div');d.className='panel';d.setAttribute('role','tabpanel');p.els.forEach(e=>d.append(e));if(p.n==='Your notes')d.append(mine);return[p.n,d]});
+ const qd=document.createElement('div');qd.className='panel';qd.setAttribute('role','tabpanel');pans.push(['Quiz',qd]);
+ pans.forEach(([n,d],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=n;if(n==='Quiz')b.className='qt';tabs.append(b);notes.append(d);
+  b.addEventListener('click',()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));pans.forEach(([,p])=>p.hidden=p!==d)})});
+ tabs.querySelector('button').click();
+ const q=QZ[id];const drawQ=()=>{const a=ans[id]||[];const sc=q.filter((x,i)=>a[i]===x[2]).length,all=q.every((x,i)=>a[i]!=null);
+  qd.innerHTML=q.map((x,i)=>`<div class="qq"><p>${i+1}. ${x[0]}</p><div class="qo">${x[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${a[i]!=null?'disabled':''} class="${a[i]!=null?(j===x[2]?'right':j===a[i]?'wrong':''):''}">${o}</button>`).join('')}</div>${a[i]!=null?`<p class="qe">${a[i]===x[2]?'Correct. ':'Not quite. '}${x[3]}</p>`:''}</div>`).join('')+`<div class="qs"><span>${all?'Score: '+sc+' of '+q.length:'Answered '+a.filter(v=>v!=null).length+' of '+q.length}</span><button class="b" type="button" data-r="1">Retry</button></div>`};
+ qd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){ans[id]=[];save();drawQ();refresh();return}const a=ans[id]||(ans[id]=[]);a[+b.dataset.q]=+b.dataset.o;save();drawQ();refresh()});
+ drawQ()});
+refresh=function(){const r=ROLES[curRole]||ROLES.all,ks=Object.keys(SEC),n=ks.filter(k=>done[k]).length;let qs=0;ks.forEach(k=>{const a=ans[k]||[];qs+=QZ[k].filter((x,i)=>a[i]===x[2]).length});
+ $('pg-n').textContent=n;$('pg-q').textContent=qs+' of 33';$('ring').style.strokeDashoffset=(314.16*(1-n/11)).toFixed(1);$('nbar').style.width=(n/11*100)+'%';
+ const order=(r.s.length?r.s:[]).concat(ks.filter(k=>!r.s.includes(k))),nx=order.find(k=>!done[k]);
+ $('go').textContent=nx?(n?'Continue with ':'Start with ')+SEC[nx]:'All topics studied';$('go').href='#'+(nx||'beams');
+ document.querySelectorAll('.card').forEach(c=>{const k=c.dataset.k,a=ans[k]||[],sc=QZ[k].filter((x,i)=>a[i]===x[2]).length,an=a.filter(v=>v!=null).length;c.classList.toggle('done',!!done[k]);c.classList.toggle('core',r.s.includes(k));c.classList.toggle('dim',r.s.length>0&&!r.s.includes(k));c.querySelector('.cs').textContent=(done[k]?'Studied':'Not studied yet')+(an?' · quiz '+sc+'/3':'')});
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('dn',!!done[a.dataset.k]));
+ document.querySelectorAll('.topic').forEach(t=>{const b=t.querySelector('.st');b.setAttribute('aria-pressed',!!done[t.id]);b.textContent=done[t.id]?'Studied':'Mark as studied'})};
+refresh();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.k===e.target.id;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&matchMedia('(min-width:0)').matches)a.parentNode.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})})})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.topic').forEach(t=>io.observe(t));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware question bank</title>
-<meta name="claude:search" content="A question bank for hardware engineering internship interviews with 339 practice questions and worked answers from Apple, Tesla, Google, Meta, Amazon, NVIDIA, Microsoft and SpaceX style interviews. Pick a company or topic in the sidebar, search, reveal answers, mark questions as known or to review, and run a full-screen flashcard practice mode with keyboard shortcuts. Clean two-column study app layout in white and cobalt blue.">
+<meta name="claude:search" content="A question bank for hardware engineering internship interviews with 339 practice questions and worked answers from Apple, Tesla, Google, Meta, Amazon, NVIDIA, Microsoft and SpaceX style interviews. Pick a company or topic in the sidebar, search, open any problem on its own page, write your own answer, reveal the solution, and track solved counts by difficulty with a daily streak. Problem list layout like a coding practice site in white and cobalt blue.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231240e0%22/%3E%3Cpath%20d%3D%22M10%208v16M22%208v16M10%2016h12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.7%22%20fill%3D%22%23ff8a3d%22/%3E%3C/svg%3E">
 <meta name="description" content="339 hardware internship interview questions with worked answers, from Apple, Tesla, Google, Meta, Figure and more.">
 <meta property="og:type" content="website">
@@ -90,13 +90,6 @@ input[type=search],select{width:100%;font:16px Inter,sans-serif;padding:10px 12p
 #more{margin:16px auto 0;display:block}
 #pm{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px max(4vw,16px)}
 #pm[hidden]{display:none}
-.pmh{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute)}
-.pmh .meter{flex:1;width:auto}.pmh .meter i{background:var(--blue)}
-.pmb{max-width:820px;width:100%;margin:0 auto;align-self:center;overflow:auto;max-height:100%;padding:16px 0}
-.pmb h2{font-size:clamp(22px,3.4vw,34px);line-height:1.2;margin:10px 0 18px;font-weight:600}
-.pmb .ans{margin:0;font-size:17px}
-.pmf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 0}
-.pmf button{min-width:150px}
 kbd{font:600 12px Inter,sans-serif;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;opacity:.7}
 .okb{background:var(--ok);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;min-height:44px}
 .orb{background:var(--org);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;min-height:44px}
@@ -108,6 +101,42 @@ footer h2{font-size:22px;margin:0 0 12px}
 .banks a:hover{border-color:var(--blue)}
 .banks b{display:block;color:var(--blue);font-family:"Space Grotesk",sans-serif}.banks span{font-size:14px;color:var(--mute)}
 .note{font-size:14px;color:var(--mute);max-width:90ch;margin:16px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:20px}.hg p{margin:0}
+.sc{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.rg{position:relative;width:104px;height:104px;flex:none}.rg svg{width:100%;height:100%;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:8}.ra{stroke:var(--line)}.rb{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .5s}
+.rg div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rg b{font:700 26px/1 "Space Grotesk",sans-serif}.rg span{font-size:11.5px;color:var(--mute)}
+.dl{display:grid;gap:7px;min-width:230px}.dl>div{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}.dl i{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.dl u{display:block;height:100%;width:0;transition:width .5s}
+.dl u.d1{background:var(--ok)}.dl u.d2{background:var(--org)}.dl u.d3{background:var(--red)}.dl b{font-variant-numeric:tabular-nums;font-weight:600}
+.sk{display:flex;gap:16px;margin:4px 0 0;font-size:13.5px;color:var(--mute)}.sk b{color:var(--ink)}
+.df{font-weight:600;font-size:13.5px}.df.d1{color:var(--ok)}.df.d2{color:var(--org)}.df.d3{color:var(--red)}
+#list{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) 170px 170px 84px;gap:12px;align-items:center;padding:10px 16px;min-height:48px;text-decoration:none;color:var(--ink);font-size:15px;transition:background .12s}
+a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a.row:hover .qt{color:var(--blue)}
+.row.hd{font-size:12.5px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);min-height:40px}
+.row .s{display:grid;place-items:center;color:var(--line)}.row.hd .s{color:var(--mute)}.row.got .s{color:var(--ok)}.row.rev .s{color:var(--org)}
+.row .qt{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .num{color:var(--mute);font-variant-numeric:tabular-nums}
+.row .tp,.row .cs{font-size:13.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .cs{color:var(--ink)}
+#list .empty{border:0}
+#pm{position:fixed;inset:0;z-index:50;background:var(--side);display:grid;grid-template-rows:auto minmax(0,1fr);padding:0;overflow:auto}
+.pmh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(2vw,12px);background:var(--bg);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pmh .sec{display:inline-flex;align-items:center;gap:6px;padding:8px 14px}.pmh .ib{padding:8px 12px}.pmh .sec:disabled{opacity:.4;cursor:default}
+.pmh .pos{margin-left:8px}.pmh .tm{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);padding:0 8px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px max(2vw,12px);min-height:0}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--side)}
+.tabs button{border:0;background:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mute);min-height:40px}.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs .tt{font-weight:600;font-size:14px;padding:8px 10px;min-height:40px;display:flex;align-items:center}.tabs .sv{margin-left:auto;font-size:13px;color:var(--ok);padding-right:8px}
+.pbody{padding:20px 22px;overflow:auto}.pt{font-size:clamp(19px,1.9vw,24px);line-height:1.3;margin:0 0 14px;font-weight:600}.pt .num{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px}.tags .df{background:var(--side);border-radius:12px;padding:3px 10px}
+.tg{font-size:13px;font-weight:500;background:var(--side);border-radius:12px;padding:3px 10px;color:var(--mute)}.tg.co2{color:var(--ink);font-weight:600}.tg.got{background:var(--okt);color:var(--ok)}.tg.rev{background:var(--orgt);color:var(--org)}
+.how,.cmp{color:var(--mute);font-size:15px;max-width:62ch}.sol{font-size:17px;line-height:1.65;max-width:68ch;margin:0 0 16px}
+#pa{border:0;resize:none;width:100%;height:100%;min-height:220px;padding:18px 20px;background:var(--card);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}#pa:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.pf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.pf .wc{margin-right:auto;font-size:13px;color:var(--mute)}
+.okb[aria-pressed=true],.orb[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px currentColor}.okb[aria-pressed=true]{color:var(--ok)}.orb[aria-pressed=true]{color:var(--org)}.okb[aria-pressed=true],.orb[aria-pressed=true]{-webkit-text-fill-color:#fff}
+@media(max-width:1100px){.row{grid-template-columns:44px minmax(0,1fr) 150px 80px}.row .cs{display:none}}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.pp{grid-template-columns:minmax(0,1fr);grid-auto-rows:min-content}.pane{overflow:visible}#pa{min-height:240px}}
+@media(max-width:560px){.row{grid-template-columns:30px minmax(0,1fr) 62px;padding:10px 12px}.row .tp{display:none}.row .qt{white-space:normal}.row.hd .s{visibility:hidden}.sc{flex-direction:column;align-items:stretch}.rg{margin:0 auto}.dl{min-width:0}.pmh .pos{display:none}}
 .fbtn{display:none}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:14px}aside{position:static;max-height:none}aside.shut>*:not(.keep){display:none}.fbtn{display:block;width:100%;margin-top:10px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px;font-weight:600;min-height:44px}.prog .meter{width:70px}.top nav a{padding:8px}}
 @media(max-width:560px){.q summary{grid-template-columns:minmax(0,1fr) auto}.q .num{display:none}.q .meta{grid-column:1/-1}.brand span{display:none}}
@@ -116,14 +145,17 @@ footer h2{font-size:22px;margin:0 0 12px}
 </head>
 <body>
 <div class="top">
-<a class="skip" href="#list">Skip to questions</a><a class="brand" href="../index.html"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1240e0"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="2.7" fill="#ff8a3d"/></svg><span>Hardware technicals</span></a>
+<a class="skip" href="#list">Skip to problems</a><a class="brand" href="../index.html"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1240e0"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="2.7" fill="#ff8a3d"/></svg><span>Hardware technicals</span></a>
 <nav><a class="on" href="#top">Question bank</a><a id="n-lab" href="../theory-lab/index.html">Theory lab</a></nav>
-<div class="prog"><span><b id="s-got">0</b> of <b id="s-all">0</b> mastered</span><div class="meter"><i class="g" id="m-g"></i><i class="r" id="m-r"></i></div></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<div class="prog"><span><b id="s-got">0</b> of <b id="s-all">0</b> solved</span><div class="meter"><i class="g" id="m-g"></i><i class="r" id="m-r"></i></div></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div>
 
 <div class="herob"><div class="hero" id="top">
-<h1>Hardware question bank</h1>
-<p>Interview questions for hardware internships at big tech and robotics companies, each with a worked answer. Pick a company to start.</p>
+<div class="hg"><div><h1>Hardware question bank</h1>
+<p>Interview problems for hardware internships at big tech and robotics companies. Open a problem, write your own answer, then check it against the solution.</p></div>
+<div class="sc" aria-label="Your progress"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" class="ra"/><circle cx="50" cy="50" r="45" class="rb" id="ring"/></svg><div><b id="sv-n">0</b><span id="sv-t"></span></div></div>
+<div class="dl"><div><span class="df d1">Easy</span><i><u id="sb-1" class="d1"></u></i><b id="sv-1"></b></div><div><span class="df d2">Medium</span><i><u id="sb-2" class="d2"></u></i><b id="sv-2"></b></div><div><span class="df d3">Hard</span><i><u id="sb-3" class="d3"></u></i><b id="sv-3"></b></div>
+<p class="sk"><span>Streak <b id="sv-s">0 days</b></span><span>To review <b id="sv-r">0</b></span></p></div></div></div>
 <div class="cos" id="cos"></div>
 </div></div>
 
@@ -146,7 +178,7 @@ footer h2{font-size:22px;margin:0 0 12px}
 <button class="clear" type="button" id="f-clear">Clear all filters</button>
 </aside>
 <main>
-<div class="bar"><div class="cnt" id="count"></div><button class="sec" type="button" id="go-random">Random question</button><button class="pri" type="button" id="go-practice">Start practice</button></div>
+<div class="bar"><div class="cnt" id="count"></div><button class="sec" type="button" id="go-random">Pick random</button><button class="pri" type="button" id="go-practice">Solve next</button></div>
 <div id="list"></div>
 <button class="sec" type="button" id="more" hidden>Show more questions</button>
 </main>
@@ -190,13 +222,16 @@ $('f-role').innerHTML=Object.keys(ROLE).map(k=>`<option value="${k}">${ROLE[k][0
 $('f-src').innerHTML='<option value="">Any source</option>'+Object.keys(SRC).map(k=>`<option value="${k}">${SRC[k]}</option>`).join('');
 $('f-co').innerHTML='<option value="">Choose a company</option>'+Object.keys(cc).filter(c=>!BIG.includes(c)).sort((a,b)=>cc[b]-cc[a]).map(k=>`<option value="${k}">${esc(CO[k]||k)} (${cc[k]})</option>`).join('');
 $('f-diff').innerHTML=[['','Any'],['1','Easy'],['2','Medium'],['3','Hard']].map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
-$('f-st').innerHTML=[['','Any'],['new','New'],['rev','To review'],['got','Got it']].map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
+$('f-st').innerHTML=[['','Any'],['new','Todo'],['rev','To review'],['got','Solved']].map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
 
 function match(q,skip){const t=$('f-q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),rt=ROLE[F.role][1];
  return(!rt||rt.includes(q.t))&&(skip==='topic'||!F.topic||q.t===F.topic)&&(!F.co||q.c.includes(F.co))&&(!F.src||q.s===F.src)&&(!F.diff||q.d==F.diff)&&(!F.st||(F.st==='new'?!st[q.id]:st[q.id]===F.st))&&t.every(w=>(q.q+' '+q.a+' '+TOP[q.t]+' '+q.c.map(c=>CO[c]||c).join(' ')).toLowerCase().includes(w))}
 let cur=[],shown=40;
-const card=q=>`<details class="q ${st[q.id]||''}" id="q-${q.id}"><summary><span class="num">${String(q.n).padStart(3,'0')}</span><span class="qt">${esc(q.q)}</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="meta d${q.d}"><span>${esc(TOP[q.t])}</span><span><i class="dot"></i>${DF[q.d]}</span>${q.c.length?`<b>${q.c.map(c=>esc(CO[c]||c)).join(' · ')}</b>`:''}<span>${SRC[q.s]}</span>${st[q.id]?`<span class="pill ${st[q.id]}">${st[q.id]==='got'?'Got it':'To review'}</span>`:''}</span></summary><div class="ans"><h4>Answer</h4><p>${esc(q.a)}</p><div class="act"><button class="mk got" type="button" data-id="${q.id}" data-v="got" aria-pressed="${st[q.id]==='got'}">Got it</button><button class="mk rev" type="button" data-id="${q.id}" data-v="rev" aria-pressed="${st[q.id]==='rev'}">Review again</button>${['design','behavioral'].includes(q.t)?'':`<a href="${LAB}#${q.t}">Study the theory</a>`}</div></div></details>`;
-function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=40;
+const ICO={'got': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>', 'rev': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+const sname=v=>v==='got'?'Solved':v==='rev'?'To review':'Not attempted';
+const card=q=>`<a class="row ${st[q.id]||''}" id="q-${q.id}" href="#p/${q.n}"><span class="s" title="${sname(st[q.id])}">${ICO[st[q.id]]||''}<span class="vh">${sname(st[q.id])}</span></span><span class="qt"><span class="num">${q.n}.</span> ${esc(q.q)}</span><span class="tp">${esc(TOP[q.t])}</span><span class="cs">${q.c.map(c=>esc(CO[c]||c)).join(', ')}</span><span class="df d${q.d}">${DF[q.d]}</span></a>`;
+const HEAD='<div class="row hd" aria-hidden="true"><span class="s">Status</span><span class="qt">Problem</span><span class="tp">Topic</span><span class="cs">Companies</span><span class="df">Difficulty</span></div>';
+function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=50;
  document.querySelectorAll('.co').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===F.co));
  $('f-role').value=F.role;$('f-src').value=F.src;$('f-co').value=BIG.includes(F.co)?'':F.co;
  document.querySelectorAll('#f-diff button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.diff));
@@ -204,12 +239,18 @@ function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=40;
  const base=QS.filter(q=>match(q,'topic')),rt=ROLE[F.role][1];
  $('f-topic').innerHTML=`<button type="button" data-v="" aria-pressed="${!F.topic}"><span>All topics</span><small>${base.length}</small></button>`+Object.keys(TOP).filter(k=>!rt||rt.includes(k)).map(k=>{const n=base.filter(q=>q.t===k).length;return`<button type="button" data-v="${k}" aria-pressed="${F.topic===k}"><span>${esc(TOP[k])}</span><small>${n}</small></button>`}).join('');
  $('count').innerHTML=`${cur.length} question${cur.length===1?'':'s'} <span>${F.co?'tagged '+esc(CO[F.co]||F.co):'in view'}</span>`;
- $('list').innerHTML=cur.length?cur.slice(0,shown).map(card).join(''):'<div class="empty">No questions match these filters. Clear a filter to see more.</div>';
+ $('list').innerHTML=cur.length?HEAD+cur.slice(0,shown).map(card).join(''):'<div class="empty">No questions match these filters. Clear a filter to see more.</div>';
  $('more').hidden=cur.length<=shown;$('more').textContent=`Show more (${cur.length-shown} left)`;stats()}
-function stats(){const g=QS.filter(q=>st[q.id]==='got').length,r=QS.filter(q=>st[q.id]==='rev').length;$('s-all').textContent=QS.length;$('s-got').textContent=g;$('m-g').style.width=g/QS.length*100+'%';$('m-r').style.width=r/QS.length*100+'%'}
-function mark(id,v){if(st[id]===v)delete st[id];else st[id]=v;save();const el=$('q-'+id);if(el){const q=QS.find(x=>x.id===id),open=el.open;el.outerHTML=card(q);$('q-'+id).open=open}stats()}
-$('list').addEventListener('click',e=>{const b=e.target.closest('.mk');if(b)mark(b.dataset.id,b.dataset.v)});
-$('more').addEventListener('click',()=>{shown+=60;draw(true)});
+let days={};try{days=JSON.parse(localStorage.getItem('hqb-days')||'{}')}catch(e){}
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function streak(){let n=0;const d=new Date();if(!days[dkey(d)])d.setDate(d.getDate()-1);while(days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){const g=QS.filter(q=>st[q.id]==='got').length,r=QS.filter(q=>st[q.id]==='rev').length;$('s-all').textContent=QS.length;$('s-got').textContent=g;$('m-g').style.width=g/QS.length*100+'%';$('m-r').style.width=r/QS.length*100+'%';
+ $('sv-n').textContent=g;$('sv-t').textContent='of '+QS.length+' solved';$('ring').style.strokeDashoffset=283*(1-g/QS.length);
+ [1,2,3].forEach(d=>{const all=QS.filter(q=>q.d===d),s=all.filter(q=>st[q.id]==='got').length;$('sv-'+d).textContent=s+' / '+all.length;$('sb-'+d).style.width=s/all.length*100+'%'});
+ const k=streak();$('sv-s').textContent=k+(k===1?' day':' days');$('sv-r').textContent=r}
+function mark(id,v){if(st[id]===v)delete st[id];else{st[id]=v;if(v==='got'){const k=dkey(new Date());days[k]=(days[k]||0)+1;try{localStorage.setItem('hqb-days',JSON.stringify(days))}catch(e){}}}save();const el=$('q-'+id);if(el)el.outerHTML=card(QS.find(x=>x.id===id));stats()}
+
+$('more').addEventListener('click',()=>{shown+=100;draw(true)});
 $('f-q').addEventListener('input',()=>draw());
 $('f-role').addEventListener('change',e=>{F.role=e.target.value;F.topic='';try{localStorage.setItem('hqb-role',F.role)}catch(x){}draw()});
 $('f-src').addEventListener('change',e=>{F.src=e.target.value;draw()});
@@ -220,24 +261,38 @@ $('f-diff').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('f-st').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.st=b.dataset.v;draw()}});
 $('f-clear').addEventListener('click',()=>{Object.assign(F,{role:'all',topic:'',co:'',diff:'',st:'',src:''});$('f-q').value='';draw()});
 $('fbtn').addEventListener('click',()=>{const s=$('side').classList.toggle('shut');$('fbtn').textContent=s?'Show filters':'Hide filters'});
-$('go-random').addEventListener('click',()=>{if(!cur.length)return;const i=Math.floor(Math.random()*cur.length);if(i>=shown){shown=i+1;draw(true)}const el=$('q-'+cur[i].id);document.querySelectorAll('.q[open]').forEach(d=>d.open=false);el.scrollIntoView({block:'center'});el.querySelector('summary').focus()});
+$('go-random').addEventListener('click',()=>{const l=cur.length?cur:QS;location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n});
 
-/* practice mode */
-let deck=[],pi=0,rev=false,tally={got:0,rev:0};
-function pdraw(){const p=$('pm');if(!deck.length){p.hidden=true;document.body.style.overflow='';return}p.hidden=false;document.body.style.overflow='hidden';
- const head=`<div class="pmh"><span>${Math.min(pi+1,deck.length)} of ${deck.length}</span><div class="meter"><i style="width:${pi/deck.length*100}%"></i></div><button class="sec" type="button" data-p="close">Exit<kbd>Esc</kbd></button></div>`;
- if(pi>=deck.length){p.innerHTML=head+`<div class="pmb"><h2>Done. ${tally.got} got it, ${tally.rev} to review.</h2><p>Questions marked for review stay orange in the bank.</p></div><div class="pmf"><button class="pri" type="button" data-p="again">Go again</button>${tally.rev?'<button class="orb" type="button" data-p="review">Practice the review pile</button>':''}</div>`;return}
- const q=deck[pi];p.innerHTML=head+`<div class="pmb"><div class="meta d${q.d}" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)"><span>${esc(TOP[q.t])}</span><span><i class="dot"></i>${DF[q.d]}</span>${q.c.length?`<b style="color:var(--ink)">${q.c.map(c=>esc(CO[c]||c)).join(' · ')}</b>`:''}</div><h2>${esc(q.q)}</h2>${rev?`<div class="ans"><h4>Answer</h4><p style="margin:0">${esc(q.a)}</p></div>`:'<p style="color:var(--mute)">Answer out loud or on paper first, then reveal.</p>'}</div><div class="pmf">${rev?'<button class="okb" type="button" data-p="got">Got it<kbd>1</kbd></button><button class="orb" type="button" data-p="rev">Review again<kbd>2</kbd></button>':'<button class="pri" type="button" data-p="show">Show answer<kbd>Space</kbd></button><button class="sec" type="button" data-p="skip">Skip<kbd>→</kbd></button>'}</div>`;
- p.querySelector('.pmf button').focus()}
-function start(list){deck=list.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pi=0;rev=false;tally={got:0,rev:0};pdraw()}
-function pact(a){const q=deck[pi];if(a==='close'){deck=[];pdraw();draw(true);return}
- if(a==='again'){start(deck);return}if(a==='review'){start(QS.filter(x=>st[x.id]==='rev'));return}
- if(!q)return;if(a==='show')rev=true;else if(a==='skip'){pi++;rev=false}else if((a==='got'||a==='rev')&&rev){st[q.id]=a;tally[a]++;save();stats();pi++;rev=false}pdraw()}
-$('go-practice').addEventListener('click',()=>start(cur));
+/* problem page */
+let notes={};try{notes=JSON.parse(localStorage.getItem('hqb-notes')||'{}')}catch(e){}
+let pq=null,rev=false,t0=0,tick=0,nt=0;
+const plist=()=>cur.includes(pq)?cur:QS;
+function popen(q){pq=q;rev=false;t0=Date.now();const p=$('pm'),l=plist(),i=l.indexOf(q);p.hidden=false;document.body.style.overflow='hidden';
+ p.innerHTML=`<div class="pmh"><button class="sec" type="button" data-p="close"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Problem list</button><span class="pos">${i+1} of ${l.length}</span><span class="tm" id="tm" aria-label="Time on this problem">0:00</span><button class="sec ib" type="button" data-p="prev" aria-label="Previous problem" ${i<=0?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec ib" type="button" data-p="next" aria-label="Next problem" ${i>=l.length-1?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec" type="button" data-p="random">Random</button></div>
+<div class="pp"><section class="pane" aria-label="Problem"><div class="tabs" role="tablist"><button type="button" role="tab" data-p="desc" id="tb-d" aria-selected="true">Description</button><button type="button" role="tab" data-p="show" id="tb-s" aria-selected="false">Solution</button></div><div class="pbody" id="pbody"></div></section>
+<section class="pane" aria-label="Your answer"><div class="tabs"><span class="tt">Your answer</span><span class="sv" id="sv" role="status"></span></div><textarea id="pa" spellcheck="true" placeholder="Write your answer here before you open the solution. State assumptions, draw the free body diagram on paper, then give the equation and the result."></textarea><div class="pf"><span class="wc" id="wc"></span><button class="pri" type="button" data-p="show" id="b-show">Show solution<kbd>Ctrl Enter</kbd></button><button class="okb" type="button" data-p="got" id="b-got" hidden>I got it</button><button class="orb" type="button" data-p="rev" id="b-rev" hidden>Review again</button></div></section></div>`;
+ $('pa').value=notes[q.id]||'';wcount();pbody();clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=$('tm');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+ $('pa').addEventListener('input',()=>{notes[q.id]=$('pa').value;if(!notes[q.id])delete notes[q.id];wcount();$('sv').textContent='';clearTimeout(nt);nt=setTimeout(()=>{try{localStorage.setItem('hqb-notes',JSON.stringify(notes));$('sv').textContent='Saved'}catch(e){}},400)});
+ p.scrollTop=0;$('pa').focus({preventScroll:true})}
+function wcount(){const n=$('pa').value.trim().split(/\s+/).filter(Boolean).length;$('wc').textContent=n+(n===1?' word':' words')}
+function pbody(){const q=pq,s=st[q.id];$('tb-d').setAttribute('aria-selected',!rev);$('tb-s').setAttribute('aria-selected',rev);$('b-show').hidden=rev;$('b-got').hidden=$('b-rev').hidden=!rev;
+ $('b-got').setAttribute('aria-pressed',s==='got');$('b-rev').setAttribute('aria-pressed',s==='rev');
+ $('pbody').innerHTML=rev?`<h2 class="pt">Solution</h2><p class="sol">${esc(q.a)}</p><p class="cmp">Compare it with your answer. Mark it solved only if you had the key idea and the right result.</p>${['design','behavioral'].includes(q.t)?'':`<p><a href="${LAB}#${q.t}">Study the theory for ${esc(TOP[q.t])}</a></p>`}`
+ :`<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div><p class="how">Answer it the way you would in the interview. Say your assumptions, sketch the setup, name the governing equation and give a number or a clear choice with one reason.</p>`}
+function pclose(){clearInterval(tick);pq=null;$('pm').hidden=true;document.body.style.overflow='';draw(true)}
+function pact(a){if(!pq)return;const l=plist(),i=l.indexOf(pq);
+ if(a==='close'){location.hash='';return}
+ if(a==='prev'&&i>0){location.hash='#p/'+l[i-1].n;return}if(a==='next'&&i<l.length-1){location.hash='#p/'+l[i+1].n;return}
+ if(a==='random'){location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n;return}
+ if(a==='show'){rev=true;pbody()}else if(a==='desc'){rev=false;pbody()}else if(a==='got'||a==='rev'){mark(pq.id,a);pbody()}}
+function route(){const m=/^#p\/(\d+)$/.exec(location.hash),q=m&&QS[m[1]-1];if(q)popen(q);else if(pq)pclose()}
+addEventListener('hashchange',route);
+$('go-practice').addEventListener('click',()=>{const l=cur.length?cur:QS,q=l.find(x=>st[x.id]!=='got')||l[0];location.hash='#p/'+q.n});
 $('pm').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pact(b.dataset.p)});
-addEventListener('keydown',e=>{if($('pm').hidden){if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('f-q').focus()}return}if(e.key==='Escape')pact('close');else if(e.key===' '&&!rev){e.preventDefault();pact('show')}else if(e.key==='1')pact('got');else if(e.key==='2')pact('rev');else if(e.key==='ArrowRight'&&!rev)pact('skip')});
-addEventListener('claude:export',e=>e.detail.setRows('#list',cur.map(q=>({Topic:TOP[q.t],Difficulty:DF[q.d],Companies:q.c.map(c=>CO[c]||c).join(', '),Source:SRC[q.s],Question:q.q,Answer:q.a,Status:st[q.id]==='got'?'Got it':st[q.id]==='rev'?'To review':''}))));
-draw();
+addEventListener('keydown',e=>{const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);if(!pq){if(e.key==='/'&&!typing){e.preventDefault();$('f-q').focus()}return}
+ if(e.key==='Escape')pact('close');else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();pact('show')}else if(!typing&&e.key==='ArrowRight')pact('next');else if(!typing&&e.key==='ArrowLeft')pact('prev')});
+addEventListener('claude:export',e=>e.detail.setRows('#list',cur.map(q=>({Topic:TOP[q.t],Difficulty:DF[q.d],Companies:q.c.map(c=>CO[c]||c).join(', '),Source:SRC[q.s],Question:q.q,Answer:q.a,'My answer':notes[q.id]||'',Status:st[q.id]==='got'?'Solved':st[q.id]==='rev'?'To review':''}))));
+draw();route();
 }
 </script>
 </body>

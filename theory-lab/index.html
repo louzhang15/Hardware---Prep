@@ -5,27 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware theory lab</title>
 <meta name="claude:search" content="An interactive study page for hardware engineering internship interviews. Each topic pairs tabbed theory notes, key equations, interview angles and a self-check quiz with a live simulator, plus progress tracking: beam deflection, ladder statics, stress-strain curves, thermal resistance networks, tolerance stackups, process cost curves, Cpk and control charts, line balancing, PID step response, RC filter Bode plots, power regulators and a two-link robot arm. Like an engineering textbook crossed with a lab bench of sliders and graphs.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231240e0%22/%3E%3Cpath%20d%3D%22M10%208v16M22%208v16M10%2016h12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.7%22%20fill%3D%22%23ff8a3d%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2322c55e%22/%3E%3Cpath%20d%3D%22M10%208v16M22%208v16M10%2016h12%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.7%22%20fill%3D%22%23f59e0b%22/%3E%3C/svg%3E">
 <meta name="description" content="Theory notes, live simulators and quizzes for 11 hardware interview topics.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hardware theory lab">
 <meta property="og:description" content="Theory notes, live simulators and quizzes for 11 hardware interview topics.">
 <meta property="og:image" content="https://louzhang15.github.io/Hardware---Technicals/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1240e0">
+<meta name="theme-color" content="#0f172a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0c12,#e7eaf5);--mute:light-dark(#545b6e,#9aa3bb);
---pale:light-dark(#eef2ff,#131a31);--line:light-dark(#d3daf0,#28304d);--blue:light-dark(#1240e0,#7f9cff);
---org:light-dark(#d9480f,#ff9f5a);--warn:light-dark(#c92a0e,#ff7a5c);--ok:light-dark(#0b7a3b,#4fd18a);--strip:#1240e0}
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0f172a);--side:light-dark(#eef2f7,#131c31);--card:light-dark(#fff,#192134);--ink:light-dark(#0f172a,#f1f5f9);--mute:light-dark(#475569,#94a3b8);--line:light-dark(#d5dde8,#2b3752);--blue:light-dark(#15803d,#22c55e);--pri:light-dark(#15803d,#22c55e);--onpri:light-dark(#fff,#0f172a);--tint:light-dark(#dcfce7,#12301f);--pale:light-dark(#dcfce7,#12301f);--ok:light-dark(#15803d,#22c55e);--okt:light-dark(#dcfce7,#12301f);--org:light-dark(#b45309,#f59e0b);--orgt:light-dark(#fef3c7,#33260c);--red:light-dark(#dc2626,#f87171)}h1,h2,h3{letter-spacing:-.022em}button,a,summary,select{cursor:pointer}:root{--warn:light-dark(#dc2626,#f87171);--ok:light-dark(#0e7490,#22d3ee);--strip:light-dark(#14532d,#131c31);--pale:light-dark(#eef2f7,#141d33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h1,h2,h3{font-family:Inter,sans-serif;line-height:1.08;margin:0}
 h1{font-size:clamp(34px,5vw,52px);font-weight:700}
 h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:6px}
 h3{font-size:18px;font-weight:600;margin:22px 0 6px}
@@ -37,7 +34,7 @@ header{background:var(--strip);color:#fff}
 header p{max-width:760px;font-size:17px;opacity:.95;margin-top:12px}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .roles button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:22px;padding:10px 16px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
-.roles button[aria-pressed=true]{background:#fff;color:#1240e0;border-color:#fff}
+.roles button[aria-pressed=true]{background:#fff;color:#15803d;border-color:#fff}
 .order{margin-top:16px;font-size:15px;min-height:24px}
 .order a{color:#fff;font-weight:600}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -54,7 +51,7 @@ nav a.core{color:var(--blue);font-weight:700}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .notes{font-size:16px}
 .notes h3:first-child{margin-top:0}
-.eq{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;background:var(--bg);border-left:3px solid var(--blue);padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.eq{font-family:Inter,sans-serif;font-size:17px;background:var(--bg);border-left:3px solid var(--blue);padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
 .topic:nth-of-type(odd) .eq{background:var(--pale)}
 .lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
 @media(min-width:901px){.lab{position:sticky;top:64px}}
@@ -98,7 +95,7 @@ svg .lad{stroke:var(--org);stroke-width:7;stroke-linecap:round}
 .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px}
 .r{background:var(--pale);border-radius:10px;padding:8px 12px}
 .r span{display:block;font-size:13px;color:var(--mute)}
-.r b{font:600 20px "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.r b{font:600 20px Inter,sans-serif;font-variant-numeric:tabular-nums}
 .r b.w{color:var(--warn)}.r b.o{color:var(--ok)}
 .hint{font-size:14px;color:var(--mute);margin-top:10px}
 .bars{display:grid;gap:8px;margin:6px 0 4px;position:relative}
@@ -123,9 +120,9 @@ footer{font-size:14px;color:var(--mute)}
 .rb{fill:none;stroke:rgba(255,255,255,.2);stroke-width:11}
 .rf{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .5s}
 .pt{margin-top:-96px;height:90px;display:grid;align-content:center}
-.pt b{font:700 34px "Space Grotesk",sans-serif;line-height:1}.pt span{font-size:13px;opacity:.9;max-width:90px}
+.pt b{font:700 34px Inter,sans-serif;line-height:1}.pt span{font-size:13px;opacity:.9;max-width:90px}
 .pq{margin:6px 0 4px;font-size:15px}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;background:#fff;color:#1240e0;border-radius:10px;font-weight:600;text-decoration:none}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;background:#fff;color:#15803d;border-radius:10px;font-weight:600;text-decoration:none}
 .cards-band{padding-block:28px;background:var(--pale)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{grid-template-columns:minmax(0,1fr);padding:12px}.card svg{grid-row:auto;width:38px;height:38px}}
@@ -153,7 +150,7 @@ nav a.dn::after{content:" ✓";color:var(--ok)}nav a.on.dn::after{color:inherit}
 .lh b{font:600 13px Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:8px}
 .lh b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
 .lh button{font:600 13px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
-.lab{box-shadow:0 10px 30px -18px rgba(18,64,224,.45)}
+.lab{box-shadow:0 10px 30px -18px rgba(34,197,94,.45)}
 .qq{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .topic:nth-of-type(odd) .qq{background:var(--pale)}
 .qq p{margin:0 0 10px;font-weight:600}
@@ -169,12 +166,12 @@ nav a.dn::after{content:" ✓";color:var(--ok)}nav a.on.dn::after{color:inherit}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}.card{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.br{grid-template-columns:80px minmax(0,1fr) 56px}}
-.thb{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}.thb:hover{border-color:var(--blue);color:var(--blue)}.thb:active{transform:scale(.94)}.lg{flex:none;display:block}.gt{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.gt-b{font:700 18px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none}.gt-n{display:flex;gap:4px}.gt-n a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;min-height:44px;display:flex;align-items:center}.gt-n a.on{background:var(--pale,var(--tint));color:var(--blue);font-weight:600}.gt-n a:hover{color:var(--ink)}@media(max-width:560px){.gt-b span{display:none}}</style>
+.thb{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}.thb:hover{border-color:var(--blue);color:var(--blue)}.thb:active{transform:scale(.94)}.lg{flex:none;display:block}.gt{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.gt-b{font:700 18px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none}.gt-n{display:flex;gap:4px}.gt-n a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;min-height:44px;display:flex;align-items:center}.gt-n a.on{background:var(--pale,var(--tint));color:var(--blue);font-weight:600}.gt-n a:hover{color:var(--ink)}@media(max-width:560px){.gt-b span{display:none}}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script>(()=>{const k='ht-theme',r=document.documentElement;let t=null;try{t=localStorage.getItem(k)}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script></head>
+<script>(()=>{const k='ht-theme',r=document.documentElement;let t=null;try{t=localStorage.getItem(k)}catch(e){}r.dataset.theme=t==='light'?'light':'dark';addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script></head>
 <body>
 
-<div class="gt"><a class="gt-b" href="../index.html"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1240e0"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="2.7" fill="#ff8a3d"/></svg><span>Hardware technicals</span></a><div class="gt-n" role="navigation" aria-label="Site"><a href="../question-bank/index.html">Question bank</a><a class="on" href="#" aria-current="page">Theory lab</a></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+<div class="gt"><a class="gt-b" href="../index.html"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#22c55e"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="2.7" fill="#f59e0b"/></svg><span>Hardware technicals</span></a><div class="gt-n" role="navigation" aria-label="Site"><a href="../question-bank/index.html">Question bank</a><a class="on" href="#" aria-current="page">Theory lab</a></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
 <header class="band">
 <div class="wrap hero">
 <div class="hl">

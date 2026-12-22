@@ -7,7 +7,7 @@ Study material for hardware engineering internship interviews: mechanical and pr
 | Folder | What it is |
 | --- | --- |
 | `theory-lab/` | 11 topics, each with theory notes, key equations, a live simulator and a 3-question quiz |
-| `question-bank/` | 339 practice questions with worked answers, filterable by role, topic, company, source and difficulty, plus a flashcard practice mode |
+| `question-bank/` | 373 practice questions with worked answers, filterable by role, topic, company, source and difficulty, plus a flashcard practice mode |
 | `index.html` | Landing page that links to both |
 
 ## How to open it
@@ -39,5 +39,5 @@ Questions tagged with a source were listed or reported on that site, and some ar
 ## Credits
 
 Colors come from [Radix Colors](https://github.com/radix-ui/colors) (MIT License, Copyright 2021-2022 Modulz). Type is Inter.
-Company marks for Apple, Tesla, Google, Meta, Amazon, Microsoft, NVIDIA and SpaceX come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The marks are trademarks of their owners and are used only to label questions.
-Marks for Figure, Anduril and Boston Dynamics come from Wikimedia Commons, and the Apptronik mark comes from apptronik.com.
+Company marks for Apple, Tesla, Google, Meta, Amazon, Microsoft, NVIDIA, SpaceX, Intel, AMD and Qualcomm come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The marks are trademarks of their owners and are used only to label questions.
+Marks for Figure, Anduril, Boston Dynamics, Rivian, Waymo and Applied Materials come from Wikimedia Commons, as do the wordmark initials used for Lucid Motors, Zoox and Blue Origin, and the Apptronik mark comes from apptronik.com.

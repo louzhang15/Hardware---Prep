@@ -34,7 +34,7 @@ Q("topic", difficulty, "company,company", "source", "Question text", "Answer tex
 - `difficulty`: 1 (easy), 2 (medium) or 3 (hard)
 - `source`: fyi (Hardware FYI), gd (Glassdoor), bl (Blind), sn (Snubber), cp (CleverPrep), ti (TechInterview.org), yt (YouTube walkthroughs), req (added by request) or core (fundamentals)
 
-Diagrams and hints live in `question-bank/figures.js`. Each diagram is matched to a problem by a hash of the question text, so rewording a question drops its diagram until the file is rebuilt.
+Diagrams and hints live in `question-bank/figures.js`. Each diagram is matched to a problem by a hash of the question text, so rewording a question drops its diagram until the file is rebuilt. To rebuild it, edit `tools/figsrc.js` (diagrams and their problem numbers) or `tools/eqsrc.js` (hints), then run `node tools/mkfigs.js`.
 
 ## Sources and accuracy
 

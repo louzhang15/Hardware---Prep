@@ -41,3 +41,20 @@ Questions tagged with a source were listed or reported on that site, and some ar
 Colors come from [Radix Colors](https://github.com/radix-ui/colors) (MIT License, Copyright 2021-2022 Modulz). Type is Inter.
 Company marks for Apple, Tesla, Google, Meta, Amazon, Microsoft, NVIDIA, SpaceX, Intel, AMD and Qualcomm come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The marks are trademarks of their owners and are used only to label questions.
 Marks for Figure, Anduril, Boston Dynamics, Rivian, Waymo and Applied Materials come from Wikimedia Commons, as do the wordmark initials used for Lucid Motors, Zoox and Blue Origin, and the Apptronik mark comes from apptronik.com.
+
+## Accounts (optional)
+
+`cloud.js` lets people sign in with an email and password and saves their progress to their own account, so it loads on any device. It uses Firebase Authentication and one Firestore document per person at `progress/{uid}`. It stays off until `config.js` holds a Firebase project's `apiKey` and `projectId`. Without it, progress stays in each browser.
+
+Firestore rules that keep each person's data private:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```

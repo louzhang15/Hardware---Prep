@@ -163,6 +163,8 @@ a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a
 <aside id="side" class="shut">
 <div class="sw keep"><input type="search" id="f-q" placeholder="Search questions" aria-label="Search questions and answers"><kbd>/</kbd></div>
 <button class="fbtn keep" type="button" id="fbtn">Show filters</button>
+<h3>Field</h3>
+<div class="seg" id="f-field"></div>
 <h3>Role</h3>
 <select id="f-role" aria-label="Role"></select>
 <h3>Topic</h3>
@@ -213,21 +215,27 @@ const BIG=['apple','tesla','google','meta','amazon','nvidia','microsoft','spacex
 const ROLE={all:['All roles',null],mech:['Mechanical and product design',['beams','statics','materials','thermal','tolerances','manufacturing','design']],mfg:['Manufacturing design',['manufacturing','tolerances','quality','materials','design','beams']],proc:['Process',['quality','manufacturing','materials','equipment','thermal']],equip:['Equipment',['equipment','statics','controls','beams','circuits','quality']],ctrl:['Controls',['controls','circuits','robotics','equipment']],robo:['Robotics',['robotics','controls','statics','beams','circuits']],hw:['Hardware and electrical',['circuits','thermal','controls','quality']],therm:['Thermal',['thermal','materials','manufacturing']]};
 const DF=['','Easy','Medium','Hard'];
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
-const QS=window.QB.map((q,i)=>({...q,id:hash(q.q),n:i+1}));
+const FM={beams:'m',statics:'m',materials:'m',thermal:'m',tolerances:'m',manufacturing:'m',design:'m',circuits:'e',controls:'me',robotics:'me',equipment:'me',quality:'me',behavioral:'me'};
+const FN={m:'Mechanical',e:'Electrical',me:'Mechanical and electrical'};
+const OVM=/bushing|bearing|motor|actuator|heat sink|junction|chip|processor|electronics|enclosure|pcb|circuit|battery|wire carries|resistor|thermal compound|thermal network|mobile phone|laptop|sensor|3d print|extruder|iphone|iot|vacuum|wafer|thin film|printed|bed leveling/i;
+const OVE=/arduino|raspberry|esp32|sensor|strain gauge|wheatstone|motor|battery|heater|iot|circuit protection|regulator runs hot|power losses|first pcb/i;
+const fieldOf=q=>{const f=FM[q.t]||'me';return f==='m'&&OVM.test(q.q)||f==='e'&&OVE.test(q.q)?'me':f};
+const QS=window.QB.map((q,i)=>({...q,id:hash(q.q),n:i+1,f:fieldOf(q)}));
 let st={};try{st=JSON.parse(localStorage.getItem('hqb-status')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('hqb-status',JSON.stringify(st))}catch(e){}};
-const F={role:'all',topic:'',co:'',diff:'',st:'',src:''};
-try{const r=localStorage.getItem('hqb-role');if(ROLE[r])F.role=r}catch(e){}
+const F={role:'all',topic:'',co:'',diff:'',st:'',src:'',field:''};
+try{const r=localStorage.getItem('hqb-role');if(ROLE[r])F.role=r;const f=localStorage.getItem('hqb-field');if(f==='m'||f==='e')F.field=f}catch(e){}
 const cc={};QS.forEach(q=>q.c.forEach(c=>cc[c]=(cc[c]||0)+1));
 $('cos').innerHTML=`<button class="co" type="button" data-c="">${cmark('')}<b>All</b><span>${QS.length} questions</span></button>`+BIG.map(c=>`<button class="co" type="button" data-c="${c}">${cmark(c)}<b>${CO[c]}</b><span>${cc[c]||0} questions</span></button>`).join('');
 $('f-role').innerHTML=Object.keys(ROLE).map(k=>`<option value="${k}">${ROLE[k][0]}</option>`).join('');
 $('f-src').innerHTML='<option value="">Any source</option>'+Object.keys(SRC).map(k=>`<option value="${k}">${SRC[k]}</option>`).join('');
 $('f-co').innerHTML='<option value="">Choose a company</option>'+Object.keys(cc).filter(c=>!BIG.includes(c)).sort((a,b)=>cc[b]-cc[a]).map(k=>`<option value="${k}">${esc(CO[k]||k)} (${cc[k]})</option>`).join('');
+$('f-field').innerHTML=[['','All'],['m','Mechanical'],['e','Electrical']].map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
 $('f-diff').innerHTML=[['','Any'],['1','Easy'],['2','Medium'],['3','Hard']].map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
 $('f-st').innerHTML=[['','Any'],['new','Todo'],['rev','To review'],['got','Solved']].map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');
 
 function match(q,skip){const t=$('f-q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),rt=ROLE[F.role][1];
- return(!rt||rt.includes(q.t))&&(skip==='topic'||!F.topic||q.t===F.topic)&&(!F.co||q.c.includes(F.co))&&(!F.src||q.s===F.src)&&(!F.diff||q.d==F.diff)&&(!F.st||(F.st==='new'?!st[q.id]:st[q.id]===F.st))&&t.every(w=>(q.q+' '+q.a+' '+TOP[q.t]+' '+q.c.map(c=>CO[c]||c).join(' ')).toLowerCase().includes(w))}
+ return(!rt||rt.includes(q.t))&&(!F.field||q.f.includes(F.field))&&(skip==='topic'||!F.topic||q.t===F.topic)&&(!F.co||q.c.includes(F.co))&&(!F.src||q.s===F.src)&&(!F.diff||q.d==F.diff)&&(!F.st||(F.st==='new'?!st[q.id]:st[q.id]===F.st))&&t.every(w=>(q.q+' '+q.a+' '+TOP[q.t]+' '+q.c.map(c=>CO[c]||c).join(' ')).toLowerCase().includes(w))}
 let cur=[],shown=40;
 const ICO={'got': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>', 'rev': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
 const sname=v=>v==='got'?'Solved':v==='rev'?'To review':'Not attempted';
@@ -237,6 +245,7 @@ function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=50;
  document.querySelectorAll('.co').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===F.co));
  $('f-role').value=F.role;$('f-src').value=F.src;$('f-co').value=BIG.includes(F.co)?'':F.co;
  document.querySelectorAll('#f-diff button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.diff));
+ document.querySelectorAll('#f-field button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.field));
  document.querySelectorAll('#f-st button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.st));
  const base=QS.filter(q=>match(q,'topic')),rt=ROLE[F.role][1];
  $('f-topic').innerHTML=`<button type="button" data-v="" aria-pressed="${!F.topic}"><span>All topics</span><small>${base.length}</small></button>`+Object.keys(TOP).filter(k=>!rt||rt.includes(k)).map(k=>{const n=base.filter(q=>q.t===k).length;return`<button type="button" data-v="${k}" aria-pressed="${F.topic===k}"><span>${esc(TOP[k])}</span><small>${n}</small></button>`}).join('');
@@ -255,13 +264,14 @@ function mark(id,v){if(st[id]===v)delete st[id];else{st[id]=v;if(v==='got'){cons
 $('more').addEventListener('click',()=>{shown+=100;draw(true)});
 $('f-q').addEventListener('input',()=>draw());
 $('f-role').addEventListener('change',e=>{F.role=e.target.value;F.topic='';try{localStorage.setItem('hqb-role',F.role)}catch(x){}draw()});
+$('f-field').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.field=b.dataset.v;F.topic='';try{localStorage.setItem('hqb-field',F.field)}catch(x){}draw()}});
 $('f-src').addEventListener('change',e=>{F.src=e.target.value;draw()});
 $('f-co').addEventListener('change',e=>{F.co=e.target.value;draw()});
 $('cos').addEventListener('click',e=>{const b=e.target.closest('.co');if(b){F.co=b.dataset.c;draw()}});
 $('f-topic').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.topic=b.dataset.v;draw()}});
 $('f-diff').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.diff=b.dataset.v;draw()}});
 $('f-st').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.st=b.dataset.v;draw()}});
-$('f-clear').addEventListener('click',()=>{Object.assign(F,{role:'all',topic:'',co:'',diff:'',st:'',src:''});$('f-q').value='';draw()});
+$('f-clear').addEventListener('click',()=>{Object.assign(F,{role:'all',topic:'',co:'',diff:'',st:'',src:'',field:''});try{localStorage.setItem('hqb-field','')}catch(x){}$('f-q').value='';draw()});
 $('fbtn').addEventListener('click',()=>{const s=$('side').classList.toggle('shut');$('fbtn').textContent=s?'Show filters':'Hide filters'});
 $('go-random').addEventListener('click',()=>{const l=cur.length?cur:QS;location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n});
 
@@ -280,7 +290,7 @@ function wcount(){const n=$('pa').value.trim().split(/\s+/).filter(Boolean).leng
 function pbody(){const q=pq,s=st[q.id];$('tb-d').setAttribute('aria-selected',!rev);$('tb-s').setAttribute('aria-selected',rev);$('b-show').hidden=rev;$('b-got').hidden=$('b-rev').hidden=!rev;
  $('b-got').setAttribute('aria-pressed',s==='got');$('b-rev').setAttribute('aria-pressed',s==='rev');
  $('pbody').innerHTML=rev?`<h2 class="pt">Solution</h2><p class="sol">${esc(q.a)}</p><p class="cmp">Compare it with your answer. Mark it solved only if you had the key idea and the right result.</p>${['design','behavioral'].includes(q.t)?'':`<p><a href="${LAB}#${q.t}">Study the theory for ${esc(TOP[q.t])}</a></p>`}`
- :`<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div><p class="how">Answer it the way you would in the interview. Say your assumptions, sketch the setup, name the governing equation and give a number or a clear choice with one reason.</p>`}
+ :`<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span><span class="tg">${FN[q.f]}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div><p class="how">Answer it the way you would in the interview. Say your assumptions, sketch the setup, name the governing equation and give a number or a clear choice with one reason.</p>`}
 function pclose(){clearInterval(tick);pq=null;$('pm').hidden=true;document.body.style.overflow='';draw(true)}
 function pact(a){if(!pq)return;const l=plist(),i=l.indexOf(pq);
  if(a==='close'){location.hash='';return}

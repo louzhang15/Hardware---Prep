@@ -13,7 +13,7 @@
   const DOC = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(C.projectId) +
     '/databases/(default)/documents/progress/';
   const K_AUTH = 'ht-cloud-auth', K_META = 'ht-cloud-meta';
-  const isKey = k => /^(hqb-(status|notes|days|role)$|htl-)/.test(k);
+  const isKey = k => /^(hqb-(status|notes|days|role|field)$|htl-)/.test(k);
   const LS = localStorage, P = Storage.prototype, setItem = P.setItem, removeItem = P.removeItem;
 
   const read = (k, d) => { try { return JSON.parse(LS.getItem(k)) || d; } catch (e) { return d; } };

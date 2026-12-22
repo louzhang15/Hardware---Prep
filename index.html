@@ -11,89 +11,122 @@
 <meta property="og:description" content="Free study site for hardware engineering internship interviews: 460 questions with worked answers and an interactive theory lab.">
 <meta property="og:image" content="https://louzhang15.github.io/Hardware---Prep/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111113">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://louzhang15.github.io/Hardware---Prep/">
+<link rel="canonical" href="https://louzhang15.github.io/Hardware---Prep/">
+<meta name="theme-color" content="#fcfcfd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fcfcfd,#111113);--side:light-dark(#f9f9fb,#18191b);--card:light-dark(#fff,#111113);--ink:light-dark(#1c2024,#edeef0);--mute:light-dark(#60646c,#b0b4ba);--line:light-dark(#d9d9e0,#363a3f);--blue:light-dark(#3a5bc7,#9eb1ff);--pri:light-dark(#1c2024,#edeef0);--onpri:light-dark(#fff,#111113);--tint:light-dark(#f0f0f3,#212225);--pale:light-dark(#f9f9fb,#18191b);--ok:light-dark(#218358,#3dd68c);--okt:light-dark(#e6f6eb,#132d21);--org:light-dark(#ab6400,#ffca16);--orgt:light-dark(#fff7c2,#302008);--red:light-dark(#ce2c31,#ff9592)}h1,h2,h3{letter-spacing:-.022em}button,a,summary,select{cursor:pointer}
+:root{color-scheme:light dark;--bg:light-dark(#fcfcfd,#111113);--side:light-dark(#f9f9fb,#18191b);--card:light-dark(#fff,#111113);--ink:light-dark(#1c2024,#edeef0);--mute:light-dark(#60646c,#b0b4ba);--line:light-dark(#d9d9e0,#363a3f);--blue:light-dark(#3a5bc7,#9eb1ff);--pri:light-dark(#1c2024,#edeef0);--onpri:light-dark(#fff,#111113);--tint:light-dark(#f0f0f3,#212225);--pale:light-dark(#f9f9fb,#18191b);--ok:light-dark(#1d7a51,#3dd68c);--okt:light-dark(#e6f6eb,#132d21);--org:light-dark(#9e5c00,#ffca16);--orgt:light-dark(#fff7c2,#302008);--red:light-dark(#ce2c31,#ff9592)}h1,h2,h3{letter-spacing:-.022em}button,a,summary,select{cursor:pointer}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.n{font-family:Inter,system-ui,sans-serif}
-:focus-visible{outline:3px solid var(--org);outline-offset:2px}
-.thb{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}.thb:hover{border-color:var(--blue);color:var(--blue)}.thb:active{transform:scale(.94)}.lg{flex:none;display:block}.gt{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.gt-b{font:700 18px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none}.gt-n{display:flex;gap:4px}.gt-n a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;min-height:44px;display:flex;align-items:center}.gt-n a.on{background:var(--tint);color:var(--ink);font-weight:600}.gt-n a:hover{color:var(--ink)}@media(max-width:560px){.gt-b span{display:none}}
-.w{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a,button{touch-action:manipulation}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;text-wrap:balance}p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--bg);padding:10px 14px;border-radius:6px}
+.thb{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}.thb:hover{background:var(--tint)}.thb:active{transform:scale(.94)}.lg{flex:none;display:block}.gt{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.gt-b{font:700 18px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none;min-height:44px}.gt-n{display:flex;gap:4px}.gt-n a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;min-height:44px;display:flex;align-items:center}.gt-n a.on{background:var(--tint);color:var(--ink);font-weight:600}.gt-n a:hover{color:var(--ink)}@media(max-width:560px){.gt-b span{display:none}}
+.w{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
 .hb{border-bottom:1px solid var(--line)}
-.hero{padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,48px)}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--mute);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--org)}
-h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;margin:18px 0 16px;font-weight:700;}
-h1 em{font-style:normal;color:var(--mute);display:block}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch;margin:0 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;transition:filter .15s,border-color .15s,transform .1s}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:start;padding-block:clamp(32px,5vw,72px)}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;font-weight:700}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:52ch;margin:16px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid transparent;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;transition:filter .15s,background .15s,transform .1s}
 .btn:active{transform:scale(.97)}
-.b1{background:var(--pri);color:var(--onpri)}.b1:hover{filter:brightness(1.12)}
-.b2{border:1.5px solid var(--line);color:var(--ink)}.b2:hover{border-color:var(--blue);color:var(--blue)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none}
-.stats li{border-top:2px solid var(--ink);padding-top:10px}
-.stats b{display:block;font:700 clamp(28px,3.6vw,44px)/1 Inter,sans-serif}
-.stats span{font-size:14px;color:var(--mute)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-block:clamp(20px,3vw,36px)}
-.card{display:grid;gap:10px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,2.6vw,30px);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .2s,transform .2s}
-.card:hover{border-color:var(--ink)}
-.ic{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);color:var(--ink);display:grid;place-items:center}
-.card h2{font-size:26px;margin:6px 0 0}
-.card p{margin:0;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chips span{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:8px;padding:3px 10px}
-.go{margin-top:8px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
-.pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--ok);width:0;transition:width .5s}
-.pl{font-size:13.5px;color:var(--mute)}
-.sec{background:var(--side);padding:clamp(32px,5vw,64px) 0;margin-top:clamp(16px,3vw,32px)}
-.sec h2{font-size:clamp(24px,3vw,34px);margin:0 0 20px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;margin:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pri);color:var(--onpri);font:700 16px Inter,sans-serif;margin-bottom:10px}
-.steps b{display:block;font:600 18px Inter,sans-serif;margin-bottom:4px}
-.steps span{color:var(--mute);font-size:15.5px}
-.cos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.cos span{font:600 14px Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
-footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
-@media(max-width:760px){.two,.steps{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.b1{background:var(--pri);color:var(--onpri)}.b1:hover{filter:brightness(1.1)}
+.b2{background:var(--card);border-color:var(--line);color:var(--ink)}.b2:hover{background:var(--tint)}
+.try{background:var(--card);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.th{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--side);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.th h2{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:0}
+.tbd{padding:22px 22px 26px}
+.tq{font-size:clamp(18px,1.6vw,21px);line-height:1.35;font-weight:600;margin:0 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-size:13px;font-weight:500;background:var(--side);border-radius:8px;padding:3px 10px;color:var(--mute)}.tg.co{color:var(--ink);font-weight:600}
+.tg.d1{color:var(--ok);font-weight:600}.tg.d2{color:var(--org);font-weight:600}.tg.d3{color:var(--red);font-weight:600}
+.ta{margin:16px 0 0;line-height:1.6;max-width:68ch}
+.tf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.tf a.lk{margin-left:auto;font-size:14.5px;font-weight:500;color:var(--blue);padding:10px 6px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-block:clamp(32px,5vw,64px)}
+.two h2{font-size:26px;font-weight:600}
+.two h2 a{color:inherit;text-decoration:none}.two h2 a:hover{text-decoration:underline}
+.two p{color:var(--mute);margin:8px 0 14px;max-width:60ch}
+.pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:420px}.pb i{display:block;height:100%;background:var(--ok);width:0}
+.two p.pl{font-size:13.5px;margin:6px 0 0}
+.two h3{font-size:14px;font-weight:600;color:var(--mute);margin:28px 0 2px;letter-spacing:0}
+.ix{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+.ix.one{columns:1}
+.ix li{break-inside:avoid}
+.ix a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}
+.ix b{font-weight:500}.ix a:hover b{text-decoration:underline}
+.ix span{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}.ix span.dn{color:var(--ok);font-weight:600}
+.sec{background:var(--side);border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) 0}
+.sec h2{font-size:26px;font-weight:600;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:14px}
+.steps b{display:block;font:600 17px Inter,system-ui,sans-serif;margin-bottom:4px}
+.steps b::before{content:counter(s) ". ";color:var(--mute)}
+.steps span{color:var(--mute);font-size:15px}
+footer{padding:24px 0 40px;font-size:14px;color:var(--mute);background:var(--side)}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.ix{columns:1}.tf a.lk{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script>(()=>{const k='ht-theme',r=document.documentElement;let t=null;try{t=localStorage.getItem(k)}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script>
+<script>(()=>{const k='ht-theme',r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),tc=()=>{const m=document.querySelector('meta[name=theme-color]'),d=r.dataset.theme?r.dataset.theme==='dark':mq.matches;if(m)m.content=d?'#111113':'#fcfcfd'};let t=null;try{t=localStorage.getItem(k)}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;tc();mq.addEventListener('change',tc);addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':mq.matches;r.dataset.theme=d?'light':'dark';tc();try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script>
 </head>
 <body>
-<div class="gt"><a class="gt-b" href="#"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3e63dd"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span>Hardware technicals</span></a><div class="gt-n" role="navigation" aria-label="Site"><a href="question-bank/index.html">Question bank</a><a href="theory-lab/index.html">Theory lab</a></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
-<main>
+<div class="gt"><a class="skip" href="#main">Skip to content</a><a class="gt-b" href="#"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3e63dd"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span>Hardware technicals</span></a><div class="gt-n" role="navigation" aria-label="Site"><a href="question-bank/index.html">Question bank</a><a href="theory-lab/index.html">Theory lab</a></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+<main id="main">
 <div class="hb"><div class="w hero">
-<span class="tag"><i></i>Hardware internship interview prep</span>
-<h1>Learn the theory. <em>Drill the questions.</em></h1>
-<p class="lead">A study site for mechanical, manufacturing, controls, robotics and electrical hardware internship interviews at Apple, Tesla, Google, Meta, Figure and other top companies.</p>
-<div class="cta"><a class="btn b1" href="question-bank/index.html">Open the question bank<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn b2" href="theory-lab/index.html">Start with the theory</a></div>
-<ul class="stats"><li><b id="s-q">460</b><span>questions with worked answers</span></li><li><b id="s-c">25</b><span>companies tagged</span></li><li><b>11</b><span>theory topics with simulators</span></li><li><b>33</b><span>quiz questions</span></li></ul>
+<div>
+<h1>Learn the theory. Drill the questions.</h1>
+<p class="lead"><span id="s-q">460</span> hardware internship interview questions with worked answers, tagged across <span id="s-c">37</span> companies, plus 11 theory topics with live simulators and quizzes.</p>
+<div class="cta"><a class="btn b1" href="question-bank/index.html">Open the question bank</a><a class="btn b2" href="theory-lab/index.html">Start with the theory</a></div>
+</div>
+<section class="try" aria-labelledby="t-h">
+<div class="th"><h2 id="t-h">Try a problem</h2><span id="t-n">Problem 1 of 460</span></div>
+<div class="tbd"><p class="tq" id="t-q">What are six ways to reduce cantilever beam deflection?</p><div class="tags" id="t-g"><span class="tg d1">Easy</span><span class="tg">Beams and stress</span><span class="tg co">Apple</span><span class="tg co">Tesla</span></div><p class="ta" id="t-a" hidden></p></div>
+<div class="tf"><button class="btn b1" type="button" id="t-s" aria-expanded="false" aria-controls="t-a" hidden>Show answer</button><button class="btn b2" type="button" id="t-x" hidden>Another problem</button><a class="lk" id="t-o" href="question-bank/index.html#p/1">Open it in the question bank</a></div>
+</section>
 </div></div>
 <div class="w two">
-<a class="card" href="question-bank/index.html"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2"/></svg></span><h2>Question bank</h2><p>Real and practice interview questions, each with a worked answer. Filter by company, role, topic and difficulty, then open each problem, write your answer and check the solution.</p><div class="chips"><span>Apple</span><span>Tesla</span><span>Google</span><span>Meta</span><span>Figure</span><span>SpaceX</span></div><div class="pb"><i id="p-b"></i></div><span class="pl" id="l-b">No questions marked yet</span><span class="go">Practice now<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="card" href="theory-lab/index.html"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16c4 0 4-10 8-10s4 10 8 10"/></svg></span><h2>Theory lab</h2><p>Notes, key equations and live simulators for each topic. Move the sliders until the equations feel obvious, then take the three question quiz.</p><div class="chips"><span>Beams</span><span>Tolerances</span><span>Heat transfer</span><span>PID control</span><span>Circuits</span><span>Robot arms</span></div><div class="pb"><i id="p-l"></i></div><span class="pl" id="l-l">No topics studied yet</span><span class="go">Study a topic<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<section aria-labelledby="h-b"><h2 id="h-b"><a href="question-bank/index.html">Question bank</a></h2>
+<p>Real and practice interview questions, each with a worked answer. Filter by company, field, role, topic and difficulty, then open a problem, write your answer and check the solution.</p>
+<div class="pb"><i id="p-b"></i></div><p class="pl" id="l-b">No questions solved yet</p>
+<h3 id="h-c">Questions by company</h3>
+<ul class="ix" aria-labelledby="h-c"><li><a href="question-bank/index.html?co=apple"><b>Apple</b><span data-c="apple"></span></a></li><li><a href="question-bank/index.html?co=tesla"><b>Tesla</b><span data-c="tesla"></span></a></li><li><a href="question-bank/index.html?co=google"><b>Google</b><span data-c="google"></span></a></li><li><a href="question-bank/index.html?co=meta"><b>Meta</b><span data-c="meta"></span></a></li><li><a href="question-bank/index.html?co=amazon"><b>Amazon</b><span data-c="amazon"></span></a></li><li><a href="question-bank/index.html?co=nvidia"><b>NVIDIA</b><span data-c="nvidia"></span></a></li><li><a href="question-bank/index.html?co=microsoft"><b>Microsoft</b><span data-c="microsoft"></span></a></li><li><a href="question-bank/index.html?co=spacex"><b>SpaceX</b><span data-c="spacex"></span></a></li><li><a href="question-bank/index.html?co=figure"><b>Figure</b><span data-c="figure"></span></a></li><li><a href="question-bank/index.html?co=apptronik"><b>Apptronik</b><span data-c="apptronik"></span></a></li><li><a href="question-bank/index.html?co=bostondynamics"><b>Boston Dynamics</b><span data-c="bostondynamics"></span></a></li><li><a href="question-bank/index.html?co=anduril"><b>Anduril</b><span data-c="anduril"></span></a></li><li><a href="question-bank/index.html?co=rivian"><b>Rivian</b><span data-c="rivian"></span></a></li><li><a href="question-bank/index.html?co=lucid"><b>Lucid Motors</b><span data-c="lucid"></span></a></li><li><a href="question-bank/index.html?co=waymo"><b>Waymo</b><span data-c="waymo"></span></a></li><li><a href="question-bank/index.html?co=zoox"><b>Zoox</b><span data-c="zoox"></span></a></li><li><a href="question-bank/index.html?co=blueorigin"><b>Blue Origin</b><span data-c="blueorigin"></span></a></li><li><a href="question-bank/index.html?co=intel"><b>Intel</b><span data-c="intel"></span></a></li><li><a href="question-bank/index.html?co=amd"><b>AMD</b><span data-c="amd"></span></a></li><li><a href="question-bank/index.html?co=qualcomm"><b>Qualcomm</b><span data-c="qualcomm"></span></a></li><li><a href="question-bank/index.html?co=appliedmaterials"><b>Applied Materials</b><span data-c="appliedmaterials"></span></a></li></ul></section>
+<section aria-labelledby="h-l"><h2 id="h-l"><a href="theory-lab/index.html">Theory lab</a></h2>
+<p>Notes, key equations and a live simulator for each topic. Move the sliders until the equations feel obvious, then take the three question quiz.</p>
+<div class="pb"><i id="p-l"></i></div><p class="pl" id="l-l">No topics studied yet</p>
+<h3 id="h-t">Topics</h3>
+<ul class="ix one" aria-labelledby="h-t"><li><a href="theory-lab/index.html#beams"><b>Beams and stress</b><span data-t="beams"></span></a></li><li><a href="theory-lab/index.html#statics"><b>Statics and FBDs</b><span data-t="statics"></span></a></li><li><a href="theory-lab/index.html#materials"><b>Materials</b><span data-t="materials"></span></a></li><li><a href="theory-lab/index.html#thermal"><b>Heat transfer</b><span data-t="thermal"></span></a></li><li><a href="theory-lab/index.html#tolerances"><b>Tolerance stackups</b><span data-t="tolerances"></span></a></li><li><a href="theory-lab/index.html#manufacturing"><b>Manufacturing processes</b><span data-t="manufacturing"></span></a></li><li><a href="theory-lab/index.html#quality"><b>SPC and Cpk</b><span data-t="quality"></span></a></li><li><a href="theory-lab/index.html#equipment"><b>Equipment and lines</b><span data-t="equipment"></span></a></li><li><a href="theory-lab/index.html#controls"><b>Controls and PID</b><span data-t="controls"></span></a></li><li><a href="theory-lab/index.html#circuits"><b>Circuits and power</b><span data-t="circuits"></span></a></li><li><a href="theory-lab/index.html#robotics"><b>Robot arms</b><span data-t="robotics"></span></a></li></ul></section>
 </div>
 <section class="sec"><div class="w">
 <h2>How to use it</h2>
-<ol class="steps"><li><b>Study one topic</b><span>Read the notes in the theory lab and play with its simulator for ten minutes.</span></li><li><b>Answer out loud</b><span>Filter the bank to that topic and answer each question before revealing the answer.</span></li><li><b>Review the misses</b><span>Mark what you missed, then practice only the review pile the next day.</span></li></ol>
-<div class="cos" id="cos" aria-label="Companies covered"></div>
+<ol class="steps"><li><b>Study one topic</b><span>Read the notes in the theory lab and play with its simulator for ten minutes.</span></li><li><b>Answer before you look</b><span>Filter the bank to that topic and write your answer to each problem before you open the solution.</span></li><li><b>Review the misses</b><span>Mark what you missed, then practice only the review pile the next day.</span></li></ol>
 </div></section>
 </main>
 <footer><div class="w">Answers are study aids written for this site, so check anything important against your textbook. Progress is saved in your own browser only.</div></footer>
 <script src="question-bank/questions.js"></script>
 <script>
-{const $=i=>document.getElementById(i),N={apple:'Apple',tesla:'Tesla',spacex:'SpaceX',nvidia:'NVIDIA',google:'Google',amazon:'Amazon',meta:'Meta',microsoft:'Microsoft',waymo:'Waymo',zoox:'Zoox',figure:'Figure',apptronik:'Apptronik',anduril:'Anduril',bostondynamics:'Boston Dynamics',agility:'Agility Robotics',qualcomm:'Qualcomm',cisco:'Cisco',square:'Square'};
-const Q=window.QB||[],cs=new Set();Q.forEach(q=>q.c.forEach(c=>cs.add(c)));
-if(Q.length){$('s-q').textContent=Q.length;$('s-c').textContent=cs.size}
-$('cos').innerHTML=Object.keys(N).filter(k=>!Q.length||cs.has(k)).map(k=>'<span>'+N[k]+'</span>').join('');
-try{const st=JSON.parse(localStorage.getItem('hqb-status')||'{}'),g=Object.values(st).filter(v=>v==='got').length;if(g&&Q.length){$('p-b').style.width=g/Q.length*100+'%';$('l-b').textContent=g+' of '+Q.length+' mastered'}
-const d=JSON.parse(localStorage.getItem('htl-done')||'{}'),n=Object.values(d).filter(Boolean).length;if(n){$('p-l').style.width=n/11*100+'%';$('l-l').textContent=n+' of 11 topics studied'}}catch(e){}}
+{const $=i=>document.getElementById(i),QB=window.QB||[],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOP={beams:'Beams and stress',statics:'Statics and dynamics',materials:'Materials',thermal:'Heat transfer and fluids',tolerances:'Tolerances and GD&T',manufacturing:'Manufacturing',quality:'Quality and reliability',equipment:'Equipment and lines',controls:'Controls',circuits:'Circuits and hardware',robotics:'Robotics',design:'Mechanical design',behavioral:'Behavioral'},DF=['','Easy','Medium','Hard'];
+const NM={};document.querySelectorAll('[data-c]').forEach(e=>NM[e.dataset.c]=e.previousSibling.textContent);
+if(QB.length){const cc={};QB.forEach(q=>q.c.forEach(c=>cc[c]=(cc[c]||0)+1));$('s-q').textContent=QB.length;$('s-c').textContent=Object.keys(cc).length;
+ document.querySelectorAll('[data-c]').forEach(e=>e.textContent=cc[e.dataset.c]||0);
+ const pool=QB.map((q,i)=>i).filter(i=>{const q=QB[i];return i&&/^(gd|bl|fyi|yt)$/.test(q.s)&&q.c.some(c=>NM[c])&&q.q.length<170&&q.a.length<700});
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ pool.unshift(0);let k=0;
+ const show=()=>{const i=pool[k],q=QB[i];$('t-n').textContent='Problem '+(i+1)+' of '+QB.length;$('t-q').textContent=q.q;$('t-a').textContent=q.a;$('t-a').hidden=true;
+  $('t-g').innerHTML='<span class="tg d'+q.d+'">'+DF[q.d]+'</span><span class="tg">'+esc(TOP[q.t]||q.t)+'</span>'+q.c.filter(c=>NM[c]).map(c=>'<span class="tg co">'+esc(NM[c])+'</span>').join('');
+  $('t-s').textContent='Show answer';$('t-s').setAttribute('aria-expanded','false');$('t-o').href='question-bank/index.html#p/'+(i+1)};
+ show();$('t-s').hidden=$('t-x').hidden=false;
+ $('t-s').addEventListener('click',()=>{const o=$('t-a').hidden;$('t-a').hidden=!o;$('t-s').textContent=o?'Hide answer':'Show answer';$('t-s').setAttribute('aria-expanded',o)});
+ $('t-x').addEventListener('click',()=>{k=(k+1)%pool.length;show()})}
+try{const st=JSON.parse(localStorage.getItem('hqb-status')||'{}'),g=Object.values(st).filter(v=>v==='got').length;if(g&&QB.length){$('p-b').style.width=g/QB.length*100+'%';$('l-b').textContent=g+' of '+QB.length+' solved'}
+ const d=JSON.parse(localStorage.getItem('htl-done')||'{}'),n=Object.values(d).filter(Boolean).length;if(n){$('p-l').style.width=n/11*100+'%';$('l-l').textContent=n+' of 11 topics studied'}
+ document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]){e.textContent='Studied';e.className='dn'}})}catch(e){}}
 </script>
-<script src="config.js"></script><script src="cloud.js"></script>
 </body>
 </html>

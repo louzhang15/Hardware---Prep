@@ -7,7 +7,7 @@ Study material for hardware engineering internship interviews: mechanical and pr
 | Folder | What it is |
 | --- | --- |
 | `theory-lab/` | 11 topics, each with theory notes, key equations, a live simulator and a 3-question quiz |
-| `question-bank/` | 460 questions with worked answers, filterable by company, field, role, topic, source and difficulty. Each problem opens on its own page with an answer box |
+| `question-bank/` | 460 questions with worked answers, filterable by company, field, role, topic, source and difficulty. Each problem opens on its own page with guided answer steps, a sketch pad, a hint with the key relations, and a solution with points to tick off. 132 problems have a diagram, and each solution can open the live simulator for its topic |
 | `index.html` | Landing page that links to both |
 
 ## How to open it
@@ -33,6 +33,8 @@ Q("topic", difficulty, "company,company", "source", "Question text", "Answer tex
 - `topic`: beams, statics, materials, thermal, tolerances, manufacturing, quality, equipment, controls, circuits, robotics, design or behavioral
 - `difficulty`: 1 (easy), 2 (medium) or 3 (hard)
 - `source`: fyi (Hardware FYI), gd (Glassdoor), bl (Blind), sn (Snubber), cp (CleverPrep), ti (TechInterview.org), yt (YouTube walkthroughs), req (added by request) or core (fundamentals)
+
+Diagrams and hints live in `question-bank/figures.js`. Each diagram is matched to a problem by a hash of the question text, so rewording a question drops its diagram until the file is rebuilt.
 
 ## Sources and accuracy
 

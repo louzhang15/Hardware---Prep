@@ -117,6 +117,33 @@ a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a
 #pa{border:0;resize:none;width:100%;height:100%;min-height:220px;padding:18px 20px;background:var(--card);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}#pa:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .pf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.pf .wc{margin-right:auto;font-size:13px;color:var(--mute)}
 .okb:hover,.orb:hover{border-color:color-mix(in srgb,currentColor 45%,transparent)}.okb[aria-pressed=true],.orb[aria-pressed=true]{border-color:currentColor}.okb[aria-pressed=true]::before,.orb[aria-pressed=true]::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.fig{margin:0 0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 12px 8px;max-width:460px}
+.fig svg{display:block;width:100%;height:auto}.fig figcaption{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4}
+.fig path,.fig rect,.fig circle{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fig .i{stroke:var(--ink)}.fig .m{stroke:var(--mute);stroke-width:1.2}.fig .a{stroke:var(--blue);stroke-width:2}.fig .w{stroke:var(--red);stroke-width:2}
+.fig .d{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:5 4}.fig .da{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:5 4}
+.fig .f{stroke:var(--ink);fill:var(--tint)}.fig .f2{stroke:var(--ink);fill:var(--line)}.fig .bg{stroke:var(--ink);fill:var(--card)}.fig .arm{stroke:var(--ink);stroke-width:6}
+.fig .hd.a{fill:var(--blue)}.fig .hd.w{fill:var(--red)}.fig .hd.m{fill:var(--mute)}.fig .hd.i{fill:var(--ink)}
+.fig text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}.fig text.b{fill:var(--ink);font-weight:600}.fig text.at{fill:var(--blue);font-weight:600}.fig text.wt{fill:var(--red);font-weight:600}
+.dx{border:1px solid var(--line);border-radius:8px;margin:0 0 16px;max-width:68ch}.dx>summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:8px}.dx>summary::-webkit-details-marker{display:none}.dx>summary:hover{background:var(--tint)}
+.dx>summary::before{content:"";flex:none;width:14px;height:14px;background:var(--mute);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}.dx[open]>summary::before{transform:rotate(90deg)}
+.dx>div{padding:2px 14px 14px}.dx>div>p:last-child{margin-bottom:0}
+.eqs{list-style:none;padding:0;margin:0;display:grid;gap:6px}.eqs li{background:var(--tint);border-radius:6px;padding:8px 12px;font-size:15px;line-height:1.5}.eqs sub,.eqs sup,.sa sub,.sa sup,.kp sub,.kp sup{font-size:.72em;line-height:0}
+.sa{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:14px 16px;margin:0 0 16px;max-width:68ch}.sa b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}.sa p{margin:0;font-size:17px;line-height:1.55;font-weight:500}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:68ch;margin:4px 0 4px}.kh h3,.sh3{font-size:15px;font-weight:600;margin:0}.kh span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.sh3{margin:22px 0 4px}
+.kp,.rel{list-style:none;margin:0 0 12px;padding:0;max-width:68ch}.kp li+li,.rel li+li{border-top:1px solid var(--line)}
+.kp label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:11px 2px;cursor:pointer;font-size:16px;line-height:1.6}.kp input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--pri)}.kp input:checked+span{color:var(--mute)}
+.eqi{background:var(--tint);border-radius:4px;padding:1px 5px;font-weight:500;box-decoration-break:clone;-webkit-box-decoration-break:clone}.sa .eqi{background:var(--card)}.kp input:checked+span .eqi{color:var(--mute)}
+.srcn{font-size:14px;color:var(--mute);max-width:68ch}
+.rel a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 4px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:6px}.rel a:hover{background:var(--tint)}.rel .num{color:var(--mute);font-variant-numeric:tabular-nums}.rel .df{font-size:13px}
+.simf{display:block;width:100%;height:560px;border:0;background:transparent;margin:0 0 10px}
+.abody{display:grid;min-height:0;overflow:hidden}.abody>[hidden]{display:none}
+.ws{overflow:auto;padding:4px 18px 18px}.stp{padding-top:14px}.stp label{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:15px}.stp .sn{color:var(--mute);font-variant-numeric:tabular-nums;min-width:10px}
+.stp textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding:10px 12px;resize:vertical;min-height:64px;field-sizing:content}.stp textarea:focus-visible{outline-offset:0}
+.tabs [data-has]::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:6px;vertical-align:middle}
+.sk{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}.skt{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}.skt .sec{padding:6px 12px;min-height:36px;font-size:14px}.skt .sec[aria-pressed=true]{background:var(--tint);border-color:var(--ink)}.skt .gap{flex:1}
+.skc{overflow:auto;padding:10px}.skc canvas{display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:crosshair;color:var(--ink);text-decoration-color:var(--blue);background:var(--card) radial-gradient(var(--line) 1px,transparent 1.5px) 0 0/20px 20px}.skc canvas[data-tool=e]{cursor:cell}
+@media(max-width:900px){.abody,.ws,.skc{overflow:visible}.skt .sec{min-height:44px}}
 @media(max-width:1100px){.row{grid-template-columns:44px minmax(0,1fr) 150px 80px}.row .cs{display:none}}
 @media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.pp{grid-template-columns:minmax(0,1fr);grid-auto-rows:min-content}.pane{overflow:visible}#pa{min-height:240px}}
 @media(max-width:560px){.row{grid-template-columns:30px minmax(0,1fr) 62px;padding:10px 12px}.row .tp{display:none}.row .qt{-webkit-line-clamp:3}.row.hd .s{visibility:hidden}.sc{flex-direction:column;align-items:stretch}.rg{margin:0 auto}.dl{min-width:0}.pmh .pos{display:none}.pmh{gap:6px;flex-wrap:nowrap}.pmh .sec{padding:8px 10px}.prog{flex:1}.prog .meter{flex:1;width:auto}}
@@ -185,6 +212,7 @@ a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a
 
 <script>(()=>{const k='ht-theme',r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),tc=()=>{const m=document.querySelector('meta[name=theme-color]'),d=r.dataset.theme?r.dataset.theme==='dark':mq.matches;if(m)m.content=d?'#111113':'#fcfcfd'};let t=null;try{t=localStorage.getItem(k)}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;tc();mq.addEventListener('change',tc);addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':mq.matches;r.dataset.theme=d?'light':'dark';tc();try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script>
 <script src="questions.js"></script>
+<script src="figures.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -265,28 +293,133 @@ $('fbtn').addEventListener('click',()=>{const s=$('side').classList.toggle('shut
 $('go-random').addEventListener('click',()=>{const l=cur.length?cur:QS;location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n});
 
 /* problem page */
-let notes={};try{notes=JSON.parse(localStorage.getItem('hqb-notes')||'{}')}catch(e){}
-let pq=null,rev=false,t0=0,tick=0,nt=0;
+let notes={},sk={},mode='steps';try{notes=JSON.parse(localStorage.getItem('hqb-notes')||'{}')}catch(e){}try{sk=JSON.parse(localStorage.getItem('hqb-sketch')||'{}')}catch(e){}try{if(localStorage.getItem('hqb-mode')==='free')mode='free'}catch(e){}
+let pq=null,rev=false,t0=0,tick=0,nt=0,tab='steps',steps=[],pad=null;const ck={};
 const MOD=/Mac|iPhone|iPad/.test(navigator.platform)?'\u2318':'Ctrl',BG=[...document.querySelectorAll('body>.top,body>.herob,body>.app,body>footer')];
+const FG=window.FG||{f:{},m:{},e:{}},EMB=!/^https?:/.test($('n-lab').getAttribute('href'));
 const plist=()=>cur.includes(pq)?cur:QS;
-function popen(q){pq=q;rev=false;t0=Date.now();const p=$('pm'),l=plist(),i=l.indexOf(q);p.hidden=false;document.body.style.overflow='hidden';BG.forEach(e=>e.inert=true);
+/* what kind of question it is decides the answer steps */
+const KN={calc:'Calculation',derive:'Derivation',draw:'Sketch',compare:'Comparison',debug:'Debugging',design:'Design',whatif:'What if',explain:'Concept',star:'Story',fit:'Fit'};
+const ST={
+calc:[['Given and assumptions','List the known values and what you assume, such as material, supports or steady state.'],['Setup','Describe your sketch and name the unknown. Draw it in the Sketch tab if that helps.'],['Governing equation','Write the relation you will use and say why it applies.'],['Work and result','Plug in the values, keep the units and give the number.'],['Sanity check','Is the size reasonable? Check the units and one limit case.']],
+derive:[['Setup and assumptions','Define the system, the coordinates and what you neglect.'],['Model','Free body diagram, energy balance or circuit law that starts the derivation.'],['Derivation','Work from the starting equation to the result, one line at a time.'],['Result and check','State the final expression and test it with a limit case or the units.']],
+draw:[['What the sketch shows','Name the axes or the parts. Draw it in the Sketch tab.'],['Key features','Label the points, slopes, values or forces that matter.'],['Why it looks that way','Explain the physics behind the shape.']],
+compare:[['What each one is','Define each option in one line.'],['Key differences','Compare them on what matters here: cost, stiffness, speed, noise, efficiency and so on.'],['When to pick each','Give a real case for each option.'],['My choice','Pick one for the case in the question and give the main reason.']],
+debug:[['Symptom and facts','What fails, when, how often and what changed lately.'],['Likely causes','List causes with the most likely first.'],['Checks','Say what you would measure or swap to confirm each cause.'],['Fix and prevention','The fix, how you verify it and how you stop it coming back.']],
+design:[['Requirements','Loads, environment, life, cost, volume and what success looks like.'],['Concept','Describe your approach and one alternative. Draw it in the Sketch tab if that helps.'],['Key sizing','The one calculation or rule that sizes the design.'],['Risks and test','What could fail and how you would test for it.'],['Trade-offs','What you gave up and why it is acceptable.']],
+whatif:[['Baseline','Describe what happens before the change and the relation that governs it.'],['What changes','Name the variable that moves and how it enters the relation.'],['Effect','Give the direction and the size of the change.'],['Limits','Say where this reasoning stops holding.']],
+explain:[['Short answer','Say it in one or two sentences first.'],['How it works','Explain the physics or the mechanism and name the governing relation.'],['Example or number','Give a typical value or a case from a real product.'],['Limits and trade-offs','When it breaks down, or what it costs.']],
+star:[['Situation','Set the scene in two sentences: project, team and stakes.'],['Task','What you were responsible for.'],['Action','What you did, step by step. Say I, not we.'],['Result','The outcome with a number if you have one.'],['What I learned','What you would do differently now.']],
+fit:[['Short answer','Answer the question directly in one or two sentences.'],['Evidence','A project or result of yours that backs it up.'],['Why this company or role','Tie it to their products, team or mission.'],['Close','One line on what you want to do next or want to ask.']]};
+const KIND=q=>{const s=q.q.toLowerCase();
+ if(q.t==='behavioral')return /tell me about|describe a time|walk me through|time you|most proud|trade-off you|slide deck|problem-solving process/.test(s)?'star':'fit';
+ if(/^(draw|sketch|plot)\b|\b(draw|sketch|plot) (the|a|an|what|how|out)\b|free body diagram|\bfbd\b/.test(s))return 'draw';
+ if(/^(derive|prove|show that)\b|\bderive\b/.test(s))return 'derive';
+ if(/\b(debug|troubleshoot|root cause|diagnos\w*|not working|stops? working|what do you check|runs hot|will not (power|start|boot)|keeps? (failing|breaking|tripping)|what (went|could go|can go|might go) wrong|how would you (find|investigate|figure out) (the cause|why|what))\b|\b(is|are|was|were|keeps?|starts?|started|began) (failing|cracking|breaking|overheating|drifting|oscillating|leaking|jamming|vibrating|resetting|browning out|warping|sticking)\b/.test(s))return 'debug';
+ if(/\b(difference|differences|differ|compare|comparison|versus|vs\.?|trade-?offs?|pros and cons|advantages?|better)\b|\bwhich (would|is|one|do|does|has|will|material|process|shaft|beam|sensor|motor)\b|\bwhen (would|do|should) you (use|choose|pick|prefer)\b|\bwhy (use|choose|pick|would you use|would you choose)\b/.test(s))return 'compare';
+ if(/\b(calculate|compute|estimate|determine|find the|solve|how (much|many|long|far|fast|big|thick|large|hot|high|strong|stiff)|what (is|are|will be|would be) the (\w+ ){0,3}(force|forces|stress|stresses|deflection|torque|voltage|current|power|temperature|gain|frequency|time|speed|pressure|resistance|value|output|load|moment|ratio|yield|cpk|takt|capacity|velocity|acceleration|energy|tolerance|gap|reaction|reactions|efficiency|oee|cutoff|duty))\b|\d\s?(mm|cm|m|kg|n|kn|v|a|ma|w|kw|hz|khz|mhz|ω|kω|°c|psi|bar|mpa|gpa|rpm|s|ms|%)\b/.test(s))return 'calc';
+ if(/\b(design|size|select|choose|specify)\b|\bhow would you (build|make|approach|test|measure|reduce|improve|fix|mount|attach|cool|seal|validate|verify|prevent|ensure|set up|go about|start|inspect|check|control|tune|hold|fixture|assemble|manufacture)\b|\bwalk me through\b|\bwhat would you do\b|\bhow do you (test|select|choose|decide|pick|validate|reduce|improve|tune|measure|verify|size)\b/.test(s))return 'design';
+ if(/\bwhat happens\b|\bwhat if\b|\bhow does .* (change|affect|scale)\b|\bif you (double|halve|increase|decrease|raise|lower)\b|\beffect of\b|\bwhat changes\b/.test(s))return 'whatif';
+ return 'explain'};
+/* notes are one string per problem. Guided steps are stored as "## Label" blocks inside it */
+function parseNote(s,sp){const out=sp.map(()=>''),ix={};sp.forEach((x,i)=>ix[x[0].toLowerCase()]=i);let c=-1;const pre=[];
+ for(const ln of String(s).split('\n')){const m=/^## (.+)$/.exec(ln);if(m){const k=ix[m[1].trim().toLowerCase()];if(k!==undefined){c=k;continue}c=0;out[0]+=(out[0]?'\n':'')+m[1].trim()+':';continue}
+  if(c<0)pre.push(ln);else out[c]+=(out[c]?'\n':'')+ln}
+ const p=pre.join('\n').trim();if(p)out[0]=p+(out[0]?'\n'+out[0]:'');return out.map(x=>x.trim())}
+const joinNote=(vals,sp)=>vals.map((v,i)=>v.trim()?'## '+sp[i][0]+'\n'+v.trim():'').filter(Boolean).join('\n\n');
+/* solution text: sentences, source notes and equations */
+const SRCN=/candidates?\b[^.]*\breport|^Reported by/i;
+function sents(a){const out=[];let c='';for(const p of a.replace(/([.?!])\s+(?=[A-Z0-9"\u201c(])/g,'$1\u0001').split('\u0001')){c=c?c+' '+p:p;if(/\b(e\.g|i\.e|vs|approx|etc|Fig|No)\.$/.test(c))continue;out.push(c);c=''}if(c)out.push(c);return out}
+const OPS=/^[=\u2248\u00d7\u00b7\/+\u2212-]$/,UNIT=/^(?:[\u00b5\u03bckMGmn]?(?:V|A|W|N|Hz|\u03a9|m|g|s|H|F|J|Pa|K|rad|Wh|Ah)(?:[\u00b7\/][A-Za-z\u00b5\u00b7\/\u00b2\u00b3]+)?[\u00b2\u00b3]?|\u00b0C|%|steps\/mm|mph\/s|rpm)$/,TRIG=/(^|[\u00b7(\/])(cos|sin|tan|cot|atan2|ln|log|min|max)$/,MATHY=/[\d\u00b7\u00d7\/\u221a\u00b2\u00b3\u2074\u2075^()_=]/,WORD=/^[A-Za-z]{2,}[.,;:]?$/;
+const bal=s=>{let d=0;for(const c of s){if(c==='('||c==='[')d++;else if(c===')'||c===']')d--}return d},strip=t=>t.replace(/[.,;:]+$/,'');
+function eqm(t){const w=t.split(' '),out=[];let i=0;
+ while(i<w.length){
+  if((w[i]==='='||w[i]==='\u2248')&&i>0&&i<w.length-1&&!/[.,;:]$/.test(w[i-1])){
+   let a=i-1;
+   while(a>1&&(OPS.test(w[a-1])||TRIG.test(w[a-1])||bal(w.slice(a,i).join(' '))<0)&&!/[.,;:]$/.test(w[a-2]||''))a-=OPS.test(w[a-1])?2:1;
+   while(a>0&&TRIG.test(w[a-1]))a--;
+   if(a>1&&w[a-1]==='per'&&!/[.,;:]$/.test(w[a-2]))a-=2;
+   while(a>0&&MATHY.test(w[a-1])&&!WORD.test(w[a-1])&&!/[.,;:]$/.test(w[a-1]))a--;
+   let b=i+1,ok=true;
+   for(;;){const c=w[b],d=bal(w.slice(i+1,b+1).join(' '));if(b>=w.length-1)break;const n=w[b+1];
+    if(d>0){b++;continue}
+    if(/[.,;:]$/.test(c))break;
+    if(OPS.test(n)||OPS.test(c)||TRIG.test(c)||UNIT.test(strip(n))||/^[\d(\u221a\u2212[]/.test(n)||(MATHY.test(n)&&!WORD.test(n))){b++;continue}
+    break}
+   const lhs=w.slice(a,i).join(' '),r0=strip(w[i+1]);
+   if(/^[A-Za-z]{4,}$/.test(r0)&&!/^(min|max|constant)$/.test(r0))ok=false;
+   if(/^[a-z]{4,}$/.test(lhs)&&a>0&&/^[A-Z][a-z]+$/.test(w[a-1]))a--;
+   let seg=w.slice(a,b+1).join(' '),tail='',head='';const m=/[.,;:]+$/.exec(seg);if(m){tail=m[0];seg=seg.slice(0,-tail.length)}
+   while(bal(seg)<0&&/[)\]]$/.test(seg)){tail=seg.slice(-1)+tail;seg=seg.slice(0,-1)}
+   while(bal(seg)>0&&/^[(\[]/.test(seg)){head+=seg[0];seg=seg.slice(1)}
+   if(bal(seg)!==0)ok=false;
+   const left=out.splice(out.length-(i-a),i-a);
+   if(ok)out.push(head+'\u0002'+seg+'\u0003'+tail);else out.push(...left,...w.slice(i,b+1));
+   i=b+1}
+  else out.push(w[i++])}
+ return out.join(' ')}
+const rich=s=>esc(eqm(s)).replace(/(^|[^A-Za-z])([A-Za-z\u03b1-\u03c9\u0391-\u03a9\u1e41])_([A-Za-z0-9\u221e]+)/g,'$1$2<sub>$3</sub>').replace(/\^\(((?:[^()]|\([^()]*\))*)\)/g,'<sup>$1</sup>').replace(/\^([A-Za-z0-9\u00bc]+)/g,'<sup>$1</sup>').replace(/\u0002/g,'<span class="eqi">').replace(/\u0003/g,'</span>');
+const fig=(q,k)=>{const m=(FG.m[q.id]||'|').split('|'),id=k==='q'?m[0]:m[1]||m[0],f=FG.f[id];return f?`<figure class="fig"><svg viewBox="0 0 320 160" role="img" aria-label="${esc(f[0])}">${f[1]}</svg><figcaption>${esc(f[0])}</figcaption></figure>`:''};
+const hasfig=q=>!!FG.m[q.id];
+function related(q){return QS.filter(x=>x!==q&&x.t===q.t).map(x=>[x,(x.c.some(c=>q.c.includes(c))?2:0)+(st[x.id]==='got'?0:1)+(x.d===q.d?.5:0)-Math.abs(x.n-q.n)/1000]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+function solhtml(q){const ss=sents(q.a),src=ss.filter(s=>SRCN.test(s)),body=ss.filter(s=>!SRCN.test(s)),c=ck[q.id]||[];let lead=body[0]||ss[0],pts=body.slice(1);const lm=FG.l&&FG.l[q.id]&&/^(.*?): (.+?)\.?$/.exec(lead);
+ if(lm){lead=lm[1]+':';pts=lm[2].split(/, (?:and |or |then )?/).map(x=>x[0].toUpperCase()+x.slice(1)+'.').concat(pts)}const _=0,rel=related(q),lab=FG.e[q.t]&&q.t!=='design';
+ return `<h2 class="pt">Solution</h2><div class="sa"><b>Short answer</b><p>${rich(lead)}</p></div>${fig(q,'s')}
+${pts.length?`<div class="kh"><h3>Did your answer cover these points?</h3><span id="kc"></span></div><ul class="kp" id="kp">${pts.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"${c[i]?' checked':''}><span>${rich(s)}</span></label></li>`).join('')}</ul>`:''}
+<p class="cmp" id="cmp"></p>${src.length?`<p class="srcn">${esc(src.join(' '))}</p>`:''}
+${lab?(EMB?`<details class="dx" id="simd"><summary>Explore the live ${esc(TOP[q.t])} simulator</summary><div><p class="cmp">Move the sliders and watch the graph respond. It runs the same model as the theory lab.</p><iframe class="simf" id="simf" title="${esc(TOP[q.t])} simulator" data-src="${esc(LAB)}?sim=${q.t}"></iframe><p><a href="${LAB}#${q.t}">Open the full theory for ${esc(TOP[q.t])}</a></p></div></details>`:`<p><a href="${LAB}#${q.t}">Open the live simulator and theory for ${esc(TOP[q.t])}</a></p>`):''}
+${rel.length?`<h3 class="sh3">Related problems</h3><ul class="rel">${rel.map(x=>`<li><a href="#p/${x.n}"><span class="num">${x.n}.</span><span class="rq">${esc(x.q)}</span><span class="df d${x.d}">${DF[x.d]}</span></a></li>`).join('')}</ul>`:''}`}
+function kcount(){const b=[...document.querySelectorAll('#kp input')];if(!pq)return;ck[pq.id]=b.map(x=>x.checked);const n=b.filter(x=>x.checked).length,e=$('kc'),c=$('cmp');if(e)e.textContent=n+' of '+b.length+' covered';
+ if(c)c.textContent=!b.length?'Compare it with your answer. Mark it solved only if you had the key idea and the right result.':n===b.length?'You covered every point. Mark it solved.':n?'Read the points you missed once more, then mark the problem.':'Tick each point your answer covered, then mark the problem.'}
+function deschtml(q,s,k){const e=FG.e[q.t];
+ return `<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span><span class="tg">${KN[k]}</span><span class="tg">${FN[q.f]}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div>${fig(q,'q')}<p class="how">Work through the answer steps as you would at a whiteboard. Then open the solution and check your points.</p>${e&&e.length?`<details class="dx"><summary>Hint: key relations for ${esc(TOP[q.t])}</summary><div><ul class="eqs">${e.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`:''}`}
+function popen(q){pq=q;rev=false;pad=null;t0=Date.now();const p=$('pm'),l=plist(),i=l.indexOf(q),k=KIND(q),n=notes[q.id]||'';steps=ST[k];tab=n&&!/^## /m.test(n)?'free':mode;p.hidden=false;document.body.style.overflow='hidden';BG.forEach(e=>e.inert=true);
  p.innerHTML=`<div class="pmh"><button class="sec" type="button" data-p="close" aria-label="Back to the problem list"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Problems</button><span class="pos">${i+1} of ${l.length}</span><span class="tm" id="tm" aria-label="Time on this problem">0:00</span><button class="sec ib" type="button" data-p="prev" aria-label="Previous problem" ${i<=0?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec ib" type="button" data-p="next" aria-label="Next problem" ${i>=l.length-1?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec" type="button" data-p="random">Random</button></div>
 <div class="pp"><section class="pane" aria-label="Problem"><div class="tabs" role="tablist"><button type="button" role="tab" data-p="desc" id="tb-d" aria-controls="pbody" aria-selected="true">Description</button><button type="button" role="tab" data-p="show" id="tb-s" aria-controls="pbody" aria-selected="false">Solution</button></div><div class="pbody" id="pbody" role="tabpanel" tabindex="-1"></div></section>
-<section class="pane" aria-label="Your answer"><div class="tabs"><span class="tt">Your answer</span><span class="sv" id="sv" role="status"></span></div><textarea id="pa" spellcheck="true" aria-label="Your answer" placeholder="Write your answer before you open the solution. State assumptions, sketch it on paper, then give the equation and the result…"></textarea><div class="pf"><span class="wc" id="wc"></span><button class="pri" type="button" data-p="show" id="b-show">Show solution<kbd>${MOD} Enter</kbd></button><button class="okb" type="button" data-p="got" id="b-got" hidden>I got it</button><button class="orb" type="button" data-p="rev" id="b-rev" hidden>Review again</button></div></section></div>`;
- $('pa').value=notes[q.id]||'';wcount();pbody();clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=$('tm');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
- $('pa').addEventListener('input',()=>{notes[q.id]=$('pa').value;if(!notes[q.id])delete notes[q.id];wcount();$('sv').textContent='';clearTimeout(nt);nt=setTimeout(()=>{try{localStorage.setItem('hqb-notes',JSON.stringify(notes));$('sv').textContent='Saved'}catch(e){}},400)});
- p.scrollTop=0;(matchMedia('(pointer:fine)').matches?$('pa'):p).focus({preventScroll:true})}
-function wcount(){const n=$('pa').value.trim().split(/\s+/).filter(Boolean).length;$('wc').textContent=n+(n===1?' word':' words')}
+<section class="pane" aria-label="Your answer"><div class="tabs" role="tablist" aria-label="Answer tools"><button type="button" role="tab" data-p="t-steps" id="at-steps" aria-controls="abody">Guided</button><button type="button" role="tab" data-p="t-free" id="at-free" aria-controls="abody">Free write</button><button type="button" role="tab" data-p="t-sketch" id="at-sketch" aria-controls="abody">Sketch</button><span class="sv" id="sv" role="status"></span></div>
+<div class="abody" id="abody" role="tabpanel"><div class="ws" id="a-steps">${steps.map((x,j)=>`<div class="stp"><label for="s${j}"><span class="sn">${j+1}</span>${x[0]}</label><textarea id="s${j}" rows="2" spellcheck="true" placeholder="${esc(x[1])}"></textarea></div>`).join('')}</div>
+<textarea id="pa" spellcheck="true" aria-label="Your answer" placeholder="Write your answer before you open the solution. State assumptions, name the governing equation and give the result…"></textarea>
+<div class="sk" id="a-sketch"><div class="skt" role="toolbar" aria-label="Sketch tools"><button type="button" class="sec" data-k="p" aria-pressed="true">Pen</button><button type="button" class="sec" data-k="a" aria-pressed="false">Blue</button><button type="button" class="sec" data-k="e" aria-pressed="false">Erase</button><span class="gap"></span><button type="button" class="sec" data-k="u">Undo</button><button type="button" class="sec" data-k="c">Clear</button></div><div class="skc"><canvas id="skc" role="img" aria-label="Sketch pad. Draw with a mouse, pen or finger."></canvas></div></div></div>
+<div class="pf"><span class="wc" id="wc"></span><button class="pri" type="button" data-p="show" id="b-show">Show solution<kbd>${MOD} Enter</kbd></button><button class="okb" type="button" data-p="got" id="b-got" hidden>I got it</button><button class="orb" type="button" data-p="rev" id="b-rev" hidden>Review again</button></div></section></div>`;
+ $('pa').value=n;parseNote(n,steps).forEach((v,j)=>$('s'+j).value=v);$('at-sketch').toggleAttribute('data-has',!!sk[q.id]);
+ const put=()=>{if(!notes[q.id])delete notes[q.id];wcount();$('sv').textContent='';clearTimeout(nt);nt=setTimeout(()=>{try{localStorage.setItem('hqb-notes',JSON.stringify(notes));$('sv').textContent='Saved'}catch(e){}},400)};
+ $('pa').addEventListener('input',()=>{notes[q.id]=$('pa').value;put()});
+ $('a-steps').addEventListener('input',e=>{notes[q.id]=joinNote(steps.map((x,j)=>$('s'+j).value),steps);grow(e.target);put()});
+ $('a-sketch').querySelector('.skt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&pad)pad.tool(b.dataset.k)});
+ atab(tab,true);pbody();clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=$('tm');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+ p.scrollTop=0;(matchMedia('(pointer:fine)').matches?(tab==='free'?$('pa'):$('s0')):p).focus({preventScroll:true})}
+const grow=t=>{if(t&&t.tagName==='TEXTAREA'&&!(window.CSS&&CSS.supports('field-sizing','content'))){t.style.height='auto';t.style.height=Math.max(64,t.scrollHeight+2)+'px'}};
+function atab(t,first){const q=pq;if(!first){if(t==='steps')parseNote(notes[q.id]||'',steps).forEach((v,j)=>$('s'+j).value=v);if(t==='free')$('pa').value=notes[q.id]||'';if(t!=='sketch'){mode=t;try{localStorage.setItem('hqb-mode',t)}catch(e){}}}
+ tab=t;for(const k of['steps','free','sketch'])$('at-'+k).setAttribute('aria-selected',k===t);$('a-steps').hidden=t!=='steps';$('pa').hidden=t!=='free';$('a-sketch').hidden=t!=='sketch';
+ if(t==='steps')steps.forEach((x,j)=>grow($('s'+j)));if(t==='sketch'){if(!pad)pad=sketch(q);pad&&pad.size()}wcount()}
+function wcount(){const s=(notes[pq.id]||'').replace(/^## .*$/gm,''),n=s.trim().split(/\s+/).filter(Boolean).length,d=tab==='steps'?steps.filter((x,j)=>$('s'+j).value.trim()).length:0;$('wc').textContent=(tab==='steps'?d+' of '+steps.length+' steps, ':'')+n+(n===1?' word':' words')}
+/* sketch pad: strokes are kept in a 1000 by 750 space so they scale with the pane */
+function sketch(q){const c=$('skc'),x=c.getContext&&c.getContext('2d');if(!x)return null;let S=(sk[q.id]||[]).map(s=>s.slice()),tl='p',cs=null,hist=[];
+ const col=k=>{const g=getComputedStyle(c);return(k==='a'?g.textDecorationColor:g.color)||'#888'};
+ const paint=()=>{const w=c.clientWidth,k=w/1000;x.clearRect(0,0,w,c.clientHeight);x.lineCap=x.lineJoin='round';x.lineWidth=Math.max(1.6,2.4*k);for(const s of cs?S.concat([cs]):S){x.strokeStyle=col(s[0]);x.beginPath();x.moveTo(s[1]*k,s[2]*k);for(let i=3;i<s.length;i+=2)x.lineTo(s[i]*k,s[i+1]*k);if(s.length===3)x.lineTo(s[1]*k+.01,s[2]*k);x.stroke()}};
+ const size=()=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(!w)return;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);paint()};
+ const save=()=>{if(S.length)sk[q.id]=S;else delete sk[q.id];$('at-sketch').toggleAttribute('data-has',!!S.length);try{localStorage.setItem('hqb-sketch',JSON.stringify(sk));$('sv').textContent='Saved'}catch(e){$('sv').textContent='Sketch not saved. Browser storage is full.'}};
+ const pt=e=>{const r=c.getBoundingClientRect(),k=1000/r.width;return[Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k)]};
+ const snap=()=>{hist.push(S.map(s=>s.slice()));if(hist.length>40)hist.shift()};
+ const rub=p=>{const n=S.length;S=S.filter(s=>{for(let i=1;i<s.length;i+=2)if(Math.hypot(s[i]-p[0],s[i+1]-p[1])<16)return false;return true});return S.length!==n};
+ let down=false,dirty=false;
+ c.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();c.setPointerCapture&&c.setPointerCapture(e.pointerId);down=true;const p=pt(e);snap();dirty=false;if(tl==='e'){dirty=rub(p)}else{cs=[tl,p[0],p[1]];dirty=true}paint()});
+ c.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);if(tl==='e'){if(rub(p)){dirty=true;paint()}}else if(cs){const n=cs.length;if(Math.hypot(p[0]-cs[n-2],p[1]-cs[n-1])>=3&&n<4000){cs.push(p[0],p[1]);paint()}}});
+ const up=()=>{if(!down)return;down=false;if(cs){S.push(cs);cs=null}if(dirty)save();else hist.pop();paint()};
+ c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ if(window.ResizeObserver)new ResizeObserver(size).observe(c);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>paint());
+ return{size,tool(k){if(k==='u'){if(hist.length){S=hist.pop();save();paint()}return}if(k==='c'){if(S.length){snap();S=[];save();paint()}return}tl=k;c.dataset.tool=k;for(const b of document.querySelectorAll('.skt [aria-pressed]'))b.setAttribute('aria-pressed',b.dataset.k===k)}}}
 function pbody(){const q=pq,s=st[q.id];$('tb-d').setAttribute('aria-selected',!rev);$('tb-s').setAttribute('aria-selected',rev);$('b-show').hidden=rev;$('b-got').hidden=$('b-rev').hidden=!rev;
  $('b-got').setAttribute('aria-pressed',s==='got');$('b-rev').setAttribute('aria-pressed',s==='rev');
- $('pbody').innerHTML=rev?`<h2 class="pt">Solution</h2><p class="sol">${esc(q.a)}</p><p class="cmp">Compare it with your answer. Mark it solved only if you had the key idea and the right result.</p>${['design','behavioral'].includes(q.t)?'':`<p><a href="${LAB}#${q.t}">Study the theory for ${esc(TOP[q.t])}</a></p>`}`
- :`<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span><span class="tg">${FN[q.f]}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div><p class="how">Answer it the way you would in the interview. Say your assumptions, sketch the setup, name the governing equation and give a number or a clear choice with one reason.</p>`}
+ $('pbody').innerHTML=rev?solhtml(q):deschtml(q,s,KIND(q));
+ if(rev){kcount();const kp=$('kp'),d=$('simd');if(kp)kp.addEventListener('change',kcount);if(d)d.addEventListener('toggle',()=>{const f=$('simf');if(d.open&&f&&!f.src){const t=document.documentElement.dataset.theme;f.src=f.dataset.src+(t?'&theme='+t:'')}})}}
+addEventListener('message',e=>{const f=$('simf'),h=e.data&&e.data.htSim;if(f&&e.source===f.contentWindow&&typeof h==='number'&&h>100&&h<3000)f.style.height=Math.ceil(h)+'px'});
 function pclose(){clearInterval(tick);const id=pq.id;pq=null;$('pm').hidden=true;document.body.style.overflow='';BG.forEach(e=>e.inert=false);draw(true);const el=$('q-'+id);if(el)el.focus()}
 function pact(a){if(!pq)return;const l=plist(),i=l.indexOf(pq);
  if(a==='close'){location.hash='';return}
  if(a==='prev'&&i>0){location.hash='#p/'+l[i-1].n;return}if(a==='next'&&i<l.length-1){location.hash='#p/'+l[i+1].n;return}
  if(a==='random'){location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n;return}
- if(a==='show'){rev=true;pbody()}else if(a==='desc'){rev=false;pbody()}else if(a==='got'||a==='rev'){mark(pq.id,a);pbody()}}
+ if(a==='show'){rev=true;pbody();$('pbody').scrollTop=0;$('pm').scrollTop=0}else if(a==='desc'){rev=false;pbody()}else if(a==='got'||a==='rev'){mark(pq.id,a);pbody()}else if(/^t-/.test(a||''))atab(a.slice(2))}
 function route(){const m=/^#p\/(\d+)$/.exec(location.hash),q=m&&QS[m[1]-1];if(q)popen(q);else if(pq)pclose()}
 addEventListener('hashchange',route);
 $('go-practice').addEventListener('click',()=>{const l=cur.length?cur:QS,q=l.find(x=>st[x.id]!=='got')||l[0];location.hash='#p/'+q.n});

@@ -35,3 +35,7 @@ Q("topic", difficulty, "company,company", "source", "Question text", "Answer tex
 ## Sources and accuracy
 
 Questions tagged with a source were listed or reported on that site, and some are reworded. Company tags come from those sites. Every answer was written for this bank as a study aid, so check anything important against a textbook. Material, cost and process numbers are typical rounded values.
+
+## Credits
+
+Colors come from [Radix Colors](https://github.com/radix-ui/colors) (MIT License, Copyright 2021-2022 Modulz). Type is Inter.

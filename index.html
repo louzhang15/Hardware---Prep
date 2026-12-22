@@ -63,13 +63,14 @@ h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;font-weight:700}
 .ix span{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}.ix span.dn{color:var(--ok);font-weight:600}
 .sec{background:var(--side);border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) 0}
 .sec h2{font-size:26px;font-weight:600;margin:0 0 18px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:0;margin:0;list-style:none;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:0;margin:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:14px}
 .steps b{display:block;font:600 17px Inter,system-ui,sans-serif;margin-bottom:4px}
 .steps b::before{content:counter(s) ". ";color:var(--mute)}
 .steps span{color:var(--mute);font-size:15px}
 footer{padding:24px 0 40px;font-size:14px;color:var(--mute);background:var(--side)}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.ix{columns:1}.tf a.lk{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -82,7 +83,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute);background:var(--sid
 <div>
 <h1>Learn the theory. Drill the questions.</h1>
 <p class="lead"><span id="s-q">460</span> hardware internship interview questions with worked answers, tagged across <span id="s-c">37</span> companies, plus 11 theory topics with live simulators and quizzes.</p>
-<div class="cta"><a class="btn b1" href="question-bank/index.html">Open the question bank</a><a class="btn b2" href="theory-lab/index.html">Start with the theory</a></div>
+<div class="cta"><a class="btn b1" href="question-bank/index.html">Open the question bank</a><a class="btn b2" href="theory-lab/index.html">Start with the theory</a><a class="btn b2" href="question-bank/index.html#mock">Take a mock interview</a></div>
 </div>
 <section class="try" aria-labelledby="t-h">
 <div class="th"><h2 id="t-h">Try a problem</h2><span id="t-n">Problem 1 of 460</span></div>
@@ -104,27 +105,28 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute);background:var(--sid
 </div>
 <section class="sec"><div class="w">
 <h2>How to use it</h2>
-<ol class="steps"><li><b>Study one topic</b><span>Read the notes in the theory lab and play with its simulator for ten minutes.</span></li><li><b>Answer before you look</b><span>Filter the bank to that topic and write your answer to each problem before you open the solution.</span></li><li><b>Review the misses</b><span>Mark what you missed, then practice only the review pile the next day.</span></li></ol>
+<ol class="steps"><li><b>Study one topic</b><span>Read the notes in the theory lab and play with its simulator for ten minutes.</span></li><li><b>Answer before you look</b><span>Filter the bank to that topic and write your answer to each problem before you open the solution.</span></li><li><b>Review the misses</b><span>Mark what you missed, then practice only the review pile the next day.</span></li><li><b>Test yourself against the clock</b><span>Take a mock interview once a week. It times each question, asks follow-ups and ends with a debrief.</span></li></ol>
 </div></section>
 </main>
 <footer><div class="w">Answers are study aids written for this site, so check anything important against your textbook. Progress is saved in your own browser only.</div></footer>
 <script src="question-bank/questions.js"></script>
 <script>
-{const $=i=>document.getElementById(i),QB=window.QB||[],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+{const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};let ST={};try{ST=JSON.parse(localStorage.getItem('hqb-status')||'{}')}catch(e){}
+const $=i=>document.getElementById(i),QB=window.QB||[],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TOP={beams:'Beams and stress',statics:'Statics and dynamics',materials:'Materials',thermal:'Heat transfer and fluids',tolerances:'Tolerances and GD&T',manufacturing:'Manufacturing',quality:'Quality and reliability',equipment:'Equipment and lines',controls:'Controls',circuits:'Circuits and hardware',robotics:'Robotics',design:'Mechanical design',behavioral:'Behavioral'},DF=['','Easy','Medium','Hard'];
 const NM={};document.querySelectorAll('[data-c]').forEach(e=>NM[e.dataset.c]=e.previousSibling.textContent);
 if(QB.length){const cc={};QB.forEach(q=>q.c.forEach(c=>cc[c]=(cc[c]||0)+1));$('s-q').textContent=QB.length;$('s-c').textContent=Object.keys(cc).length;
  document.querySelectorAll('[data-c]').forEach(e=>e.textContent=cc[e.dataset.c]||0);
- const pool=QB.map((q,i)=>i).filter(i=>{const q=QB[i];return i&&/^(gd|bl|fyi|yt)$/.test(q.s)&&q.c.some(c=>NM[c])&&q.q.length<170&&q.a.length<700});
+ const fresh=i=>ST[hash(QB[i].q)]!=='got';let pool=QB.map((q,i)=>i).filter(i=>{const q=QB[i];return i&&/^(gd|bl|fyi|yt)$/.test(q.s)&&q.c.some(c=>NM[c])&&q.q.length<170&&q.a.length<700});if(pool.some(fresh))pool=pool.filter(fresh);
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- pool.unshift(0);let k=0;
+ if(fresh(0))pool.unshift(0);let k=0;
  const show=()=>{const i=pool[k],q=QB[i];$('t-n').textContent='Problem '+(i+1)+' of '+QB.length;$('t-q').textContent=q.q;$('t-a').textContent=q.a;$('t-a').hidden=true;
   $('t-g').innerHTML='<span class="tg d'+q.d+'">'+DF[q.d]+'</span><span class="tg">'+esc(TOP[q.t]||q.t)+'</span>'+q.c.filter(c=>NM[c]).map(c=>'<span class="tg co">'+esc(NM[c])+'</span>').join('');
   $('t-s').textContent='Show answer';$('t-s').setAttribute('aria-expanded','false');$('t-o').href='question-bank/index.html#p/'+(i+1)};
  show();$('t-s').hidden=$('t-x').hidden=false;
  $('t-s').addEventListener('click',()=>{const o=$('t-a').hidden;$('t-a').hidden=!o;$('t-s').textContent=o?'Hide answer':'Show answer';$('t-s').setAttribute('aria-expanded',o)});
  $('t-x').addEventListener('click',()=>{k=(k+1)%pool.length;show()})}
-try{const st=JSON.parse(localStorage.getItem('hqb-status')||'{}'),g=Object.values(st).filter(v=>v==='got').length;if(g&&QB.length){$('p-b').style.width=g/QB.length*100+'%';$('l-b').textContent=g+' of '+QB.length+' solved'}
+try{const st=JSON.parse(localStorage.getItem('hqb-status')||'{}'),g=Object.values(st).filter(v=>v==='got').length;const r=Object.values(st).filter(v=>v==='rev').length;if((g||r)&&QB.length){$('p-b').style.width=g/QB.length*100+'%';$('l-b').textContent=g+' of '+QB.length+' solved';if(r){const a=document.createElement('a');a.href='question-bank/index.html?st=rev';a.textContent=r+' to review';$('l-b').append(', ',a)}}
  const d=JSON.parse(localStorage.getItem('htl-done')||'{}'),n=Object.values(d).filter(Boolean).length;if(n){$('p-l').style.width=n/11*100+'%';$('l-l').textContent=n+' of 11 topics studied'}
  document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t]){e.textContent='Studied';e.className='dn'}})}catch(e){}}
 </script>

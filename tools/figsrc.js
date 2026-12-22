@@ -14,7 +14,7 @@ const RV = (x, y, c = 'i') => P(`M${x} ${y}v4l-5 3l10 6l-10 6l10 6l-5 3v4`, c);
 const G = (x, y) => P(`M${x} ${y}v6M${x - 8} ${y + 6}h16M${x - 5} ${y + 10}h10M${x - 2} ${y + 14}h4`);
 const CV = (x, y) => P(`M${x} ${y}v6M${x - 8} ${y + 6}h16M${x - 8} ${y + 10}h16M${x} ${y + 10}v6`);
 const PL = (pts, c = 'i') => P('M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L'), c);
-const AX = (x0, y0, w, h, xl, yl) => A(x0, y0, x0 + w, y0, 'm') + A(x0, y0, x0, y0 - h, 'm') + T(x0 + w, y0 + 14, xl, '', 'end') + T(x0 + 4, y0 - h + 4, yl, '', 'start');
+const AX = (x0, y0, w, h, xl, yl) => A(x0, y0, x0 + w, y0, 'm') + (h ? A(x0, y0, x0, y0 - h, 'm') : '') + T(x0 + w, y0 + 14, xl, '', 'end') + (yl ? T(x0 + 4, y0 - h + 4, yl, '', 'start') : '');
 const TRI = (x, y) => P(`M${x} ${y}l-8 14h16Z`, 'f');
 const DOT = (x, y, c = 'i') => `<circle cx="${x}" cy="${y}" r="2.4" class="${c} hd"/>`;
 const curve = (fn, x0, x1, n = 40) => { const a = []; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; a.push(fn(x)); } return a; };

@@ -89,6 +89,15 @@ module.exports = {
     'DC motor: torque = ' + s('K', 't') + '·I, peak power at half the no-load speed',
     'Belt axis: travel per motor turn = pulley teeth × belt pitch'
   ],
+  digital: [
+    'Setup: clock period ≥ ' + s('t', 'clk to q') + ' + ' + s('t', 'logic') + ' + ' + s('t', 'setup') + ' &nbsp; Hold: ' + s('t', 'clk to q') + ' + ' + s('t', 'logic, min') + ' ≥ ' + s('t', 'hold'),
+    'N flip-flops hold up to 2<sup>N</sup> states. One-hot uses one flip-flop per state',
+    'Moore output depends on the state only. Mealy output depends on the state and the input',
+    'Crossing clock domains: two flip-flops in series for one bit, a FIFO or handshake for a bus',
+    'ADC step = ' + s('V', 'ref') + ' / 2<sup>N</sup> &nbsp; Sample faster than twice the highest signal frequency',
+    'I²C pull-up: rise time ≈ 0.85·R·' + s('C', 'bus') + ' &nbsp; Dynamic power: P = α·C·V²·f',
+    'Debounce a button for 5 to 20 ms in hardware (RC and Schmitt trigger) or in firmware'
+  ],
   design: [
     'Factor of safety = strength / working stress',
     'Bolt torque: T ≈ K·d·F with K ≈ 0.2, preload near 75% of proof load',

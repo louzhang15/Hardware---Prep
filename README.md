@@ -20,6 +20,10 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`. Progress and notes are saved in the browser's local storage.
 
+## Mock interview
+
+The question bank has a mock interview at `question-bank/#mock`. Pick a company, a focus and a length of 15, 30 or 45 minutes. The round asks one question at a time against a clock, with a whiteboard, two hints and follow-up questions, and the solutions stay hidden until the debrief. The debrief shows each solution next to your notes and sketch, what an interviewer listens for, and a self-score for approach, correctness and communication. The round follows a general intern format and does not copy one company's process. Voice recording is optional and stays in the open tab.
+
 Filters live in the address, so a filtered view can be shared. For example `question-bank/?co=tesla&field=m` opens the mechanical Tesla questions, and `question-bank/#p/12` opens problem 12.
 
 ## Adding questions

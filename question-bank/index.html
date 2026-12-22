@@ -141,9 +141,33 @@ a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a
 .ws{overflow:auto;padding:4px 18px 18px}.stp{padding-top:14px}.stp label{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:15px}.stp .sn{color:var(--mute);font-variant-numeric:tabular-nums;min-width:10px}
 .stp textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding:10px 12px;resize:vertical;min-height:64px;field-sizing:content}.stp textarea:focus-visible{outline-offset:0}
 .tabs [data-has]::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:6px;vertical-align:middle}
-.sk{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}.skt{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}.skt .sec{padding:6px 12px;min-height:36px;font-size:14px}.skt .sec[aria-pressed=true]{background:var(--tint);border-color:var(--ink)}.skt .gap{flex:1}
+.skp{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}.skt{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}.skt .sec{padding:6px 12px;min-height:36px;font-size:14px}.skt .sec[aria-pressed=true]{background:var(--tint);border-color:var(--ink)}.skt .gap{flex:1}
 .skc{overflow:auto;padding:10px}.skc canvas{display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:crosshair;color:var(--ink);text-decoration-color:var(--blue);background:var(--card) radial-gradient(var(--line) 1px,transparent 1.5px) 0 0/20px 20px}.skc canvas[data-tool=e]{cursor:cell}
 @media(max-width:900px){.abody,.ws,.skc{overflow:visible}.skt .sec{min-height:44px}}
+#more[hidden]{display:none}.pri:disabled,.sec:disabled{opacity:.45;cursor:default}.bar{scroll-margin-top:76px}
+.lk{background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:10px 8px;min-height:44px;font-size:14px}.lk:hover{color:var(--ink)}
+.sk .lk{padding:10px 0;margin:-10px 0;min-height:0;font-size:inherit;text-decoration:none;color:inherit}.sk .lk:hover b{text-decoration:underline}
+.mkr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.last{font-size:14px;color:var(--mute);margin:-8px 0 16px}
+.miss,.hit{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}.miss{color:var(--org)}.hit{color:var(--ok)}
+.fu{margin:0 0 10px;padding-left:20px;max-width:68ch}.fu li{padding:3px 0}.ln{font-size:15px;color:var(--mute);max-width:68ch;margin:0 0 16px}.ln b{color:var(--ink);font-weight:600}
+@media(pointer:coarse){#b-show kbd{display:none}}
+#mk{position:fixed;inset:0;z-index:50;background:var(--side);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:auto;overscroll-behavior:contain}#mk[hidden]{display:none}#mk:focus-visible{outline:none}
+.mks{width:100%;max-width:820px;margin:0 auto;padding:26px max(3vw,16px) 64px}.mks .pt{font-size:clamp(24px,2.6vw,30px)}.mks .sh3{margin-top:30px;margin-bottom:8px}
+.mkf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 14px}.mkf label>span,.mkf div>span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.ck{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;cursor:pointer;max-width:68ch}.ck input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--pri)}
+.plan,.hist{list-style:none;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card)}.plan li,.hist li{display:flex;gap:14px;justify-content:space-between;padding:10px 14px;font-size:15px}.plan li+li,.hist li+li{border-top:1px solid var(--line)}
+.plan{counter-reset:p}.plan li{counter-increment:p}.plan li span:first-child::before{content:counter(p) ".";color:var(--mute);margin-right:10px;font-variant-numeric:tabular-nums}.plan li span:last-child,.hist li span{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.hist li span:first-child{color:var(--ink);font-weight:600}.hist li{flex-wrap:wrap}.hist li span:nth-child(2){flex:1;min-width:150px}
+.tips{margin:0;padding-left:22px;max-width:68ch}.tips li{padding:4px 0}
+.mkh .pos{margin-left:0;color:var(--ink)}.mkh .tm{margin-left:auto;font-size:22px;min-width:64px;text-align:right}.tm.low{color:var(--org)}.tm.over{color:var(--red)}.mkh .tot{font-variant-numeric:tabular-nums}
+.hb,.prb,.yn{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 12px;max-width:68ch}.hb>b,.prb>b,.yn>b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}.hb p,.prb p{margin:0}.prb p{font-size:17px;font-weight:500;line-height:1.5}.prb.now{border-color:var(--ink)}.prb .mkr{margin:12px 0 0}.prb em{display:block;margin-top:6px}
+.yn p{margin:0;white-space:pre-wrap;font-size:15px}.yn audio{display:block;width:100%}.dsk{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}.dsk polyline{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.dsk .a{stroke:var(--blue)}
+.mkw{grid-template-rows:minmax(0,1fr) auto}.mkw .skp{overflow:auto}#mk-n{border:0;border-top:1px solid var(--line);resize:none;width:100%;height:132px;padding:14px 18px;background:var(--card);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}#mk-n:focus-visible{outline-offset:-2px}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:18px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}.sum div{padding:12px 14px}.sum div+div{border-left:1px solid var(--line)}.sum dt{font-size:13px;color:var(--mute);font-weight:600}.sum dd{margin:2px 0 0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.dq{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:18px 20px 8px;margin:0 0 16px}.dq h3{font-size:18px;line-height:1.35;margin:0 0 6px}.dq h3 .num{color:var(--mute)}.dq h4{font-size:15px;margin:14px 0 4px}.dq .last{margin:0 0 14px}
+.rub{border-top:1px solid var(--line);margin-top:6px}.rr{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0;font-size:15px}.rr+.rr{border-top:1px solid var(--line)}.rr>span{color:var(--mute)}.rr>span b{color:var(--ink);font-weight:600}.rr .seg{flex:none;flex-wrap:nowrap}.rr .seg button{min-width:44px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.mkf{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div+div{border-left:0}.sum div:nth-child(even){border-left:1px solid var(--line)}.sum div:nth-child(n+3){border-top:1px solid var(--line)}.mkw .skp{overflow:visible}}
+@media(max-width:560px){.mkh{flex-wrap:wrap}.mkh .tot{order:5;flex-basis:100%;font-size:13px}.mkh .sec{padding:8px 10px}.rr{flex-direction:column;align-items:flex-start;gap:8px}.dq{padding:14px 14px 4px}}
 @media(max-width:1100px){.row{grid-template-columns:44px minmax(0,1fr) 150px 80px}.row .cs{display:none}}
 @media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.pp{grid-template-columns:minmax(0,1fr);grid-auto-rows:min-content}.pane{overflow:visible}#pa{min-height:240px}}
 @media(max-width:560px){.row{grid-template-columns:30px minmax(0,1fr) 62px;padding:10px 12px}.row .tp{display:none}.row .qt{-webkit-line-clamp:3}.row.hd .s{visibility:hidden}.sc{flex-direction:column;align-items:stretch}.rg{margin:0 auto}.dl{min-width:0}.pmh .pos{display:none}.pmh{gap:6px;flex-wrap:nowrap}.pmh .sec{padding:8px 10px}.prog{flex:1}.prog .meter{flex:1;width:auto}}
@@ -165,7 +189,7 @@ a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a
 <p>Interview problems for hardware internships at big tech and robotics companies. Open a problem, write your own answer, then check it against the solution.</p></div>
 <div class="sc" aria-label="Your progress"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" class="ra"/><circle cx="50" cy="50" r="45" class="rb" id="ring"/></svg><div><b id="sv-n">0</b><span id="sv-t"></span></div></div>
 <div class="dl"><div><span class="df d1">Easy</span><i><u id="sb-1" class="d1"></u></i><b id="sv-1"></b></div><div><span class="df d2">Medium</span><i><u id="sb-2" class="d2"></u></i><b id="sv-2"></b></div><div><span class="df d3">Hard</span><i><u id="sb-3" class="d3"></u></i><b id="sv-3"></b></div>
-<p class="sk"><span>Streak <b id="sv-s">0 days</b></span><span>To review <b id="sv-r">0</b></span></p></div></div></div>
+<p class="sk"><span>Streak <b id="sv-s">0 days</b></span><button class="lk" type="button" id="go-rev">To review <b id="sv-r">0</b></button></p></div></div></div>
 <div class="cos" id="cos"></div>
 </div></div>
 
@@ -190,13 +214,14 @@ a.row:nth-child(odd){background:var(--side)}a.row:hover{background:var(--tint)}a
 <button class="clear" type="button" id="f-clear">Clear all filters</button>
 </aside>
 <main>
-<div class="bar"><div class="cnt" id="count"></div><button class="sec" type="button" id="go-random">Pick random</button><button class="pri" type="button" id="go-practice">Solve next</button></div>
+<div class="bar"><div class="cnt" id="count"></div><button class="sec" type="button" id="go-mock">Mock interview</button><button class="sec" type="button" id="go-random">Pick random</button><button class="pri" type="button" id="go-practice">Solve next</button></div>
 <div id="list"></div>
 <button class="sec" type="button" id="more" hidden>Show more questions</button>
 </main>
 </div>
 
 <div id="pm" hidden role="dialog" aria-modal="true" aria-label="Problem" tabindex="-1"></div>
+<div id="mk" hidden role="dialog" aria-modal="true" aria-label="Mock interview" tabindex="-1"></div>
 
 <footer><div>
 <h2>More question banks</h2>
@@ -256,7 +281,8 @@ const ICO={'got': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" s
 const sname=v=>v==='got'?'Solved':v==='rev'?'To review':'Not attempted';
 const card=q=>`<a class="row ${st[q.id]||''}" id="q-${q.id}" href="#p/${q.n}"><span class="s" title="${sname(st[q.id])}">${ICO[st[q.id]]||''}<span class="vh">${sname(st[q.id])}</span></span><span class="qt"><span class="num">${q.n}.</span> ${esc(q.q)}</span><span class="tp">${esc(TOP[q.t])}</span><span class="cs">${q.c.map(c=>esc(CO[c]||c)).join(', ')}</span><span class="df d${q.d}">${DF[q.d]}</span></a>`;
 const HEAD='<div class="row hd" aria-hidden="true"><span class="s">Status</span><span class="qt">Problem</span><span class="tp">Topic</span><span class="cs">Companies</span><span class="df">Difficulty</span></div>';
-function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=50;
+function draw(keep){cur=QS.filter(q=>match(q));if(F.st==='rev')cur.sort((a,b)=>(lg[a.id]||[0])[0]-(lg[b.id]||[0])[0]);if(!keep)shown=50;let alt=0;if(!cur.length&&F.co){const c=F.co;F.co='';alt=QS.filter(q=>match(q)).length;F.co=c}
+ $('go-random').disabled=$('go-practice').disabled=!cur.length;
  document.querySelectorAll('.co').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===F.co));
  $('f-role').value=F.role;$('f-src').value=F.src;$('f-co').value=BIG.includes(F.co)?'':F.co;
  document.querySelectorAll('#f-diff button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.diff));
@@ -265,7 +291,7 @@ function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=50;
  const base=QS.filter(q=>match(q,'topic')),rt=ROLE[F.role][1];
  $('f-topic').innerHTML=`<button type="button" data-v="" aria-pressed="${!F.topic}"><span>All topics</span><small>${base.length}</small></button>`+Object.keys(TOP).filter(k=>!rt||rt.includes(k)).map(k=>{const n=base.filter(q=>q.t===k).length;return`<button type="button" data-v="${k}" aria-pressed="${F.topic===k}"><span>${esc(TOP[k])}</span><small>${n}</small></button>`}).join('');
  $('count').innerHTML=`${cur.length} question${cur.length===1?'':'s'} <span>${F.co?'tagged '+esc(CO[F.co]||F.co):'in view'}</span>`;
- $('list').innerHTML=cur.length?HEAD+cur.slice(0,shown).map(card).join(''):'<div class="empty"><p>No questions match these filters.</p><button class="sec" type="button" data-clear>Clear all filters</button></div>';
+ $('list').innerHTML=cur.length?HEAD+cur.slice(0,shown).map(card).join(''):`<div class="empty"><p>No questions match these filters.</p>${alt?`<button class="sec" type="button" data-dropco>Show the ${alt} without the company filter</button> `:''}<button class="sec" type="button" data-clear>Clear all filters</button></div>`;
  $('more').hidden=cur.length<=shown;$('more').textContent=`Show more (${cur.length-shown} left)`;stats();addr()}
 let days={};try{days=JSON.parse(localStorage.getItem('hqb-days')||'{}')}catch(e){}
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -273,37 +299,44 @@ function streak(){let n=0;const d=new Date();if(!days[dkey(d)])d.setDate(d.getDa
 function stats(){const g=QS.filter(q=>st[q.id]==='got').length,r=QS.filter(q=>st[q.id]==='rev').length;$('s-all').textContent=QS.length;$('s-got').textContent=g;$('m-g').style.width=g/QS.length*100+'%';$('m-r').style.width=r/QS.length*100+'%';
  $('sv-n').textContent=g;$('sv-t').textContent='of '+QS.length+' solved';$('ring').style.strokeDashoffset=283*(1-g/QS.length);
  [1,2,3].forEach(d=>{const all=QS.filter(q=>q.d===d),s=all.filter(q=>st[q.id]==='got').length;$('sv-'+d).textContent=s+' / '+all.length;$('sb-'+d).style.width=s/all.length*100+'%'});
- const k=streak();$('sv-s').textContent=k+(k===1?' day':' days');$('sv-r').textContent=r}
-function mark(id,v){if(st[id]===v)delete st[id];else{st[id]=v;if(v==='got'){const k=dkey(new Date());days[k]=(days[k]||0)+1;try{localStorage.setItem('hqb-days',JSON.stringify(days))}catch(e){}}}save();const el=$('q-'+id);if(el)el.outerHTML=card(QS.find(x=>x.id===id));stats()}
+ const k=streak();$('sv-s').textContent=k+(k===1?' day':' days');$('sv-r').textContent=r;
+ document.querySelectorAll('.co').forEach(b=>{const c=b.dataset.c,all=c?cc[c]||0:QS.length,n=QS.filter(q=>st[q.id]==='got'&&(!c||q.c.includes(c))).length;b.querySelector('span').textContent=n?n+' of '+all+' solved':all+' questions'})}
+function mark(id,v){if(v)st[id]=v;else delete st[id];if(v&&!counted){counted=true;const k=dkey(new Date());days[k]=(days[k]||0)+1;lg[id]=[Date.now(),((lg[id]||[])[1]||0)+1,secs];try{localStorage.setItem('hqb-days',JSON.stringify(days));localStorage.setItem('hqb-log',JSON.stringify(lg))}catch(e){}}
+ if(v){const b=[...document.querySelectorAll('#kp input')];if(b.length){tk[id]=b.map(x=>x.checked?'1':'0').join('');try{localStorage.setItem('hqb-ticks',JSON.stringify(tk))}catch(e){}}}
+ save();const el=$('q-'+id);if(el)el.outerHTML=card(QS.find(x=>x.id===id));stats()}
 
 $('f-q').value=Q0;
 $('more').addEventListener('click',()=>{shown+=100;draw(true)});
-$('list').addEventListener('click',e=>{if(e.target.closest('[data-clear]'))$('f-clear').click()});
+$('list').addEventListener('click',e=>{if(e.target.closest('[data-clear]'))$('f-clear').click();else if(e.target.closest('[data-dropco]')){F.co='';draw()}});
 $('f-q').addEventListener('input',()=>draw());
 $('f-role').addEventListener('change',e=>{F.role=e.target.value;F.topic='';try{localStorage.setItem('hqb-role',F.role)}catch(x){}draw()});
 $('f-field').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.field=b.dataset.v;F.topic='';try{localStorage.setItem('hqb-field',F.field)}catch(x){}draw()}});
 $('f-src').addEventListener('change',e=>{F.src=e.target.value;draw()});
 $('f-co').addEventListener('change',e=>{F.co=e.target.value;draw()});
-$('cos').addEventListener('click',e=>{const b=e.target.closest('.co');if(b){F.co=b.dataset.c;draw()}});
+const tolist=()=>{const b=document.querySelector('.bar');if(b.getBoundingClientRect().top>innerHeight-140&&b.scrollIntoView)b.scrollIntoView({block:'start'})};
+$('cos').addEventListener('click',e=>{const b=e.target.closest('.co');if(b){F.co=b.dataset.c;draw();tolist()}});
+$('go-rev').addEventListener('click',()=>{Object.assign(F,{role:'all',topic:'',co:'',diff:'',src:'',field:'',st:'rev'});$('f-q').value='';draw();const b=document.querySelector('.bar');if(b.scrollIntoView)b.scrollIntoView({block:'start'})});
 $('f-topic').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.topic=b.dataset.v;draw()}});
 $('f-diff').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.diff=b.dataset.v;draw()}});
 $('f-st').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.st=b.dataset.v;draw()}});
 $('f-clear').addEventListener('click',()=>{Object.assign(F,{role:'all',topic:'',co:'',diff:'',st:'',src:'',field:''});try{localStorage.setItem('hqb-field','')}catch(x){}$('f-q').value='';draw()});
 $('fbtn').addEventListener('click',()=>{const s=$('side').classList.toggle('shut');$('fbtn').textContent=s?'Show filters':'Hide filters'});
-$('go-random').addEventListener('click',()=>{const l=cur.length?cur:QS;location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n});
+$('go-random').addEventListener('click',()=>{const l=cur;if(!l.length)return;location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n});
 
 /* problem page */
 let notes={},sk={},mode='steps';try{notes=JSON.parse(localStorage.getItem('hqb-notes')||'{}')}catch(e){}try{sk=JSON.parse(localStorage.getItem('hqb-sketch')||'{}')}catch(e){}try{if(localStorage.getItem('hqb-mode')==='free')mode='free'}catch(e){}
-let pq=null,rev=false,t0=0,tick=0,nt=0,tab='steps',steps=[],pad=null;const ck={};
+let pq=null,rev=false,t0=0,tick=0,nt=0,tab='steps',steps=[],pad=null,secs=-1,counted=false,tk0='';const ck={};
+let lg={},tk={};try{lg=JSON.parse(localStorage.getItem('hqb-log')||'{}')}catch(e){}try{tk=JSON.parse(localStorage.getItem('hqb-ticks')||'{}')}catch(e){}
+const ago=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'},mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const MOD=/Mac|iPhone|iPad/.test(navigator.platform)?'\u2318':'Ctrl',BG=[...document.querySelectorAll('body>.top,body>.herob,body>.app,body>footer')];
 const FG=window.FG||{f:{},m:{},e:{}},EMB=!/^https?:/.test($('n-lab').getAttribute('href'));
 const plist=()=>cur.includes(pq)?cur:QS;
 /* what kind of question it is decides the answer steps */
 const KN={calc:'Calculation',derive:'Derivation',draw:'Sketch',compare:'Comparison',debug:'Debugging',design:'Design',whatif:'What if',explain:'Concept',star:'Story',fit:'Fit'};
 const ST={
-calc:[['Given and assumptions','List the known values and what you assume, such as material, supports or steady state.'],['Setup','Describe your sketch and name the unknown. Draw it in the Sketch tab if that helps.'],['Governing equation','Write the relation you will use and say why it applies.'],['Work and result','Plug in the values, keep the units and give the number.'],['Sanity check','Is the size reasonable? Check the units and one limit case.']],
+calc:[['Given and assumptions','List the known values and what you assume, such as ideal parts, material or steady state.'],['Setup','Describe your sketch and name the unknown. Draw it in the Sketch tab if that helps.'],['Governing equation','Write the relation you will use and say why it applies.'],['Work and result','Plug in the values, keep the units and give the number.'],['Sanity check','Is the size reasonable? Check the units and one limit case.']],
 derive:[['Setup and assumptions','Define the system, the coordinates and what you neglect.'],['Model','Free body diagram, energy balance or circuit law that starts the derivation.'],['Derivation','Work from the starting equation to the result, one line at a time.'],['Result and check','State the final expression and test it with a limit case or the units.']],
-draw:[['What the sketch shows','Name the axes or the parts. Draw it in the Sketch tab.'],['Key features','Label the points, slopes, values or forces that matter.'],['Why it looks that way','Explain the physics behind the shape.']],
+draw:[['What the sketch shows','Name the axes, blocks or parts. Draw it in the Sketch tab.'],['Key features','Label the points, slopes, values, states or signals that matter.'],['Why it looks that way','Explain what sets the shape or the structure.']],
 compare:[['What each one is','Define each option in one line.'],['Key differences','Compare them on what matters here: cost, stiffness, speed, noise, efficiency and so on.'],['When to pick each','Give a real case for each option.'],['My choice','Pick one for the case in the question and give the main reason.']],
 debug:[['Symptom and facts','What fails, when, how often and what changed lately.'],['Likely causes','List causes with the most likely first.'],['Checks','Say what you would measure or swap to confirm each cause.'],['Fix and prevention','The fix, how you verify it and how you stop it coming back.']],
 design:[['Requirements','Loads, environment, life, cost, volume and what success looks like.'],['Concept','Describe your approach and one alternative. Draw it in the Sketch tab if that helps.'],['Key sizing','The one calculation or rule that sizes the design.'],['Risks and test','What could fail and how you would test for it.'],['Trade-offs','What you gave up and why it is acceptable.']],
@@ -317,10 +350,14 @@ const KIND=q=>{const s=q.q.toLowerCase();
  if(/^(derive|prove|show that)\b|\bderive\b/.test(s))return 'derive';
  if(/\b(debug|troubleshoot|root cause|diagnos\w*|not working|stops? working|what do you check|runs hot|will not (power|start|boot)|keeps? (failing|breaking|tripping)|what (went|could go|can go|might go) wrong|how would you (find|investigate|figure out) (the cause|why|what))\b|\b(is|are|was|were|keeps?|starts?|started|began) (failing|cracking|breaking|overheating|drifting|oscillating|leaking|jamming|vibrating|resetting|browning out|warping|sticking)\b/.test(s))return 'debug';
  if(/\b(difference|differences|differ|compare|comparison|versus|vs\.?|trade-?offs?|pros and cons|advantages?|better)\b|\bwhich (would|is|one|do|does|has|will|material|process|shaft|beam|sensor|motor)\b|\bwhen (would|do|should) you (use|choose|pick|prefer)\b|\bwhy (use|choose|pick|would you use|would you choose)\b/.test(s))return 'compare';
- if(/\b(calculate|compute|estimate|determine|find the|solve|how (much|many|long|far|fast|big|thick|large|hot|high|strong|stiff)|what (is|are|will be|would be) the (\w+ ){0,3}(force|forces|stress|stresses|deflection|torque|voltage|current|power|temperature|gain|frequency|time|speed|pressure|resistance|value|output|load|moment|ratio|yield|cpk|takt|capacity|velocity|acceleration|energy|tolerance|gap|reaction|reactions|efficiency|oee|cutoff|duty))\b|\d\s?(mm|cm|m|kg|n|kn|v|a|ma|w|kw|hz|khz|mhz|ω|kω|°c|psi|bar|mpa|gpa|rpm|s|ms|%)\b/.test(s))return 'calc';
+ if(/^(calculate|compute|estimate|size)\b|\b(calculate|compute|estimate) (the|a|an|how)\b|\d\s?(mm|cm|m|kg|g|n|kn|v|a|ma|w|kw|hz|khz|mhz|\u03c9|k\u03c9|\u00b0c|\u00b0f|oz|psi|bar|mpa|gpa|rpm|s|ms|mph|%|bit|bits|units|teeth)\b|\d-bit\b/.test(s))return 'calc';
  if(/\b(design|size|select|choose|specify)\b|\bhow would you (build|make|approach|test|measure|reduce|improve|fix|mount|attach|cool|seal|validate|verify|prevent|ensure|set up|go about|start|inspect|check|control|tune|hold|fixture|assemble|manufacture)\b|\bwalk me through\b|\bwhat would you do\b|\bhow do you (test|select|choose|decide|pick|validate|reduce|improve|tune|measure|verify|size)\b/.test(s))return 'design';
  if(/\bwhat happens\b|\bwhat if\b|\bhow does .* (change|affect|scale)\b|\bif you (double|halve|increase|decrease|raise|lower)\b|\beffect of\b|\bwhat changes\b/.test(s))return 'whatif';
  return 'explain'};
+const PB={calc:['Which assumption matters most, and what if it fails?','Double one input. What is the new answer?','How would you measure this to check it?'],derive:['Which assumption did that step use?','Check the result with a limit case.','When does this result stop being valid?'],draw:['Label the axes and the units.','What sets that slope or peak?','Redraw it for a stiffer, hotter or faster case.'],compare:['Pick one for this case and commit to it.','What would flip your choice?','Put a number on the difference.'],debug:['What do you check first, and why?','That reads normal. What is next?','How do you prove the fix worked?'],design:['Which requirement drives the design?','What fails first?','At one million units a year, what changes?'],whatif:['By what factor does it change?','Which relation sets that?','Where does the trend stop?'],explain:['Explain it again in two sentences.','Which product depends on it?','When does it stop applying?'],star:['What did you personally do?','What number changed because of it?','What would you do differently now?'],fit:['Give one example that backs that up.','Why this team and not a similar one?','What would you want to learn first?']};
+const LN={calc:['Assumptions stated first, units kept and a sanity check on the result.','Reaching for numbers before there is a model.'],derive:['The starting law, the boundary conditions and each step said aloud.','Reciting the final formula from memory.'],draw:['Labelled axes or parts, key values and the reason for each feature.','An unlabelled shape.'],compare:['Clear criteria, then a committed choice for the case given.','Listing both sides and choosing neither.'],debug:['Measurements before changes, with the likeliest cause first.','Swapping parts at random.'],design:['Requirements first, one sizing calculation, failure modes and a test plan.','Jumping to one concept with no alternative.'],whatif:['The governing relation and the factor of change.','Giving the direction only.'],explain:['A one sentence answer, then the mechanism and its limits.','No example or number.'],star:['Your own actions, a number and a lesson.','Saying we for the whole story.'],fit:['A direct answer backed by one piece of your own work.','A generic answer that fits any company.']};
+const DIG=/flip-?flop|latch|setup time|hold time|metastab|state machine|state diagram|\bfsm\b|mealy|moore|verilog|\brtl\b|clock|logic|\bgate\b|cmos|multiplexer|\bmux\b|\bfifo\b|i\u00b2c|i2c|\bspi\b|\buart\b|\badc\b|\bdac\b|microcontroller|interrupt|\brtos\b|firmware|arduino|raspberry|esp32|debounc|bit sequence|counter|binary|pointer|linked list|cache|pipeline|\bnmos\b|\bpmos\b|sampling|nyquist|fir\b|iir\b|analog to digital/i;
+const hkey=q=>q.t==='circuits'&&DIG.test(q.q)?'digital':q.t,HN=k=>k==='digital'?'Digital logic and embedded':TOP[k];
 /* notes are one string per problem. Guided steps are stored as "## Label" blocks inside it */
 function parseNote(s,sp){const out=sp.map(()=>''),ix={};sp.forEach((x,i)=>ix[x[0].toLowerCase()]=i);let c=-1;const pre=[];
  for(const ln of String(s).split('\n')){const m=/^## (.+)$/.exec(ln);if(m){const k=ix[m[1].trim().toLowerCase()];if(k!==undefined){c=k;continue}c=0;out[0]+=(out[0]?'\n':'')+m[1].trim()+':';continue}
@@ -328,7 +365,7 @@ function parseNote(s,sp){const out=sp.map(()=>''),ix={};sp.forEach((x,i)=>ix[x[0
  const p=pre.join('\n').trim();if(p)out[0]=p+(out[0]?'\n'+out[0]:'');return out.map(x=>x.trim())}
 const joinNote=(vals,sp)=>vals.map((v,i)=>v.trim()?'## '+sp[i][0]+'\n'+v.trim():'').filter(Boolean).join('\n\n');
 /* solution text: sentences, source notes and equations */
-const SRCN=/candidates?\b[^.]*\breport|^Reported by/i;
+const SRCN=/candidates?\b[^.]*\breport|^Reported by|\bon YouTube as\b|^A YouTube video by/i;
 function sents(a){const out=[];let c='';for(const p of a.replace(/([.?!])\s+(?=[A-Z0-9"\u201c(])/g,'$1\u0001').split('\u0001')){c=c?c+' '+p:p;if(/\b(e\.g|i\.e|vs|approx|etc|Fig|No)\.$/.test(c))continue;out.push(c);c=''}if(c)out.push(c);return out}
 const OPS=/^[=\u2248\u00d7\u00b7\/+\u2212-]$/,UNIT=/^(?:[\u00b5\u03bckMGmn]?(?:V|A|W|N|Hz|\u03a9|m|g|s|H|F|J|Pa|K|rad|Wh|Ah)(?:[\u00b7\/][A-Za-z\u00b5\u00b7\/\u00b2\u00b3]+)?[\u00b2\u00b3]?|\u00b0C|%|steps\/mm|mph\/s|rpm)$/,TRIG=/(^|[\u00b7(\/])(cos|sin|tan|cot|atan2|ln|log|min|max)$/,MATHY=/[\d\u00b7\u00d7\/\u221a\u00b2\u00b3\u2074\u2075^()_=]/,WORD=/^[A-Za-z]{2,}[.,;:]?$/;
 const bal=s=>{let d=0;for(const c of s){if(c==='('||c==='[')d++;else if(c===')'||c===']')d--}return d},strip=t=>t.replace(/[.,;:]+$/,'');
@@ -359,34 +396,36 @@ function eqm(t){const w=t.split(' '),out=[];let i=0;
   else out.push(w[i++])}
  return out.join(' ')}
 const rich=s=>esc(eqm(s)).replace(/(^|[^A-Za-z])([A-Za-z\u03b1-\u03c9\u0391-\u03a9\u1e41])_([A-Za-z0-9\u221e]+)/g,'$1$2<sub>$3</sub>').replace(/\^\(((?:[^()]|\([^()]*\))*)\)/g,'<sup>$1</sup>').replace(/\^([A-Za-z0-9\u00bc]+)/g,'<sup>$1</sup>').replace(/\u0002/g,'<span class="eqi">').replace(/\u0003/g,'</span>');
-const fig=(q,k)=>{const m=(FG.m[q.id]||'|').split('|'),id=k==='q'?m[0]:m[1]||m[0],f=FG.f[id];return f?`<figure class="fig"><svg viewBox="0 0 320 160" role="img" aria-label="${esc(f[0])}">${f[1]}</svg><figcaption>${esc(f[0])}</figcaption></figure>`:''};
+const fig=(q,k)=>{const m=(FG.m[q.id]||'|').split('|'),id=k==='q'?m[0]:m[1],f=FG.f[id];return f?`<figure class="fig"><svg viewBox="0 0 320 160" role="img" aria-label="${esc(f[0])}">${f[1]}</svg><figcaption>${esc(f[0])}</figcaption></figure>`:''};
 const hasfig=q=>!!FG.m[q.id];
 function related(q){return QS.filter(x=>x!==q&&x.t===q.t).map(x=>[x,(x.c.some(c=>q.c.includes(c))?2:0)+(st[x.id]==='got'?0:1)+(x.d===q.d?.5:0)-Math.abs(x.n-q.n)/1000]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
-function solhtml(q){const ss=sents(q.a),src=ss.filter(s=>SRCN.test(s)),body=ss.filter(s=>!SRCN.test(s)),c=ck[q.id]||[];let lead=body[0]||ss[0],pts=body.slice(1);const lm=FG.l&&FG.l[q.id]&&/^(.*?): (.+?)\.?$/.exec(lead);
- if(lm){lead=lm[1]+':';pts=lm[2].split(/, (?:and |or |then )?/).map(x=>x[0].toUpperCase()+x.slice(1)+'.').concat(pts)}const _=0,rel=related(q),lab=FG.e[q.t]&&q.t!=='design';
- return `<h2 class="pt">Solution</h2><div class="sa"><b>Short answer</b><p>${rich(lead)}</p></div>${fig(q,'s')}
-${pts.length?`<div class="kh"><h3>Did your answer cover these points?</h3><span id="kc"></span></div><ul class="kp" id="kp">${pts.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"${c[i]?' checked':''}><span>${rich(s)}</span></label></li>`).join('')}</ul>`:''}
-<p class="cmp" id="cmp"></p>${src.length?`<p class="srcn">${esc(src.join(' '))}</p>`:''}
+function solcore(q,kid,c,miss){const ss=sents(q.a),src=ss.filter(s=>SRCN.test(s)),body=ss.filter(s=>!SRCN.test(s));let lead=body[0]||ss[0],pts=body.slice(1);const lm=FG.l&&FG.l[q.id]&&/^(.*?): (.+?)\.?$/.exec(lead);
+ if(lm)pts=lm[2].split(/, (?:and |or |then )?/).map(x=>x[0].toUpperCase()+x.slice(1)+'.').concat(pts);
+ return{n:pts.length,src,html:`<div class="sa"><b>Short answer</b><p>${rich(lead)}</p></div>${fig(q,'s')}${pts.length?`<div class="kh"><h3>Did your answer cover these points?</h3><span data-kc></span></div><ul class="kp" id="${kid}">${pts.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"${c[i]?' checked':''}><span>${rich(s)}${miss&&miss[i]==='0'?' <em class="miss">Missed last time</em>':''}</span></label></li>`).join('')}</ul>`:''}`}}
+function extras(k){return`<h3 class="sh3">Follow-ups to expect</h3><ul class="fu">${PB[k].map(x=>`<li>${x}</li>`).join('')}</ul><p class="ln"><b>What the interviewer listens for.</b> ${LN[k][0]} <b>Common mistake.</b> ${LN[k][1]}</p>`}
+function solhtml(q){const s=st[q.id],l=plist(),k=KIND(q),core=solcore(q,'kp',ck[q.id]||[],tk0||null),rel=related(q),h=hkey(q),lab=FG.e[q.t]&&q.t!=='design'&&h!=='digital';
+ return `<h2 class="pt">Solution</h2>${core.html}<p class="cmp" id="cmp"></p>
+<div class="mkr"><button class="okb" type="button" data-p="got" aria-pressed="${s==='got'}">I got it</button><button class="orb" type="button" data-p="rev" aria-pressed="${s==='rev'}">Review again</button><button class="sec" type="button" data-p="next" ${l.indexOf(q)>=l.length-1?'disabled':''}>Next problem</button><button class="lk" type="button" data-p="clear"${s?'':' hidden'}>Clear mark</button></div>
+${extras(k)}
 ${lab?(EMB?`<details class="dx" id="simd"><summary>Explore the live ${esc(TOP[q.t])} simulator</summary><div><p class="cmp">Move the sliders and watch the graph respond. It runs the same model as the theory lab.</p><iframe class="simf" id="simf" title="${esc(TOP[q.t])} simulator" data-src="${esc(LAB)}?sim=${q.t}"></iframe><p><a href="${LAB}#${q.t}">Open the full theory for ${esc(TOP[q.t])}</a></p></div></details>`:`<p><a href="${LAB}#${q.t}">Open the live simulator and theory for ${esc(TOP[q.t])}</a></p>`):''}
-${rel.length?`<h3 class="sh3">Related problems</h3><ul class="rel">${rel.map(x=>`<li><a href="#p/${x.n}"><span class="num">${x.n}.</span><span class="rq">${esc(x.q)}</span><span class="df d${x.d}">${DF[x.d]}</span></a></li>`).join('')}</ul>`:''}`}
-function kcount(){const b=[...document.querySelectorAll('#kp input')];if(!pq)return;ck[pq.id]=b.map(x=>x.checked);const n=b.filter(x=>x.checked).length,e=$('kc'),c=$('cmp');if(e)e.textContent=n+' of '+b.length+' covered';
+${rel.length?`<h3 class="sh3">Related problems</h3><ul class="rel">${rel.map(x=>`<li><a href="#p/${x.n}"><span class="num">${x.n}.</span><span class="rq">${esc(x.q)}</span><span class="df d${x.d}">${DF[x.d]}</span></a></li>`).join('')}</ul>`:''}${core.src.length?`<p class="srcn">${esc(core.src.join(' '))}</p>`:''}`}
+function kcount(){const b=[...document.querySelectorAll('#kp input')];if(!pq)return;ck[pq.id]=b.map(x=>x.checked);const n=b.filter(x=>x.checked).length,e=document.querySelector('#pbody [data-kc]'),c=$('cmp');if(e)e.textContent=n+' of '+b.length+' covered';
  if(c)c.textContent=!b.length?'Compare it with your answer. Mark it solved only if you had the key idea and the right result.':n===b.length?'You covered every point. Mark it solved.':n?'Read the points you missed once more, then mark the problem.':'Tick each point your answer covered, then mark the problem.'}
-function deschtml(q,s,k){const e=FG.e[q.t];
- return `<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span><span class="tg">${KN[k]}</span><span class="tg">${FN[q.f]}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div>${fig(q,'q')}<p class="how">Work through the answer steps as you would at a whiteboard. Then open the solution and check your points.</p>${e&&e.length?`<details class="dx"><summary>Hint: key relations for ${esc(TOP[q.t])}</summary><div><ul class="eqs">${e.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`:''}`}
-function popen(q){pq=q;rev=false;pad=null;t0=Date.now();const p=$('pm'),l=plist(),i=l.indexOf(q),k=KIND(q),n=notes[q.id]||'';steps=ST[k];tab=n&&!/^## /m.test(n)?'free':mode;p.hidden=false;document.body.style.overflow='hidden';BG.forEach(e=>e.inert=true);
+function deschtml(q,s,k){const h=hkey(q),e=FG.e[h],g=lg[q.id];
+ return `<h2 class="pt"><span class="num">${q.n}.</span> ${esc(q.q)}</h2><div class="tags"><span class="df d${q.d}">${DF[q.d]}</span><span class="tg">${esc(TOP[q.t])}</span><span class="tg">${KN[k]}</span><span class="tg">${FN[q.f]}</span>${q.c.map(c=>`<span class="tg co2">${esc(CO[c]||c)}</span>`).join('')}<span class="tg">${SRC[q.s]}</span>${s?`<span class="tg ${s}">${sname(s)}</span>`:''}</div>${g?`<p class="last">Last attempt ${ago(g[0])}${g[2]>0?', answered in '+mmss(g[2]):''}${g[1]>1?', '+g[1]+' attempts so far':''}.</p>`:''}${fig(q,'q')}<p class="how">Work through the answer steps as you would at a whiteboard. Then open the solution and check your points.</p>${e&&e.length?`<details class="dx"><summary>Hint: key relations for ${esc(HN(h))}</summary><div><ul class="eqs">${e.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`:''}`}
+function popen(q){pq=q;rev=false;pad=null;secs=-1;counted=false;tk0=tk[q.id]||'';t0=Date.now();const p=$('pm'),l=plist(),i=l.indexOf(q),k=KIND(q),n=notes[q.id]||'';steps=ST[k];tab=n&&!/^## /m.test(n)?'free':mode;p.hidden=false;document.body.style.overflow='hidden';BG.forEach(e=>e.inert=true);
  p.innerHTML=`<div class="pmh"><button class="sec" type="button" data-p="close" aria-label="Back to the problem list"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Problems</button><span class="pos">${i+1} of ${l.length}</span><span class="tm" id="tm" aria-label="Time on this problem">0:00</span><button class="sec ib" type="button" data-p="prev" aria-label="Previous problem" ${i<=0?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec ib" type="button" data-p="next" aria-label="Next problem" ${i>=l.length-1?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec" type="button" data-p="random">Random</button></div>
 <div class="pp"><section class="pane" aria-label="Problem"><div class="tabs" role="tablist"><button type="button" role="tab" data-p="desc" id="tb-d" aria-controls="pbody" aria-selected="true">Description</button><button type="button" role="tab" data-p="show" id="tb-s" aria-controls="pbody" aria-selected="false">Solution</button></div><div class="pbody" id="pbody" role="tabpanel" tabindex="-1"></div></section>
 <section class="pane" aria-label="Your answer"><div class="tabs" role="tablist" aria-label="Answer tools"><button type="button" role="tab" data-p="t-steps" id="at-steps" aria-controls="abody">Guided</button><button type="button" role="tab" data-p="t-free" id="at-free" aria-controls="abody">Free write</button><button type="button" role="tab" data-p="t-sketch" id="at-sketch" aria-controls="abody">Sketch</button><span class="sv" id="sv" role="status"></span></div>
 <div class="abody" id="abody" role="tabpanel"><div class="ws" id="a-steps">${steps.map((x,j)=>`<div class="stp"><label for="s${j}"><span class="sn">${j+1}</span>${x[0]}</label><textarea id="s${j}" rows="2" spellcheck="true" placeholder="${esc(x[1])}"></textarea></div>`).join('')}</div>
-<textarea id="pa" spellcheck="true" aria-label="Your answer" placeholder="Write your answer before you open the solution. State assumptions, name the governing equation and give the result…"></textarea>
-<div class="sk" id="a-sketch"><div class="skt" role="toolbar" aria-label="Sketch tools"><button type="button" class="sec" data-k="p" aria-pressed="true">Pen</button><button type="button" class="sec" data-k="a" aria-pressed="false">Blue</button><button type="button" class="sec" data-k="e" aria-pressed="false">Erase</button><span class="gap"></span><button type="button" class="sec" data-k="u">Undo</button><button type="button" class="sec" data-k="c">Clear</button></div><div class="skc"><canvas id="skc" role="img" aria-label="Sketch pad. Draw with a mouse, pen or finger."></canvas></div></div></div>
+<textarea id="pa" spellcheck="true" aria-label="Your answer" placeholder="${k==='star'||k==='fit'?'Write your answer before you open the notes. Keep it to what you did, with one number…':'Write your answer before you open the solution. State assumptions, name the key relation and give the result…'}"></textarea>
+<div class="skp" id="a-sketch">${SKT}<div class="skc"><canvas id="skc" role="img" aria-label="Sketch pad. Draw with a mouse, pen or finger."></canvas></div></div></div></div>
 <div class="pf"><span class="wc" id="wc"></span><button class="pri" type="button" data-p="show" id="b-show">Show solution<kbd>${MOD} Enter</kbd></button><button class="okb" type="button" data-p="got" id="b-got" hidden>I got it</button><button class="orb" type="button" data-p="rev" id="b-rev" hidden>Review again</button></div></section></div>`;
  $('pa').value=n;parseNote(n,steps).forEach((v,j)=>$('s'+j).value=v);$('at-sketch').toggleAttribute('data-has',!!sk[q.id]);
  const put=()=>{if(!notes[q.id])delete notes[q.id];wcount();$('sv').textContent='';clearTimeout(nt);nt=setTimeout(()=>{try{localStorage.setItem('hqb-notes',JSON.stringify(notes));$('sv').textContent='Saved'}catch(e){}},400)};
  $('pa').addEventListener('input',()=>{notes[q.id]=$('pa').value;put()});
  $('a-steps').addEventListener('input',e=>{notes[q.id]=joinNote(steps.map((x,j)=>$('s'+j).value),steps);grow(e.target);put()});
- $('a-sketch').querySelector('.skt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&pad)pad.tool(b.dataset.k)});
- atab(tab,true);pbody();clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=$('tm');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+ atab(tab,true);pbody();clearInterval(tick);tick=setInterval(()=>{const e=$('tm');if(e)e.textContent=mmss(Math.floor((Date.now()-t0)/1000))},1000);
  p.scrollTop=0;(matchMedia('(pointer:fine)').matches?(tab==='free'?$('pa'):$('s0')):p).focus({preventScroll:true})}
 const grow=t=>{if(t&&t.tagName==='TEXTAREA'&&!(window.CSS&&CSS.supports('field-sizing','content'))){t.style.height='auto';t.style.height=Math.max(64,t.scrollHeight+2)+'px'}};
 function atab(t,first){const q=pq;if(!first){if(t==='steps')parseNote(notes[q.id]||'',steps).forEach((v,j)=>$('s'+j).value=v);if(t==='free')$('pa').value=notes[q.id]||'';if(t!=='sketch'){mode=t;try{localStorage.setItem('hqb-mode',t)}catch(e){}}}
@@ -394,39 +433,141 @@ function atab(t,first){const q=pq;if(!first){if(t==='steps')parseNote(notes[q.id
  if(t==='steps')steps.forEach((x,j)=>grow($('s'+j)));if(t==='sketch'){if(!pad)pad=sketch(q);pad&&pad.size()}wcount()}
 function wcount(){const s=(notes[pq.id]||'').replace(/^## .*$/gm,''),n=s.trim().split(/\s+/).filter(Boolean).length,d=tab==='steps'?steps.filter((x,j)=>$('s'+j).value.trim()).length:0;$('wc').textContent=(tab==='steps'?d+' of '+steps.length+' steps, ':'')+n+(n===1?' word':' words')}
 /* sketch pad: strokes are kept in a 1000 by 750 space so they scale with the pane */
-function sketch(q){const c=$('skc'),x=c.getContext&&c.getContext('2d');if(!x)return null;let S=(sk[q.id]||[]).map(s=>s.slice()),tl='p',cs=null,hist=[];
+const SKT='<div class="skt" role="toolbar" aria-label="Sketch tools"><button type="button" class="sec" data-k="p" aria-pressed="true">Pen</button><button type="button" class="sec" data-k="a" aria-pressed="false">Blue</button><button type="button" class="sec" data-k="e" aria-pressed="false">Erase</button><span class="gap"></span><button type="button" class="sec" data-k="u">Undo</button><button type="button" class="sec" data-k="c">Clear</button></div>';
+function mkpad(c,S0,onch){const x=c.getContext&&c.getContext('2d');if(!x)return null;let S=S0.map(s=>s.slice()),tl='p',cs=null,hist=[];const bar=c.closest('.skp').querySelector('.skt');
  const col=k=>{const g=getComputedStyle(c);return(k==='a'?g.textDecorationColor:g.color)||'#888'};
  const paint=()=>{const w=c.clientWidth,k=w/1000;x.clearRect(0,0,w,c.clientHeight);x.lineCap=x.lineJoin='round';x.lineWidth=Math.max(1.6,2.4*k);for(const s of cs?S.concat([cs]):S){x.strokeStyle=col(s[0]);x.beginPath();x.moveTo(s[1]*k,s[2]*k);for(let i=3;i<s.length;i+=2)x.lineTo(s[i]*k,s[i+1]*k);if(s.length===3)x.lineTo(s[1]*k+.01,s[2]*k);x.stroke()}};
  const size=()=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(!w)return;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);paint()};
- const save=()=>{if(S.length)sk[q.id]=S;else delete sk[q.id];$('at-sketch').toggleAttribute('data-has',!!S.length);try{localStorage.setItem('hqb-sketch',JSON.stringify(sk));$('sv').textContent='Saved'}catch(e){$('sv').textContent='Sketch not saved. Browser storage is full.'}};
  const pt=e=>{const r=c.getBoundingClientRect(),k=1000/r.width;return[Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k)]};
  const snap=()=>{hist.push(S.map(s=>s.slice()));if(hist.length>40)hist.shift()};
  const rub=p=>{const n=S.length;S=S.filter(s=>{for(let i=1;i<s.length;i+=2)if(Math.hypot(s[i]-p[0],s[i+1]-p[1])<16)return false;return true});return S.length!==n};
  let down=false,dirty=false;
  c.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();c.setPointerCapture&&c.setPointerCapture(e.pointerId);down=true;const p=pt(e);snap();dirty=false;if(tl==='e'){dirty=rub(p)}else{cs=[tl,p[0],p[1]];dirty=true}paint()});
  c.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);if(tl==='e'){if(rub(p)){dirty=true;paint()}}else if(cs){const n=cs.length;if(Math.hypot(p[0]-cs[n-2],p[1]-cs[n-1])>=3&&n<4000){cs.push(p[0],p[1]);paint()}}});
- const up=()=>{if(!down)return;down=false;if(cs){S.push(cs);cs=null}if(dirty)save();else hist.pop();paint()};
+ const up=()=>{if(!down)return;down=false;if(cs){S.push(cs);cs=null}if(dirty)onch(S);else hist.pop();paint()};
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  if(window.ResizeObserver)new ResizeObserver(size).observe(c);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>paint());
- return{size,tool(k){if(k==='u'){if(hist.length){S=hist.pop();save();paint()}return}if(k==='c'){if(S.length){snap();S=[];save();paint()}return}tl=k;c.dataset.tool=k;for(const b of document.querySelectorAll('.skt [aria-pressed]'))b.setAttribute('aria-pressed',b.dataset.k===k)}}}
+ const tool=k=>{if(k==='u'){if(hist.length){S=hist.pop();onch(S);paint()}return}if(k==='c'){if(S.length){snap();S=[];onch(S);paint()}return}tl=k;c.dataset.tool=k;for(const b of bar.querySelectorAll('[aria-pressed]'))b.setAttribute('aria-pressed',b.dataset.k===k)};
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tool(b.dataset.k)});
+ return{size,tool,get:()=>S}}
+const sketch=q=>mkpad($('skc'),sk[q.id]||[],S=>{if(S.length)sk[q.id]=S;else delete sk[q.id];$('at-sketch').toggleAttribute('data-has',!!S.length);try{localStorage.setItem('hqb-sketch',JSON.stringify(sk));$('sv').textContent='Saved'}catch(e){$('sv').textContent='Sketch not saved. Browser storage is full.'}});
+const sksvg=S=>`<svg class="dsk" viewBox="0 0 1000 750" role="img" aria-label="Your whiteboard sketch">${S.map(s=>`<polyline class="${s[0]==='a'?'a':'i'}" points="${s.slice(1).join(' ')}${s.length===3?' '+(s[1]+1)+' '+s[2]:''}"/>`).join('')}</svg>`;
+function pmarks(){const s=st[pq.id];document.querySelectorAll('#pm [data-p=got]').forEach(b=>b.setAttribute('aria-pressed',s==='got'));document.querySelectorAll('#pm [data-p=rev]').forEach(b=>b.setAttribute('aria-pressed',s==='rev'));const c=document.querySelector('#pm [data-p=clear]');if(c)c.hidden=!s}
 function pbody(){const q=pq,s=st[q.id];$('tb-d').setAttribute('aria-selected',!rev);$('tb-s').setAttribute('aria-selected',rev);$('b-show').hidden=rev;$('b-got').hidden=$('b-rev').hidden=!rev;
- $('b-got').setAttribute('aria-pressed',s==='got');$('b-rev').setAttribute('aria-pressed',s==='rev');
+ if(rev&&secs<0){secs=Math.floor((Date.now()-t0)/1000);clearInterval(tick);const e=$('tm');if(e)e.textContent=mmss(secs)}
  $('pbody').innerHTML=rev?solhtml(q):deschtml(q,s,KIND(q));
- if(rev){kcount();const kp=$('kp'),d=$('simd');if(kp)kp.addEventListener('change',kcount);if(d)d.addEventListener('toggle',()=>{const f=$('simf');if(d.open&&f&&!f.src){const t=document.documentElement.dataset.theme;f.src=f.dataset.src+(t?'&theme='+t:'')}})}}
+ pmarks();if(rev){kcount();const kp=$('kp'),d=$('simd');if(kp)kp.addEventListener('change',kcount);if(d)d.addEventListener('toggle',()=>{const f=$('simf');if(d.open&&f&&!f.src){const t=document.documentElement.dataset.theme;f.src=f.dataset.src+(t?'&theme='+t:'')}})}}
 addEventListener('message',e=>{const f=$('simf'),h=e.data&&e.data.htSim;if(f&&e.source===f.contentWindow&&typeof h==='number'&&h>100&&h<3000)f.style.height=Math.ceil(h)+'px'});
 function pclose(){clearInterval(tick);const id=pq.id;pq=null;$('pm').hidden=true;document.body.style.overflow='';BG.forEach(e=>e.inert=false);draw(true);const el=$('q-'+id);if(el)el.focus()}
 function pact(a){if(!pq)return;const l=plist(),i=l.indexOf(pq);
  if(a==='close'){location.hash='';return}
  if(a==='prev'&&i>0){location.hash='#p/'+l[i-1].n;return}if(a==='next'&&i<l.length-1){location.hash='#p/'+l[i+1].n;return}
  if(a==='random'){location.hash='#p/'+l[Math.floor(Math.random()*l.length)].n;return}
- if(a==='show'){rev=true;pbody();$('pbody').scrollTop=0;$('pm').scrollTop=0}else if(a==='desc'){rev=false;pbody()}else if(a==='got'||a==='rev'){mark(pq.id,a);pbody()}else if(/^t-/.test(a||''))atab(a.slice(2))}
-function route(){const m=/^#p\/(\d+)$/.exec(location.hash),q=m&&QS[m[1]-1];if(q)popen(q);else if(pq)pclose()}
+ if(a==='show'){rev=true;pbody();$('pbody').scrollTop=0;$('pm').scrollTop=0}else if(a==='desc'){rev=false;pbody()}else if(a==='got'||a==='rev'||a==='clear'){mark(pq.id,a==='clear'?'':a);pmarks()}else if(/^t-/.test(a||''))atab(a.slice(2))}
+function route(){const h=location.hash,m=/^#p\/(\d+)$/.exec(h),q=m&&QS[m[1]-1];if(h==='#mock'){if(pq)pclose();mshow();return}if(!mk.hidden)mhide();if(q)popen(q);else if(pq)pclose()}
 addEventListener('hashchange',route);
-$('go-practice').addEventListener('click',()=>{const l=cur.length?cur:QS,q=l.find(x=>st[x.id]!=='got')||l[0];location.hash='#p/'+q.n});
+$('go-practice').addEventListener('click',()=>{const l=cur;if(!l.length)return;const q=l.find(x=>st[x.id]!=='got')||l[0];location.hash='#p/'+q.n});
 $('pm').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pact(b.dataset.p)});
-addEventListener('keydown',e=>{const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);if(!pq){if(e.key==='/'&&!typing){e.preventDefault();$('f-q').focus()}return}
+addEventListener('keydown',e=>{const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);if(!mk.hidden){if(e.key==='Escape'&&(!MK||MK.phase==='debrief'))location.hash='';return}if(!pq){if(e.key==='/'&&!typing){e.preventDefault();$('f-q').focus()}return}
  if(e.key==='Escape')pact('close');else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();pact('show')}else if(!typing&&e.key==='ArrowRight')pact('next');else if(!typing&&e.key==='ArrowLeft')pact('prev')});
 addEventListener('claude:export',e=>e.detail.setRows('#list',cur.map(q=>({Topic:TOP[q.t],Difficulty:DF[q.d],Companies:q.c.map(c=>CO[c]||c).join(', '),Source:SRC[q.s],Question:q.q,Answer:q.a,'My answer':notes[q.id]||'',Status:st[q.id]==='got'?'Solved':st[q.id]==='rev'?'To review':''}))));
+/* mock interview: a timed round built from the bank, with follow-ups, two hints and a debrief */
+let mocks=[];try{mocks=JSON.parse(localStorage.getItem('hqb-mock')||'[]')}catch(e){}
+let MK=null,mkt=0,mpd=null;const mk=$('mk'),MS={co:'',role:'all',len:30,rec:false,init:false};
+const PLAN={15:[['explain|compare',3,1],['calc|derive|draw',5],['whatif|explain',3],['design|debug',4]],
+30:[['open',3],['explain|compare',4,1],['calc|derive|draw',7],['whatif|explain',5],['design|debug',8],['close',3]],
+45:[['open',4],['explain|compare',4,1],['calc|derive|draw',7],['calc|draw|derive',7],['whatif|explain',5],['design|debug',11],['star',4],['close',3]]};
+const SLOTN={open:'Resume project',close:'Your questions for the interviewer',star:'Behavioural story','explain|compare':'Concept','calc|derive|draw':'Calculation or sketch','calc|draw|derive':'Calculation or sketch','whatif|explain':'What if','design|debug':'Design or debugging'};
+const TIPS=['Expect introductions, a project from your resume, several technical questions, then your own questions.','Ask one or two clarifying questions, state your assumptions, then say your approach before you start.','Draw first: a free body diagram, a circuit or a set of axes, with labels.','Work in symbols and put the numbers in last.','When you are stuck, say what you know, try a simpler case and take the hint when it is offered.','Bring three questions about the work the team does.'];
+const RUB=[['Approach','Clarified, stated assumptions and gave the answer a structure.'],['Correctness','Right physics and a right result.'],['Communication','Said it aloud clearly, with a sketch and units.']],LV=['','Stuck','Needed help','Sound','Strong'];
+const BACK='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const mlabel=()=>{const b=$('go-mock');if(b)b.textContent=MK&&MK.phase!=='debrief'?'Resume mock interview':'Mock interview'};
+function mbuild(){const used=new Set(),rt=ROLE[MS.role][1],out=[];
+ const tech=(kinds,easy)=>{const K=kinds.split('|'),pool=(co,role)=>QS.filter(q=>!used.has(q)&&q.t!=='behavioral'&&K.includes(KIND(q))&&(!role||!rt||rt.includes(q.t))&&(!co||q.c.includes(co)));
+  let p=pool(MS.co,1);if(!p.length)p=pool('',1);if(!p.length)p=pool('',0);const tu=new Set([...used].map(q=>q.t));
+  p=p.map(q=>[q,(st[q.id]==='got'?0:2)+(st[q.id]==='rev'?1:0)+(tu.has(q.t)?0:1.5)+(easy?(q.d===1?1.5:0):(q.d>1?.5:0))+Math.random()*2]).sort((a,b)=>b[1]-a[1]);return p.length?p[0][0]:null};
+ const beh=re=>QS.find(q=>q.t==='behavioral'&&re.test(q.q)&&!used.has(q));
+ const story=()=>{const p=QS.filter(q=>q.t==='behavioral'&&KIND(q)==='star'&&!used.has(q)&&!/^Walk me through/.test(q.q)&&(!q.c.length||q.c.includes(MS.co)));return p[Math.floor(Math.random()*p.length)]};
+ for(const [k,min,easy] of PLAN[MS.len]){const q=k==='open'?beh(/^Walk me through a project/):k==='close'?beh(/^What questions do you have/):k==='star'?story():tech(k,easy);if(!q)continue;used.add(q);
+  out.push({q,k,kind:KIND(q),sec:min*60,left:min*60,used:0,hints:0,pr:[],notes:'',S:[],cut:false,url:'',sc:[0,0,0],tk:[]})}
+ return out}
+function mshow(){mk.hidden=false;document.body.style.overflow='hidden';BG.forEach(e=>e.inert=true);if(!MK)msetup();else if(MK.phase==='debrief')mdebrief();else mrun();mk.focus({preventScroll:true})}
+function mhide(){if(MK&&MK.phase!=='debrief')mpause();clearInterval(mkt);mk.hidden=true;document.body.style.overflow='';BG.forEach(e=>e.inert=false);mlabel();draw(true)}
+function msetup(focus){const cos=BIG.filter(c=>(cc[c]||0)>=8);if(!MS.init){MS.init=true;if(cos.includes(F.co))MS.co=F.co;MS.role=F.role}
+ const l3=mocks.slice(-3),sc=l3.filter(m=>m.avg),n=l3.reduce((a,m)=>a+m.n,0),it=l3.reduce((a,m)=>a+m.it,0);
+ mk.innerHTML=`<div class="pmh"><button class="sec" type="button" data-m="close" aria-label="Back to the problem list">${BACK}Problems</button><span class="pos">Mock interview</span></div>
+<div class="mks"><h2 class="pt">Mock interview</h2><p class="how">A timed round built from the bank. You get one question at a time with a whiteboard, follow-up questions and two hints. Solutions stay hidden until the debrief.</p>
+<div class="mkf"><label><span>Company</span><select id="mk-co"><option value="">Any company</option>${cos.map(c=>`<option value="${c}"${MS.co===c?' selected':''}>${esc(CO[c])} (${cc[c]})</option>`).join('')}</select></label>
+<label><span>Focus</span><select id="mk-role">${Object.keys(ROLE).map(k=>`<option value="${k}"${MS.role===k?' selected':''}>${ROLE[k][0]}</option>`).join('')}</select></label>
+<div><span id="mk-ll">Length</span><div class="seg" role="group" aria-labelledby="mk-ll">${[15,30,45].map(v=>`<button type="button" data-len="${v}" aria-pressed="${MS.len===v}">${v} min</button>`).join('')}</div></div></div>
+<label class="ck"><input type="checkbox" id="mk-rec"${MS.rec?' checked':''}><span>Record my voice so I can listen back in the debrief. The recording stays in this tab and is never saved.</span></label>
+<h3 class="sh3">The round</h3><ol class="plan">${PLAN[MS.len].map(([k,m])=>`<li><span>${SLOTN[k]}</span><span>${m} min</span></li>`).join('')}</ol>
+<p class="cmp">${MS.co?`Questions tagged ${esc(CO[MS.co])} come first, and a slot with none uses a general question. `:'Questions you have not solved come first. '}The round follows a general intern format and does not copy one company's process.</p>
+<div class="mkr"><button class="pri" type="button" data-m="start">Start the interview</button></div>
+<h3 class="sh3">Before a real interview</h3><ol class="tips">${TIPS.map(t=>`<li>${t}</li>`).join('')}</ol>
+<h3 class="sh3">Past mock interviews</h3>${mocks.length?`<p class="cmp">Last ${l3.length===1?'round':l3.length+' rounds'}: ${sc.length?'average score '+(sc.reduce((a,m)=>a+m.avg,0)/sc.length).toFixed(1)+' of 4, ':''}${it} of ${n} questions finished in time.</p><ul class="hist">${mocks.slice().reverse().map(m=>`<li><span>${new Date(m.d).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${m.co?esc(CO[m.co]||m.co):'Any company'}, ${m.len} min</span><span>${m.avg?m.avg.toFixed(1)+' of 4':'Not scored'}</span><span>${m.it} of ${m.n} in time</span></li>`).join('')}</ul>`:'<p class="cmp">None yet. Scores and times from each round are listed here.</p>'}</div>`;
+ const f=focus&&mk.querySelector(focus);if(f)f.focus({preventScroll:true})}
+function mrec(){if(!MK.stream)return;const ch=[];try{const r=new MediaRecorder(MK.stream);r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};r.start();MK.mr=r;MK.ch=ch}catch(e){MK.mr=null}}
+function mstart(){const slots=mbuild();if(!slots.length)return;MK={set:{co:MS.co,role:MS.role,len:MS.len},slots,i:0,phase:'run',t:Date.now(),stream:null,mr:null,ch:null,norec:false,arm:0,saved:null};
+ const go=()=>{mrec();if(location.hash==='#mock'&&!mk.hidden)mrun()};
+ if(MS.rec&&navigator.mediaDevices&&window.MediaRecorder)navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{MK.stream=s;go()},()=>{MK.norec=true;go()});else{MK.norec=MS.rec;go()}}
+function mrun(){const s=MK.slots[MK.i],q=s.q;
+ mk.innerHTML=`<div class="pmh mkh"><span class="pos"><b>Question ${MK.i+1} of ${MK.slots.length}</b></span><span class="tm" id="mk-t" role="timer" aria-label="Time left for this question"></span><span class="tot" id="mk-tt"></span><button class="sec" type="button" data-m="hint" id="mk-h"></button><button class="sec" type="button" data-m="end" id="mk-e">End interview</button></div>
+<div class="pp"><section class="pane" aria-label="Interviewer"><div class="tabs"><span class="tt">Interviewer</span><span class="sv" id="mk-sv" role="status">${MK.stream?'Recording':MK.norec?'Microphone not available':''}</span></div>
+<div class="pbody" id="mk-b"><h2 class="pt">${esc(q.q)}</h2>${fig(q,'q')}<p class="how">${s.k==='close'?'Say the questions you would ask. Aim for three that show you looked into the team.':'Answer aloud as you would in the room. Clarify what you need, state your assumptions, then work on the whiteboard.'}</p><div id="mk-hints"></div><div id="mk-pr" aria-live="polite"></div></div>
+<div class="pf"><span class="wc">${SLOTN[s.k]}</span><button class="pri" type="button" data-m="done" id="mk-done"></button></div></section>
+<section class="pane" aria-label="Whiteboard and notes"><div class="tabs"><span class="tt">Whiteboard</span></div><div class="abody mkw"><div class="skp">${SKT}<div class="skc"><canvas id="mk-c" role="img" aria-label="Whiteboard. Draw with a mouse, pen or finger."></canvas></div></div><textarea id="mk-n" aria-label="Notes" placeholder="Notes: numbers, equations and key words…"></textarea></div></section></div>`;
+ $('mk-n').value=s.notes;$('mk-n').addEventListener('input',()=>{s.notes=$('mk-n').value.slice(0,4000)});
+ mpd=mkpad($('mk-c'),s.S,S=>{s.S=S});if(mpd)mpd.size();mhint();mprobe();MK.end=Date.now()+s.left*1000;clearInterval(mkt);mkt=setInterval(mtick,250);mtick();if(MK.mr&&MK.mr.state==='paused')MK.mr.resume();mk.scrollTop=0}
+function mhint(){const s=MK.slots[MK.i],e=FG.e[hkey(s.q)],b=$('mk-h');b.textContent='Hint ('+(2-s.hints)+' left)';b.disabled=s.hints>=2||s.k==='close';
+ $('mk-hints').innerHTML=(s.hints>0?`<div class="hb"><b>Hint 1: a structure for the answer</b><p>${ST[s.kind].map(x=>x[0]).join(', then ')}.</p></div>`:'')+(s.hints>1?(e&&e.length?`<div class="hb"><b>Hint 2: key relations</b><ul class="eqs">${e.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:`<div class="hb"><b>Hint 2: what each part needs</b><p>${ST[s.kind].map(x=>x[1]).join(' ')}</p></div>`):'')}
+function mprobe(){const s=MK.slots[MK.i],d=$('mk-done'),b=$('mk-pr'),last=MK.i>=MK.slots.length-1;
+ if(MK.phase!=='probe'){b.innerHTML='';d.hidden=false;d.textContent=s.k==='close'?'Finish the interview':'Done, ask me the follow-ups';return}
+ d.hidden=true;const c=s.pr.findIndex(p=>p.a<0);
+ b.innerHTML=s.pr.map((p,j)=>j<c||c<0?`<div class="prb"><b>Follow-up ${j+1}</b><p>${p.t}</p><em class="${p.a?'hit':'miss'}">${p.a?'Answered':'Could not answer'}</em></div>`:j===c?`<div class="prb now"><b>Follow-up ${j+1} of ${s.pr.length}</b><p>${p.t}</p><div class="mkr"><button class="okb" type="button" data-m="pa">Answered</button><button class="orb" type="button" data-m="pn">Could not answer</button></div></div>`:'').join('');
+ const n=b.querySelector('.now');if(n){if(n.scrollIntoView)n.scrollIntoView({block:'nearest'});n.querySelector('button').focus({preventScroll:true})}}
+function mtick(){const s=MK.slots[MK.i],e=$('mk-t'),t=$('mk-tt');if(!e)return;let l=(MK.end-Date.now())/1000;
+ if(l<=0&&MK.phase!=='grace'){MK.was=MK.phase;MK.phase='grace';MK.end=Date.now()+15000;l=15}
+ if(MK.phase==='grace'){if(l<=0){s.cut=true;mnext();return}e.textContent='Time';e.className='tm over';t.textContent='Finish your sentence. Moving on in '+Math.ceil(l)+' s';return}
+ e.textContent=mmss(Math.ceil(l));e.className='tm'+(l<60?' low':'');t.textContent=mmss(Math.ceil(MK.slots.slice(MK.i+1).reduce((a,x)=>a+x.sec,0)+l))+' left in the round'}
+function mpause(){const s=MK.slots[MK.i];if(MK.phase==='grace'){MK.phase=MK.was||'run';s.left=0}else s.left=Math.max(0,(MK.end-Date.now())/1000);clearInterval(mkt);if(MK.mr&&MK.mr.state==='recording')MK.mr.pause();const n=$('mk-n');if(n)s.notes=n.value;if(mpd)s.S=mpd.get()}
+function mnext(end){const s=MK.slots[MK.i],l=MK.phase==='grace'?0:Math.max(0,(MK.end-Date.now())/1000);s.used=Math.round(s.sec-l);s.left=l;const n=$('mk-n');if(n)s.notes=n.value;if(mpd)s.S=mpd.get();mpd=null;clearInterval(mkt);
+ const go=()=>{if(end)MK.slots=MK.slots.slice(0,MK.i+1);MK.i++;MK.phase='run';if(MK.i>=MK.slots.length){MK.i=MK.slots.length-1;MK.phase='debrief';if(MK.stream)MK.stream.getTracks().forEach(t=>t.stop());MK.stream=null;mlabel();if(!mk.hidden)mdebrief()}else{mrec();if(!mk.hidden)mrun()}};
+ const r=MK.mr;if(r&&r.state!=='inactive'){const ch=MK.ch;MK.mr=null;r.onstop=()=>{try{s.url=URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/webm'}))}catch(e){}go()};r.stop()}else go()}
+const mavg=()=>{const v=MK.slots.flatMap(s=>s.sc.filter(Boolean));return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+function mdebrief(){const S=MK.slots,used=S.reduce((a,s)=>a+s.used,0),tot=S.reduce((a,s)=>a+s.sec,0),pr=S.flatMap(s=>s.pr),a=mavg();
+ mk.innerHTML=`<div class="pmh"><button class="sec" type="button" data-m="close" aria-label="Back to the problem list">${BACK}Problems</button><span class="pos">Debrief</span></div>
+<div class="mks"><h2 class="pt">Debrief</h2>
+<dl class="sum"><div><dt>Time used</dt><dd>${mmss(used)} of ${mmss(tot)}</dd></div><div><dt>Finished in time</dt><dd>${S.filter(s=>!s.cut).length} of ${S.length}</dd></div><div><dt>Follow-ups answered</dt><dd>${pr.filter(p=>p.a===1).length} of ${pr.length}</dd></div><div><dt>Hints used</dt><dd>${S.reduce((x,s)=>x+s.hints,0)}</dd></div><div><dt>Your score</dt><dd id="mk-avg">${a?a.toFixed(1)+' of 4':'Not scored yet'}</dd></div></dl>
+<p class="how">Read each solution and tick what you covered. Then score yourself on each line: 1 stuck, 2 needed help, 3 sound, 4 strong.</p>
+${S.map((s,j)=>{const core=solcore(s.q,'dk'+j,s.tk,null);return`<section class="dq" data-j="${j}"><h3><span class="num">${j+1}.</span> ${esc(s.q.q)}</h3><p class="last">${SLOTN[s.k]}. Used ${mmss(s.used)} of ${mmss(s.sec)}${s.cut?', cut off by the clock':''}${s.hints?', '+s.hints+(s.hints>1?' hints':' hint'):''}.</p>
+${s.notes.trim()?`<div class="yn"><b>Your notes</b><p>${esc(s.notes)}</p></div>`:''}${s.S.length?`<div class="yn"><b>Your whiteboard</b>${sksvg(s.S)}</div>`:''}${s.url?`<div class="yn"><b>Your recording</b><audio controls src="${s.url}"></audio></div>`:''}
+${core.html}${s.pr.length?`<h4>Follow-ups</h4><ul class="fu">${s.pr.map(p=>`<li>${p.t} <em class="${p.a===1?'hit':'miss'}">${p.a===1?'Answered':p.a===0?'Could not answer':'Not reached'}</em></li>`).join('')}</ul>`:''}
+<p class="ln"><b>What the interviewer listens for.</b> ${LN[s.kind][0]} <b>Common mistake.</b> ${LN[s.kind][1]}</p>
+<div class="rub">${RUB.map((r,d)=>`<div class="rr"><span><b>${r[0]}.</b> ${r[1]}</span><div class="seg" role="group" aria-label="${r[0]} score from 1 to 4">${[1,2,3,4].map(v=>`<button type="button" data-sc="${d}" data-v="${v}" aria-pressed="${s.sc[d]===v}" aria-label="${v}, ${LV[v]}">${v}</button>`).join('')}</div></div>`).join('')}</div>
+<p><a href="#p/${s.q.n}">Open problem ${s.q.n} to practise it again</a></p></section>`}).join('')}
+<div class="mkr"><button class="pri" type="button" data-m="save">Save the debrief</button><button class="sec" type="button" data-m="again">New mock interview</button></div><p class="cmp" id="mk-sm" role="status">${MK.saved!=null?'Saved. Problems scored 1 or 2 on correctness are marked for review.':''}</p></div>`;
+ mk.querySelectorAll('.dq').forEach(d=>dkc(d));mk.scrollTop=0}
+const dkc=d=>{const b=[...d.querySelectorAll('.kp input')],e=d.querySelector('[data-kc]');if(e)e.textContent=b.filter(x=>x.checked).length+' of '+b.length+' covered'};
+function msave(){const S=MK.slots,first=MK.saved==null,rec={d:MK.t,co:MK.set.co,role:MK.set.role,len:MK.set.len,avg:+mavg().toFixed(2),n:S.length,it:S.filter(s=>!s.cut).length,qs:S.map(s=>({id:s.q.id,u:s.used,s:s.sec,c:s.cut?1:0,h:s.hints,p:s.pr.map(p=>p.a),sc:s.sc}))};
+ if(first){mocks.push(rec);if(mocks.length>20)mocks=mocks.slice(-20);MK.saved=mocks.length-1;const k=dkey(new Date());days[k]=(days[k]||0)+1;try{localStorage.setItem('hqb-days',JSON.stringify(days))}catch(e){}}else mocks[MK.saved]=rec;
+ S.forEach(s=>{const c=s.sc[1],id=s.q.id;if(!c)return;st[id]=c<=2?'rev':'got';lg[id]=[Date.now(),((lg[id]||[])[1]||0)+(first?1:0),s.used];const n=mk.querySelectorAll('#dk'+S.indexOf(s)+' input').length;if(n)tk[id]=Array.from({length:n},(x,i)=>s.tk[i]?'1':'0').join('')});
+ save();try{localStorage.setItem('hqb-mock',JSON.stringify(mocks));localStorage.setItem('hqb-log',JSON.stringify(lg));localStorage.setItem('hqb-ticks',JSON.stringify(tk))}catch(e){}stats();
+ $('mk-sm').textContent='Saved. Problems scored 1 or 2 on correctness are marked for review.'}
+mk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m,s=MK&&MK.slots[MK.i];
+ if(b.dataset.len){MS.len=+b.dataset.len;msetup('[data-len="'+MS.len+'"]');return}
+ if(b.dataset.sc){const d=b.closest('.dq'),x=MK.slots[+d.dataset.j],k=+b.dataset.sc;x.sc[k]=x.sc[k]===+b.dataset.v?0:+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',x.sc[k]===+y.dataset.v));const a=mavg();$('mk-avg').textContent=a?a.toFixed(1)+' of 4':'Not scored yet';return}
+ if(m==='close')location.hash='';
+ else if(m==='start')mstart();
+ else if(m==='again'){MK=null;mlabel();msetup('[data-m=start]')}
+ else if(m==='save')msave();
+ else if(m==='hint'&&s.hints<2){s.hints++;mhint();const h=$('mk-hints').lastElementChild;if(h&&h.scrollIntoView)h.scrollIntoView({block:'nearest'})}
+ else if(m==='done'){if(s.k==='close'||(MK.end-Date.now())/1000<20){mnext();return}s.pr=PB[s.kind].map(t=>[t,Math.random()]).sort((x,y)=>x[1]-y[1]).slice(0,2).map(x=>({t:x[0],a:-1}));MK.phase='probe';mprobe()}
+ else if(m==='pa'||m==='pn'){const p=s.pr.find(x=>x.a<0);if(p)p.a=m==='pa'?1:0;if(s.pr.some(x=>x.a<0))mprobe();else mnext()}
+ else if(m==='end'){if(Date.now()-MK.arm<4000){mnext(true)}else{MK.arm=Date.now();b.textContent='Press again to end';setTimeout(()=>{const x=$('mk-e');if(x)x.textContent='End interview'},4000)}}});
+mk.addEventListener('change',e=>{const t=e.target;if(t.id==='mk-co'){MS.co=t.value;msetup('#mk-co')}else if(t.id==='mk-role')MS.role=t.value;else if(t.id==='mk-rec')MS.rec=t.checked;
+ else if(t.matches('.dq .kp input')){const d=t.closest('.dq');MK.slots[+d.dataset.j].tk[+t.dataset.i]=t.checked;dkc(d)}});
+$('go-mock').addEventListener('click',()=>{location.hash='#mock'});
 draw();route();
 }
 </script>

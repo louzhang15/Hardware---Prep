@@ -39,3 +39,4 @@ Questions tagged with a source were listed or reported on that site, and some ar
 ## Credits
 
 Colors come from [Radix Colors](https://github.com/radix-ui/colors) (MIT License, Copyright 2021-2022 Modulz). Type is Inter.
+Company marks for Apple, Tesla, Google, Meta, NVIDIA and SpaceX come from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The marks are trademarks of their owners and are used only to label questions.

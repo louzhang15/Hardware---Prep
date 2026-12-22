@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware question bank</title>
-<meta name="claude:search" content="A question bank for hardware engineering internship interviews with 300 practice questions and worked answers from Apple, Tesla, Google, Meta, Amazon, NVIDIA, Microsoft and SpaceX style interviews. Pick a company or topic in the sidebar, search, reveal answers, mark questions as known or to review, and run a full-screen flashcard practice mode with keyboard shortcuts. Clean two-column study app layout in white and cobalt blue.">
+<meta name="claude:search" content="A question bank for hardware engineering internship interviews with 339 practice questions and worked answers from Apple, Tesla, Google, Meta, Amazon, NVIDIA, Microsoft and SpaceX style interviews. Pick a company or topic in the sidebar, search, reveal answers, mark questions as known or to review, and run a full-screen flashcard practice mode with keyboard shortcuts. Clean two-column study app layout in white and cobalt blue.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0e17);--side:light-dark(#f4f6fc,#10141f);--card:light-dark(#fff,#141927);--ink:light-dark(#0d1020,#e8ebf5);--mute:light-dark(#5a6178,#98a1b8);--line:light-dark(#e1e5f0,#252c40);--blue:light-dark(#1240e0,#8aa4ff);--tint:light-dark(#edf1ff,#182042);--ok:light-dark(#0a7d3e,#4fd18a);--okt:light-dark(#e4f6ea,#12301f);--org:light-dark(#b8500d,#ffa25e);--orgt:light-dark(#fdeede,#33210f);--red:light-dark(#c92a0e,#ff7a5c)}
@@ -109,13 +109,13 @@ footer h2{font-size:22px;margin:0 0 12px}
 <body>
 <div class="top">
 <div class="brand"><i>H</i><span>Hardware technicals</span></div>
-<nav><a class="on" href="#top">Question bank</a><a id="n-lab" href="../theory-lab/index.html">Theory lab</a><a href="https://claude.ai/artifact/KQ9qgrT6bWiWGiSzSKaV6S">Prep guide</a></nav>
+<nav><a class="on" href="#top">Question bank</a><a id="n-lab" href="../theory-lab/index.html">Theory lab</a></nav>
 <div class="prog"><span><b id="s-got">0</b> of <b id="s-all">0</b> mastered</span><div class="meter"><i class="g" id="m-g"></i><i class="r" id="m-r"></i></div></div>
 </div>
 
 <div class="hero" id="top">
 <h1>Hardware question bank</h1>
-<p>Interview questions for hardware internships at big tech companies, each with a worked answer. Pick a company to start.</p>
+<p>Interview questions for hardware internships at big tech and robotics companies, each with a worked answer. Pick a company to start.</p>
 <div class="cos" id="cos"></div>
 </div>
 
@@ -155,7 +155,7 @@ footer h2{font-size:22px;margin:0 0 12px}
 <a href="https://hardwareishard.substack.com"><b>Nuts &amp; Bolts</b><span>Newsletter with worked mechanical questions. Free articles, paid sets.</span></a>
 <a href="https://www.glassdoor.com"><b>Glassdoor</b><span>Recent candidate reports for your exact title and company.</span></a>
 </div>
-<p class="note">Questions tagged Hardware FYI, Glassdoor, Blind, Snubber or CleverPrep were listed or reported on those sites, and some are reworded. Company tags come from those sites. Questions tagged Fundamentals are standard topics. Every answer was written for this bank as a study aid, so check anything important against your textbook. Progress is saved in this browser only.</p>
+<p class="note">Questions tagged Hardware FYI, Glassdoor, Blind, Snubber, CleverPrep or TechInterview.org were listed or reported on those sites, and some are reworded. Company tags come from those sites. Snubber's Figure problems are practice picks for Figure roles, and TechInterview.org lists topics, so those are not confirmed interview questions. Questions tagged Fundamentals are standard topics, and a company tag on them marks relevance to that company's work. Every answer was written for this bank as a study aid, so check anything important against your textbook. Progress is saved in this browser only.</p>
 </div></footer>
 
 <script src="questions.js"></script>
@@ -164,9 +164,9 @@ footer h2{font-size:22px;margin:0 0 12px}
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAB=$('n-lab').href;
 const TOP={beams:'Beams and stress',statics:'Statics and dynamics',materials:'Materials',thermal:'Heat transfer and fluids',tolerances:'Tolerances and GD&T',manufacturing:'Manufacturing',quality:'Quality and reliability',equipment:'Equipment and lines',controls:'Controls',circuits:'Circuits and hardware',robotics:'Robotics',design:'Mechanical design',behavioral:'Behavioral'};
-const SRC={fyi:'Hardware FYI',gd:'Glassdoor',bl:'Blind',sn:'Snubber',cp:'CleverPrep',core:'Fundamentals'};
-const CO={apple:'Apple',tesla:'Tesla',spacex:'SpaceX',nvidia:'NVIDIA',google:'Google',amazon:'Amazon',meta:'Meta',microsoft:'Microsoft',waymo:'Waymo',zoox:'Zoox',cisco:'Cisco',square:'Square',htc:'HTC',synapse:'Synapse',airbnb:'Airbnb',carbon:'Carbon',flexiv:'Flexiv',spinlaunch:'SpinLaunch',bp:'BP',stoke:'Stoke',firefly:'Firefly',siemens:'Siemens',qualcomm:'Qualcomm',broadcom:'Broadcom',uber:'Uber'};
-const BIG=['apple','tesla','google','meta','amazon','nvidia','microsoft','spacex'];
+const SRC={fyi:'Hardware FYI',gd:'Glassdoor',bl:'Blind',sn:'Snubber',cp:'CleverPrep',ti:'TechInterview.org',core:'Fundamentals'};
+const CO={apple:'Apple',tesla:'Tesla',spacex:'SpaceX',nvidia:'NVIDIA',google:'Google',amazon:'Amazon',meta:'Meta',microsoft:'Microsoft',waymo:'Waymo',zoox:'Zoox',cisco:'Cisco',square:'Square',htc:'HTC',synapse:'Synapse',airbnb:'Airbnb',carbon:'Carbon',flexiv:'Flexiv',spinlaunch:'SpinLaunch',bp:'BP',stoke:'Stoke',firefly:'Firefly',siemens:'Siemens',qualcomm:'Qualcomm',broadcom:'Broadcom',uber:'Uber',figure:'Figure',apptronik:'Apptronik',anduril:'Anduril',bostondynamics:'Boston Dynamics',agility:'Agility Robotics','1x':'1X'};
+const BIG=['apple','tesla','google','meta','amazon','nvidia','microsoft','spacex','figure','apptronik','bostondynamics','anduril'];
 const ROLE={all:['All roles',null],mech:['Mechanical and product design',['beams','statics','materials','thermal','tolerances','manufacturing','design']],mfg:['Manufacturing design',['manufacturing','tolerances','quality','materials','design','beams']],proc:['Process',['quality','manufacturing','materials','equipment','thermal']],equip:['Equipment',['equipment','statics','controls','beams','circuits','quality']],ctrl:['Controls',['controls','circuits','robotics','equipment']],robo:['Robotics',['robotics','controls','statics','beams','circuits']],hw:['Hardware and electrical',['circuits','thermal','controls','quality']],therm:['Thermal',['thermal','materials','manufacturing']]};
 const DF=['','Easy','Medium','Hard'];
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};

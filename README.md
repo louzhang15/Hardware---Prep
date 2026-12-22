@@ -7,7 +7,7 @@ Study material for hardware engineering internship interviews: mechanical and pr
 | Folder | What it is |
 | --- | --- |
 | `theory-lab/` | 11 topics, each with theory notes, key equations, a live simulator and a 3-question quiz |
-| `question-bank/` | 300 practice questions with worked answers, filterable by role, topic, company, source and difficulty, plus a flashcard practice mode |
+| `question-bank/` | 339 practice questions with worked answers, filterable by role, topic, company, source and difficulty, plus a flashcard practice mode |
 | `index.html` | Landing page that links to both |
 
 ## How to open it

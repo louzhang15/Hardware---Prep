@@ -7,7 +7,7 @@ Study material for hardware engineering internship interviews: mechanical and pr
 | Folder | What it is |
 | --- | --- |
 | `theory-lab/` | 11 topics, each with theory notes, key equations, a live simulator and a 3-question quiz |
-| `question-bank/` | 448 practice questions with worked answers, filterable by role, topic, company, source and difficulty, plus a flashcard practice mode |
+| `question-bank/` | 460 practice questions with worked answers, filterable by role, topic, company, source and difficulty, plus a flashcard practice mode |
 | `index.html` | Landing page that links to both |
 
 ## How to open it
@@ -30,7 +30,7 @@ Q("topic", difficulty, "company,company", "source", "Question text", "Answer tex
 
 - `topic`: beams, statics, materials, thermal, tolerances, manufacturing, quality, equipment, controls, circuits, robotics, design or behavioral
 - `difficulty`: 1 (easy), 2 (medium) or 3 (hard)
-- `source`: fyi (Hardware FYI), gd (Glassdoor), bl (Blind), sn (Snubber), cp (CleverPrep), ti (TechInterview.org), yt (YouTube walkthroughs) or core (fundamentals)
+- `source`: fyi (Hardware FYI), gd (Glassdoor), bl (Blind), sn (Snubber), cp (CleverPrep), ti (TechInterview.org), yt (YouTube walkthroughs), req (added by request) or core (fundamentals)
 
 ## Sources and accuracy
 

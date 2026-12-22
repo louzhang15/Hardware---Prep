@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware theory lab</title>
 <meta name="claude:search" content="An interactive study page for hardware engineering internship interviews. Each topic pairs tabbed theory notes, key equations, interview angles and a self-check quiz with a live simulator, plus progress tracking: beam deflection, ladder statics, stress-strain curves, thermal resistance networks, tolerance stackups, process cost curves, Cpk and control charts, line balancing, PID step response, RC filter Bode plots, power regulators and a two-link robot arm. Like an engineering textbook crossed with a lab bench of sliders and graphs.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231240e0%22/%3E%3Cpath%20d%3D%22M10%208v16M22%208v16M10%2016h12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.7%22%20fill%3D%22%23ff8a3d%22/%3E%3C/svg%3E">
+<meta name="description" content="Theory notes, live simulators and quizzes for 11 hardware interview topics.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hardware theory lab">
+<meta property="og:description" content="Theory notes, live simulators and quizzes for 11 hardware interview topics.">
+<meta property="og:image" content="https://louzhang15.github.io/Hardware---Technicals/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1240e0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -161,11 +169,12 @@ nav a.dn::after{content:" ✓";color:var(--ok)}nav a.on.dn::after{color:inherit}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}.card{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.br{grid-template-columns:80px minmax(0,1fr) 56px}}
-</style>
+.thb{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}.thb:hover{border-color:var(--blue);color:var(--blue)}.thb:active{transform:scale(.94)}.lg{flex:none;display:block}.gt{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.gt-b{font:700 18px "Space Grotesk",Inter,system-ui,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none}.gt-n{display:flex;gap:4px}.gt-n a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;min-height:44px;display:flex;align-items:center}.gt-n a.on{background:var(--pale,var(--tint));color:var(--blue);font-weight:600}.gt-n a:hover{color:var(--ink)}@media(max-width:560px){.gt-b span{display:none}}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
+<script>(()=>{const k='ht-theme',r=document.documentElement;let t=null;try{t=localStorage.getItem(k)}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script></head>
 <body>
 
+<div class="gt"><a class="gt-b" href="../index.html"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1240e0"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="2.7" fill="#ff8a3d"/></svg><span>Hardware technicals</span></a><div class="gt-n" role="navigation" aria-label="Site"><a href="../question-bank/index.html">Question bank</a><a class="on" href="#" aria-current="page">Theory lab</a></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
 <header class="band">
 <div class="wrap hero">
 <div class="hl">

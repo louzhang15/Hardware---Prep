@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware question bank</title>
 <meta name="claude:search" content="A question bank for hardware engineering internship interviews with 339 practice questions and worked answers from Apple, Tesla, Google, Meta, Amazon, NVIDIA, Microsoft and SpaceX style interviews. Pick a company or topic in the sidebar, search, reveal answers, mark questions as known or to review, and run a full-screen flashcard practice mode with keyboard shortcuts. Clean two-column study app layout in white and cobalt blue.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231240e0%22/%3E%3Cpath%20d%3D%22M10%208v16M22%208v16M10%2016h12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.7%22%20fill%3D%22%23ff8a3d%22/%3E%3C/svg%3E">
+<meta name="description" content="339 hardware internship interview questions with worked answers, from Apple, Tesla, Google, Meta, Figure and more.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hardware question bank">
+<meta property="og:description" content="339 hardware internship interview questions with worked answers, from Apple, Tesla, Google, Meta, Figure and more.">
+<meta property="og:image" content="https://louzhang15.github.io/Hardware---Technicals/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1240e0">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0e17);--side:light-dark(#f4f6fc,#10141f);--card:light-dark(#fff,#141927);--ink:light-dark(#0d1020,#e8ebf5);--mute:light-dark(#5a6178,#98a1b8);--line:light-dark(#e1e5f0,#252c40);--blue:light-dark(#1240e0,#8aa4ff);--tint:light-dark(#edf1ff,#182042);--ok:light-dark(#0a7d3e,#4fd18a);--okt:light-dark(#e4f6ea,#12301f);--org:light-dark(#b8500d,#ffa25e);--orgt:light-dark(#fdeede,#33210f);--red:light-dark(#c92a0e,#ff7a5c)}
@@ -18,16 +26,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--org);outline-offset:2px}
 .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(3vw,16px)}
 .brand{font:700 18px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand i{width:28px;height:28px;border-radius:8px;background:#1240e0;display:grid;place-items:center;color:#fff;font:700 15px "Space Grotesk",sans-serif;font-style:normal}
+.thb{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}.thb:hover{border-color:var(--blue);color:var(--blue)}.thb:active{transform:scale(.94)}.lg{flex:none;display:block}.brand{color:var(--ink);text-decoration:none}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--bg);padding:10px 14px;border-radius:8px}
 .top nav{display:flex;gap:4px}
-.top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.top nav a{min-height:44px;display:flex;align-items:center;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
 .top nav a.on{background:var(--tint);color:var(--blue);font-weight:600}
 .top nav a:hover{color:var(--ink)}
 .prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
 .prog b{color:var(--ink)}
 .meter{width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
 .meter i{height:100%}.meter .g{background:var(--ok)}.meter .r{background:var(--org)}
-.hero{padding:clamp(22px,3vw,40px) max(3vw,16px) 18px;max-width:1400px;margin:0 auto}
+.herob{background:radial-gradient(900px 320px at 12% -10%,var(--tint),transparent 70%)}.hero{padding:clamp(22px,3vw,40px) max(3vw,16px) 18px;max-width:1400px;margin:0 auto}.q[open] .ans{animation:rise .22s ease-out}@keyframes rise{from{opacity:0;transform:translateY(-4px)}}.sw{position:relative}.sw kbd{position:absolute;right:12px;top:50%;translate:0 -50%;margin:0;pointer-events:none;color:var(--mute)}.sw input:focus+kbd,.sw input:not(:placeholder-shown)+kbd{display:none}
 .hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
 .hero p{margin:0 0 18px;color:var(--mute);max-width:640px;font-size:17px}
 .cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
@@ -42,12 +50,12 @@ aside h3{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
 aside h3:first-of-type{margin-top:12px}
 input[type=search],select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .tl{display:grid;gap:2px}
-.tl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font-size:14.5px;min-height:38px}
+.tl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font-size:14.5px;min-height:44px;transition:background .15s}
 .tl button:hover{background:var(--card)}
 .tl button[aria-pressed=true]{background:var(--card);color:var(--blue);font-weight:600;box-shadow:inset 3px 0 0 var(--blue)}
 .tl small{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:38px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:7px 12px;font-size:13.5px;font-weight:500;min-height:44px;transition:background .15s,border-color .15s}
 .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .clear{margin-top:16px;width:100%;border:1.5px solid var(--line);background:none;border-radius:10px;padding:10px;font-weight:600;font-size:14px;min-height:44px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -55,7 +63,7 @@ input[type=search],select{width:100%;font:16px Inter,sans-serif;padding:10px 12p
 .bar .cnt span{font:400 14px Inter,sans-serif;color:var(--mute)}
 .pri{background:#1240e0;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;min-height:44px}
 .sec{background:none;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px}
-.pri:hover{filter:brightness(1.1)}.sec:hover{border-color:var(--blue);color:var(--blue)}
+.pri,.sec,.okb,.orb{transition:filter .15s,border-color .15s,transform .1s}.pri:active,.sec:active,.okb:active,.orb:active,.mk:active,.co:active{transform:scale(.97)}.pri:hover{filter:brightness(1.1)}.sec:hover{border-color:var(--blue);color:var(--blue)}
 #list{display:grid;gap:10px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .15s}
 .q:hover{box-shadow:0 6px 20px -12px rgba(18,64,224,.5)}
@@ -75,7 +83,7 @@ input[type=search],select{width:100%;font:16px Inter,sans-serif;padding:10px 12p
 .ans p{margin:0 0 12px;max-width:72ch}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .act a{margin-left:auto;font-size:14px}
-.mk{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.mk{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px;min-height:44px;transition:background .15s,border-color .15s}
 .mk.got[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .mk.rev[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
 .empty{padding:48px 16px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
@@ -103,25 +111,25 @@ footer h2{font-size:22px;margin:0 0 12px}
 .fbtn{display:none}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:14px}aside{position:static;max-height:none}aside.shut>*:not(.keep){display:none}.fbtn{display:block;width:100%;margin-top:10px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px;font-weight:600;min-height:44px}.prog .meter{width:70px}.top nav a{padding:8px}}
 @media(max-width:560px){.q summary{grid-template-columns:minmax(0,1fr) auto}.q .num{display:none}.q .meta{grid-column:1/-1}.brand span{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="top">
-<div class="brand"><i>H</i><span>Hardware technicals</span></div>
+<a class="skip" href="#list">Skip to questions</a><a class="brand" href="../index.html"><svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1240e0"/><path d="M10 8v16M22 8v16M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="2.7" fill="#ff8a3d"/></svg><span>Hardware technicals</span></a>
 <nav><a class="on" href="#top">Question bank</a><a id="n-lab" href="../theory-lab/index.html">Theory lab</a></nav>
-<div class="prog"><span><b id="s-got">0</b> of <b id="s-all">0</b> mastered</span><div class="meter"><i class="g" id="m-g"></i><i class="r" id="m-r"></i></div></div>
+<div class="prog"><span><b id="s-got">0</b> of <b id="s-all">0</b> mastered</span><div class="meter"><i class="g" id="m-g"></i><i class="r" id="m-r"></i></div></div><button class="thb" type="button" data-theme-btn aria-label="Switch between light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div>
 
-<div class="hero" id="top">
+<div class="herob"><div class="hero" id="top">
 <h1>Hardware question bank</h1>
 <p>Interview questions for hardware internships at big tech and robotics companies, each with a worked answer. Pick a company to start.</p>
 <div class="cos" id="cos"></div>
-</div>
+</div></div>
 
 <div class="app">
 <aside id="side" class="shut">
-<input class="keep" type="search" id="f-q" placeholder="Search questions" aria-label="Search questions and answers">
+<div class="sw keep"><input type="search" id="f-q" placeholder="Search questions" aria-label="Search questions and answers"><kbd>/</kbd></div>
 <button class="fbtn keep" type="button" id="fbtn">Show filters</button>
 <h3>Role</h3>
 <select id="f-role" aria-label="Role"></select>
@@ -158,6 +166,7 @@ footer h2{font-size:22px;margin:0 0 12px}
 <p class="note">Questions tagged Hardware FYI, Glassdoor, Blind, Snubber, CleverPrep or TechInterview.org were listed or reported on those sites, and some are reworded. Company tags come from those sites. Snubber's Figure problems are practice picks for Figure roles, and TechInterview.org lists topics, so those are not confirmed interview questions. Questions tagged Fundamentals are standard topics, and a company tag on them marks relevance to that company's work. Every answer was written for this bank as a study aid, so check anything important against your textbook. Progress is saved in this browser only.</p>
 </div></footer>
 
+<script>(()=>{const k='ht-theme',r=document.documentElement;let t=null;try{t=localStorage.getItem(k)}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})()</script>
 <script src="questions.js"></script>
 <script>
 {
@@ -186,7 +195,7 @@ $('f-st').innerHTML=[['','Any'],['new','New'],['rev','To review'],['got','Got it
 function match(q,skip){const t=$('f-q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),rt=ROLE[F.role][1];
  return(!rt||rt.includes(q.t))&&(skip==='topic'||!F.topic||q.t===F.topic)&&(!F.co||q.c.includes(F.co))&&(!F.src||q.s===F.src)&&(!F.diff||q.d==F.diff)&&(!F.st||(F.st==='new'?!st[q.id]:st[q.id]===F.st))&&t.every(w=>(q.q+' '+q.a+' '+TOP[q.t]+' '+q.c.map(c=>CO[c]||c).join(' ')).toLowerCase().includes(w))}
 let cur=[],shown=40;
-const card=q=>`<details class="q ${st[q.id]||''}" id="q-${q.id}"><summary><span class="num">${String(q.n).padStart(3,'0')}</span><span class="qt">${esc(q.q)}</span><span class="chev" aria-hidden="true">+</span><span class="meta d${q.d}"><span>${esc(TOP[q.t])}</span><span><i class="dot"></i>${DF[q.d]}</span>${q.c.length?`<b>${q.c.map(c=>esc(CO[c]||c)).join(' · ')}</b>`:''}<span>${SRC[q.s]}</span>${st[q.id]?`<span class="pill ${st[q.id]}">${st[q.id]==='got'?'Got it':'To review'}</span>`:''}</span></summary><div class="ans"><h4>Answer</h4><p>${esc(q.a)}</p><div class="act"><button class="mk got" type="button" data-id="${q.id}" data-v="got" aria-pressed="${st[q.id]==='got'}">Got it</button><button class="mk rev" type="button" data-id="${q.id}" data-v="rev" aria-pressed="${st[q.id]==='rev'}">Review again</button>${['design','behavioral'].includes(q.t)?'':`<a href="${LAB}#${q.t}">Study the theory</a>`}</div></div></details>`;
+const card=q=>`<details class="q ${st[q.id]||''}" id="q-${q.id}"><summary><span class="num">${String(q.n).padStart(3,'0')}</span><span class="qt">${esc(q.q)}</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="meta d${q.d}"><span>${esc(TOP[q.t])}</span><span><i class="dot"></i>${DF[q.d]}</span>${q.c.length?`<b>${q.c.map(c=>esc(CO[c]||c)).join(' · ')}</b>`:''}<span>${SRC[q.s]}</span>${st[q.id]?`<span class="pill ${st[q.id]}">${st[q.id]==='got'?'Got it':'To review'}</span>`:''}</span></summary><div class="ans"><h4>Answer</h4><p>${esc(q.a)}</p><div class="act"><button class="mk got" type="button" data-id="${q.id}" data-v="got" aria-pressed="${st[q.id]==='got'}">Got it</button><button class="mk rev" type="button" data-id="${q.id}" data-v="rev" aria-pressed="${st[q.id]==='rev'}">Review again</button>${['design','behavioral'].includes(q.t)?'':`<a href="${LAB}#${q.t}">Study the theory</a>`}</div></div></details>`;
 function draw(keep){cur=QS.filter(q=>match(q));if(!keep)shown=40;
  document.querySelectorAll('.co').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===F.co));
  $('f-role').value=F.role;$('f-src').value=F.src;$('f-co').value=BIG.includes(F.co)?'':F.co;
@@ -226,7 +235,7 @@ function pact(a){const q=deck[pi];if(a==='close'){deck=[];pdraw();draw(true);ret
  if(!q)return;if(a==='show')rev=true;else if(a==='skip'){pi++;rev=false}else if((a==='got'||a==='rev')&&rev){st[q.id]=a;tally[a]++;save();stats();pi++;rev=false}pdraw()}
 $('go-practice').addEventListener('click',()=>start(cur));
 $('pm').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pact(b.dataset.p)});
-addEventListener('keydown',e=>{if($('pm').hidden)return;if(e.key==='Escape')pact('close');else if(e.key===' '&&!rev){e.preventDefault();pact('show')}else if(e.key==='1')pact('got');else if(e.key==='2')pact('rev');else if(e.key==='ArrowRight'&&!rev)pact('skip')});
+addEventListener('keydown',e=>{if($('pm').hidden){if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('f-q').focus()}return}if(e.key==='Escape')pact('close');else if(e.key===' '&&!rev){e.preventDefault();pact('show')}else if(e.key==='1')pact('got');else if(e.key==='2')pact('rev');else if(e.key==='ArrowRight'&&!rev)pact('skip')});
 addEventListener('claude:export',e=>e.detail.setRows('#list',cur.map(q=>({Topic:TOP[q.t],Difficulty:DF[q.d],Companies:q.c.map(c=>CO[c]||c).join(', '),Source:SRC[q.s],Question:q.q,Answer:q.a,Status:st[q.id]==='got'?'Got it':st[q.id]==='rev'?'To review':''}))));
 draw();
 }
